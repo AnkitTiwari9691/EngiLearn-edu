@@ -527,6 +527,11 @@ function repeatHasGlobalPremiumAccess() {
     const user = repeatCurrentUser();
     const role = String(user.role || "").toLowerCase();
     if (role === "admin") return true;
+
+    // Honor an individual free-access grant returned by the authenticated
+    // server account, even when other students still need to pay.
+    if (role === "student" && user.id && user.repeatedQuestionsAccess === true) return true;
+
     // "Free for students" still requires a verified student account. Guests
     // must never receive the question catalog merely because pricing is free.
     if (repeatAccessSettings.accessMode !== "paid") return role === "student" && Boolean(user.id);
