@@ -198,6 +198,9 @@ const DATA_COLLECTIONS = [
     "contacts",
     "visits"
 ];
+// Account mirrors are append/update only. Account removal is handled as an
+// explicit archive operation so a stale serverless snapshot cannot prune users.
+const PRESERVED_ACCOUNT_COLLECTIONS = new Set(["users", "students", "teachers", "admins"]);
 const allowedOrigins = (process.env.CORS_ORIGINS || "http://localhost:5089,http://127.0.0.1:5089")
     .split(",")
     .map((origin) => origin.trim())
@@ -274,7 +277,7 @@ async function readAuthDb(routeName = "auth") {
     }
     if (isMongoReady()) {
         try {
-            const mongoAuthDb = await readMongoAuthUsersDb();
+            const mongoAuthDb = await readMongoAdminUsersDb({ includeSupabaseBackup: false });
             // MongoDB is the primary durable account store. Do not delay every
             // authentication request with a full Supabase backup download.
             // The backup is read below only when Mongo has no usable accounts.
@@ -962,7 +965,7 @@ async function readMongoAuthUsersDb() {
     return ensureCollections(authDb);
 }
 
-async function readMongoAdminUsersDb() {
+async function readMongoAdminUsersDb({ includeSupabaseBackup = true } = {}) {
     if (!isMongoReady()) return null;
     const primaryDb = await readMongoAuthUsersDb();
     const mergedUsers = [...(primaryDb?.users || [])];
@@ -982,8 +985,10 @@ async function readMongoAdminUsersDb() {
         role,
         records: await readMongoRecordsCollection(collectionName)
     })));
-    const backupUsers = await readSupabaseAuthUsers("admin-users");
-    accountCollections.push({ role: null, records: backupUsers });
+    if (includeSupabaseBackup) {
+        const backupUsers = await readSupabaseAuthUsers("admin-users");
+        accountCollections.push({ role: null, records: backupUsers });
+    }
     accountCollections.forEach(({ records, role }) => {
         records.forEach((record) => {
             if (!record || hasLookupMatch(record)) return;
@@ -1093,7 +1098,9 @@ async function replaceMongoCollection(name, records) {
         })), { ordered: false });
     }
 
-    await collection.deleteMany(appIds.length ? { appId: { $nin: appIds } } : {});
+    if (!PRESERVED_ACCOUNT_COLLECTIONS.has(name)) {
+        await collection.deleteMany(appIds.length ? { appId: { $nin: appIds } } : {});
+    }
 }
 
 async function mirrorDbCollectionsToMongo(db) {
@@ -1134,9 +1141,39 @@ async function mirrorAuthDbCollectionsToMongo(db) {
     );
 }
 
+function mergePersistedUsers(existingUsers = [], incomingUsers = []) {
+    const merged = [];
+    const findMatch = (user) => merged.findIndex((candidate) =>
+        String(candidate?.id ?? "") === String(user?.id ?? "")
+        || (user?.email && String(candidate?.email || "").toLowerCase() === String(user.email).toLowerCase())
+        || (user?.mobile && String(candidate?.mobile || candidate?.phone || "") === String(user.mobile))
+    );
+    for (const user of [...(Array.isArray(existingUsers) ? existingUsers : []), ...(Array.isArray(incomingUsers) ? incomingUsers : [])]) {
+        if (!user || typeof user !== "object") continue;
+        const index = findMatch(user);
+        if (index < 0) {
+            merged.push({ ...user });
+            continue;
+        }
+        const previous = merged[index];
+        const combined = { ...previous, ...user };
+        // Once archived, a stale active copy cannot silently restore access.
+        if (previous.accountArchived === true) {
+            combined.accountArchived = true;
+            combined.status = "Blocked";
+            combined.archivedAt = previous.archivedAt || combined.archivedAt;
+            combined.archivedBy = previous.archivedBy || combined.archivedBy;
+        }
+        merged[index] = combined;
+    }
+    return merged;
+}
+
 async function persistAuthDbToMongoImmediate(db) {
     if (!isMongoReady()) return false;
     const dbToSave = ensureCollections(cleanRuntimeDb(db));
+    const currentMongoDb = await readMongoAdminUsersDb({ includeSupabaseBackup: false });
+    dbToSave.users = mergePersistedUsers(currentMongoDb?.users || [], dbToSave.users || []);
     const update = { key: MONGO_SNAPSHOT_KEY };
     for (const collectionName of AUTH_DATA_COLLECTIONS) {
         update[`data.${collectionName}`] = dbToSave[collectionName] || [];
@@ -1161,6 +1198,8 @@ function persistAuthDbToMongo(db) {
 async function persistDbToMongoImmediate(db) {
     if (!isMongoReady()) return false;
     const dbToSave = ensureCollections(db);
+    const currentMongoDb = await readMongoAdminUsersDb({ includeSupabaseBackup: false });
+    dbToSave.users = mergePersistedUsers(currentMongoDb?.users || [], dbToSave.users || []);
     await AppData.findOneAndUpdate(
         { key: MONGO_SNAPSHOT_KEY },
         { key: MONGO_SNAPSHOT_KEY, data: dbToSave },
@@ -2534,8 +2573,8 @@ function requireAuth(req, res, next) {
         if (!user) {
             return res.status(401).json({ message: "Login account was not found" });
         }
-        if (user.status === "Blocked") {
-            return res.status(403).json({ message: "This account is blocked" });
+        if (user.status === "Blocked" || user.accountArchived === true) {
+            return res.status(403).json({ message: "This account is blocked or archived" });
         }
         req.currentUser = user;
         next();
@@ -2715,6 +2754,17 @@ function requireTeacher(req, res, next) {
 
 function nextId(items) {
     return items.length ? Math.max(...items.map((item) => Number(item.id) || 0)) + 1 : 1;
+}
+
+function nextUniqueAccountId(records = []) {
+    const existing = new Set((Array.isArray(records) ? records : []).map((record) => String(record?.id || "")));
+    let id;
+    do {
+        // Keep numeric IDs compatible with existing routes while avoiding
+        // collisions between simultaneous Vercel function instances.
+        id = Math.floor(Date.now() / 1000) * 1000000 + crypto.randomInt(0, 1000000);
+    } while (!Number.isSafeInteger(id) || existing.has(String(id)));
+    return id;
 }
 
 const VISIT_HISTORY_LIMIT = Math.max(100, Number(process.env.VISIT_HISTORY_LIMIT || 5000));
@@ -4039,7 +4089,7 @@ app.post("/api/auth/request-signup-otp", async (req, res) => {
     await deleteMongoSignupRequestsByIdentifier({ email, mobile });
 
     const request = {
-        id: nextId(db.signupRequests || []),
+        id: nextUniqueAccountId(db.signupRequests || []),
         name,
         email,
         mobile,
@@ -4118,7 +4168,7 @@ async function createSignup(req, res) {
         return res.status(400).json({ message: "Email or mobile already registered" });
     }
 
-    const userId = nextId(db.users);
+    const userId = nextUniqueAccountId(db.users);
     const studentAccountId = requestedRole === "Student" ? nextStudentAccountId(db) : "";
     const user = {
         id: userId,
@@ -5192,7 +5242,7 @@ app.post("/api/admin/users", requireAuth, requireAdmin, async (req, res) => {
         return res.status(400).json({ message: "Email already exists" });
     }
 
-    const userId = nextId(db.users);
+    const userId = nextUniqueAccountId(db.users);
     const studentAccountId = role === "Student" ? nextStudentAccountId(db) : "";
     const requestedRollNumber = String(req.body.rollNumber || "").trim().toUpperCase();
     const adminPhone = cleanMobile(req.body.phone || "");
@@ -5264,13 +5314,17 @@ app.delete("/api/admin/users/:id/reject", requireAuth, requireAdmin, async (req,
     const db = await readAuthDb("admin-reject-user");
     const user = db.users.find((item) => item.id === Number(req.params.id));
     if (!user) return res.status(404).json({ message: "User not found" });
-    db.users = db.users.filter((item) => item.id !== user.id);
+    user.status = "Blocked";
+    user.accountArchived = true;
+    user.archivedAt = new Date().toISOString();
+    user.archivedBy = req.currentUser?.email || "admin";
+    user.activity = "Account request rejected and archived by admin";
     db.sessions = (db.sessions || []).filter((session) => session.userId !== user.id);
-    logAdmin(db, req.currentUser, "Rejected account request", user.email);
-    await deleteAuthUserBackup(user);
+    logAdmin(db, req.currentUser, "Rejected and archived account request", user.email);
+    await backupAuthUser(user, "admin-reject");
     await writeDbAndWait(db);
-    await deleteMongoAuthRecord("users", user.id);
-    res.json({ message: "Account request rejected and deleted" });
+    await ensureDurableAuthUser(user, "admin-reject");
+    res.json({ message: "Account request archived; user and payment data retained in MongoDB" });
 });
 
 app.put("/api/admin/users/:id", requireAuth, requireAdmin, async (req, res) => {
@@ -5300,7 +5354,13 @@ app.put("/api/admin/users/:id", requireAuth, requireAdmin, async (req, res) => {
     user.phone = String(req.body.phone || user.phone || "").trim();
     user.admissionYear = String(req.body.admissionYear || user.admissionYear || "").trim();
     user.about = String(req.body.about || user.about || "").trim();
-    user.status = req.body.status === "Blocked" ? "Blocked" : "Active";
+    if (req.body.status === "Blocked") user.status = "Blocked";
+    else if (req.body.status === "Active") {
+        user.status = "Active";
+        user.accountArchived = false;
+        delete user.archivedAt;
+        delete user.archivedBy;
+    }
     user.activity = String(req.body.activity || user.activity || "");
 
     if (req.body.password) {
@@ -5396,13 +5456,17 @@ app.delete("/api/admin/users/:id", requireAuth, requireAdmin, async (req, res) =
     if (!user) return res.status(404).json({ message: "User not found" });
     if (user.role === "Admin") return res.status(403).json({ message: "Admin accounts cannot be deleted from this action" });
 
-    db.users = db.users.filter((item) => item.id !== user.id);
+    user.status = "Blocked";
+    user.accountArchived = true;
+    user.archivedAt = new Date().toISOString();
+    user.archivedBy = req.currentUser?.email || "admin";
+    user.activity = "Account archived by admin";
     db.sessions = (db.sessions || []).filter((session) => session.userId !== user.id);
-    logAdmin(db, req.currentUser, "Deleted user account", `${user.name} (${user.role})`);
-    await deleteAuthUserBackup(user);
+    logAdmin(db, req.currentUser, "Archived user account", `${user.name} (${user.role})`);
+    await backupAuthUser(user, "admin-archive");
     await writeDbAndWait(db);
-    await deleteMongoAuthRecord("users", user.id);
-    res.json({ message: "User deleted" });
+    await ensureDurableAuthUser(user, "admin-archive");
+    res.json({ message: "User archived; account and payment data retained in MongoDB" });
 });
 
 app.get("/api/content", async (req, res) => {
