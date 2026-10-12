@@ -139,8 +139,8 @@ const AUTH_BACKUP_REDIS_TOKEN = String(process.env.UPSTASH_REDIS_REST_TOKEN || "
 const AUTH_BACKUP_PREFIX = String(process.env.AUTH_BACKUP_PREFIX || "engilearn:auth:user:");
 const SUPABASE_URL = String(process.env.SUPABASE_URL || "").trim().replace(/\/+$/, "");
 const SUPABASE_SECRET_KEY = String(process.env.SUPABASE_SECRET_KEY || "").trim();
-const SUPABASE_KV_TABLE = String(process.env.SUPABASE_KV_TABLE || "engilearn_kv").trim();
-const SUPABASE_AUTH_SNAPSHOT_KEY = `${AUTH_BACKUP_PREFIX}snapshot`;
+const SUPABASE_KV_TABLE = String(process.env.SUPABASE_KV_TABLE || process.env.SUPABASE_AUTH_BACKUP_TABLE || "engilearn_kv").trim();
+const SUPABASE_AUTH_SNAPSHOT_KEY = String(process.env.SUPABASE_AUTH_SNAPSHOT_KEY || `${AUTH_BACKUP_PREFIX}snapshot`).trim();
 let supabaseBackupDisabledReason = "";
 function authBackupEnabled() {
     return Boolean(AUTH_BACKUP_REDIS_URL && AUTH_BACKUP_REDIS_TOKEN && typeof fetch === "function");
@@ -1693,14 +1693,22 @@ async function upstashRedisCommand(parts) {
 
 async function supabaseKvRequest(path, options = {}) {
     if (!supabaseAuthBackupEnabled()) return null;
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
-        ...options,
-        headers: {
-            apikey: SUPABASE_SECRET_KEY,
-            Authorization: `Bearer ${SUPABASE_SECRET_KEY}`,
-            ...(options.headers || {})
-        }
-    });
+    let response;
+    try {
+        response = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+            ...options,
+            headers: {
+                apikey: SUPABASE_SECRET_KEY,
+                Authorization: `Bearer ${SUPABASE_SECRET_KEY}`,
+                ...(options.headers || {})
+            }
+        });
+    } catch (error) {
+        // Supabase is a secondary auth backup. Stop retrying it on every request
+        // when the network is unavailable; MongoDB remains the primary store.
+        disableSupabaseAuthBackup(`network request failed: ${error?.message || "fetch failed"}`);
+        throw new Error("Supabase auth backup network request failed");
+    }
     if ([401, 403, 404].includes(response.status)) {
         disableSupabaseAuthBackup(`disabled (${response.status}); create ${SUPABASE_KV_TABLE} table and set Supabase service role key in Vercel`);
         return null;
@@ -1833,7 +1841,7 @@ async function backupAuthSnapshot(db, reason = "auth") {
         await supabaseSetAuthBackup(SUPABASE_AUTH_SNAPSHOT_KEY, safeAuthSnapshot(db));
         return true;
     } catch (error) {
-        console.error(`[auth:${reason}] Supabase auth snapshot failed:`, error.message);
+        if (!supabaseBackupDisabledReason) console.error(`[auth:${reason}] Supabase auth snapshot failed:`, error.message);
         return false;
     }
 }
