@@ -200,7 +200,7 @@ const DATA_COLLECTIONS = [
 ];
 // Account mirrors are append/update only. Account removal is handled as an
 // explicit archive operation so a stale serverless snapshot cannot prune users.
-const PRESERVED_ACCOUNT_COLLECTIONS = new Set(["users", "students", "teachers", "admins"]);
+const PRESERVED_ACCOUNT_COLLECTIONS = new Set(["users", "students", "teachers", "admins", "payments"]);
 const allowedOrigins = (process.env.CORS_ORIGINS || "http://localhost:5089,http://127.0.0.1:5089")
     .split(",")
     .map((origin) => origin.trim())
@@ -471,7 +471,7 @@ app.post("/api/toolhub/checkout/webhook", express.raw({ type: "application/json"
             if (user) {
                 grantPaymentAccess(user, payment, payment.verifiedAt, payment.providerPaymentId);
             }
-            writeDb(db);
+            await writeDbAndWait(db);
         }
     }
     res.json({ received: true });
@@ -3657,7 +3657,7 @@ app.delete("/api/admin/logs/:id", requireAuth, requireAdmin, (req, res) => {
     res.json({ message: "Activity log deleted" });
 });
 
-app.delete("/api/admin/payments/:id", requireAuth, requireAdmin, (req, res) => {
+app.delete("/api/admin/payments/:id", requireAuth, requireAdmin, async (req, res) => {
     const db = readDb();
     const key = String(req.params.id || "");
     const matchesPayment = (payment) => [payment?.id, payment?.providerOrderId, payment?.providerPaymentId, payment?.receipt, payment?.createdAt]
@@ -3665,10 +3665,12 @@ app.delete("/api/admin/payments/:id", requireAuth, requireAdmin, (req, res) => {
     const payment = (db.payments || []).find(matchesPayment);
     if (!payment) return res.status(404).json({ message: "Payment history entry not found" });
 
-    db.payments = (db.payments || []).filter((item) => !matchesPayment(item));
-    logAdmin(db, req.currentUser, "Tool Hub payment history removed", payment.providerOrderId || payment.providerPaymentId || payment.receipt || key);
-    writeDb(db);
-    res.json({ message: "Payment history entry removed", payment });
+    payment.isArchived = true;
+    payment.archivedAt = new Date().toISOString();
+    payment.archivedBy = req.currentUser?.email || req.currentUser?.name || "Admin";
+    logAdmin(db, req.currentUser, "Tool Hub payment history archived", payment.providerOrderId || payment.providerPaymentId || payment.receipt || key);
+    await writeDbAndWait(db);
+    res.json({ message: "Payment record archived and retained", payment });
 });
 
 function matchesPaymentKey(payment, key) {
@@ -3916,7 +3918,7 @@ app.post("/api/toolhub/checkout/order", requireAuth, async (req, res) => {
         const order = await response.json();
         if (!response.ok || !order.id) throw new Error(order.error?.description || "Razorpay order creation failed");
         db.payments = [{
-            id: nextId(db.payments || []),
+            id: nextUniqueAccountId(db.payments || []),
             type: product.type,
             product: product.key,
             provider: "Razorpay",
@@ -3939,7 +3941,7 @@ app.post("/api/toolhub/checkout/order", requireAuth, async (req, res) => {
             currency: "INR",
             status: "Created",
             createdAt: new Date().toISOString()
-        }, ...(db.payments || [])].slice(0, 500);
+        }, ...(db.payments || [])];
         await writeDbAndWait(db);
     res.status(201).json({
             keyId: razorpayKeyId(),
@@ -4003,7 +4005,7 @@ app.post("/api/toolhub/checkout/verify", requireAuth, async (req, res) => {
         payment.status = `Gateway ${razorpayPayment.status || "Pending"}`;
         payment.providerPaymentId = paymentId;
         payment.gatewayStatus = razorpayPayment.status || "";
-        writeDb(db);
+        await writeDbAndWait(db);
         return res.status(409).json({ message: "Payment is not captured yet. Please wait and try again.", verified: false });
     }
     payment.status = "Paid";
@@ -4016,7 +4018,7 @@ app.post("/api/toolhub/checkout/verify", requireAuth, async (req, res) => {
     if (user) {
         grantPaymentAccess(user, payment, payment.verifiedAt, paymentId);
     }
-    writeDb(db);
+    await writeDbAndWait(db);
     res.json({
         message: String(payment.product || payment.type || "").toLowerCase().includes("repeatedquestion")
             ? "Payment verified. Most Repeated Questions unlocked."
