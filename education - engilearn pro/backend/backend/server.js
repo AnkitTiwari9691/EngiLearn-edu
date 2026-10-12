@@ -1158,7 +1158,7 @@ function mergePersistedUsers(existingUsers = [], incomingUsers = []) {
         const previous = merged[index];
         const combined = { ...previous, ...user };
         // Once archived, a stale active copy cannot silently restore access.
-        if (previous.accountArchived === true) {
+        if (previous.accountArchived === true && user.accountArchived !== false) {
             combined.accountArchived = true;
             combined.status = "Blocked";
             combined.archivedAt = previous.archivedAt || combined.archivedAt;
@@ -2591,7 +2591,7 @@ function requireAdmin(req, res, next) {
         return res.status(403).json({ message: "Admin access required" });
     }
 
-    if (user.status === "Blocked") {
+    if (user.status === "Blocked" || user.accountArchived === true) {
         return res.status(403).json({ message: "This admin account is blocked" });
     }
 
@@ -2728,7 +2728,7 @@ function requireStudent(req, res, next) {
         return res.status(403).json({ message: "Student access required" });
     }
 
-    if (user.status === "Blocked") {
+    if (user.status === "Blocked" || user.accountArchived === true) {
         return res.status(403).json({ message: "This account is blocked" });
     }
 
@@ -2744,7 +2744,7 @@ function requireTeacher(req, res, next) {
         return res.status(403).json({ message: "Teacher access required" });
     }
 
-    if (user.status === "Blocked") {
+    if (user.status === "Blocked" || user.accountArchived === true) {
         return res.status(403).json({ message: "This account is blocked" });
     }
 
@@ -4393,7 +4393,7 @@ app.post("/api/auth/login", async (req, res) => {
     }
     ensureAccountApprovalAllowed(db, user);
 
-    if (user.status === "Blocked") {
+    if (user.status === "Blocked" || user.accountArchived === true) {
         return res.status(403).json({ message: "This account is blocked" });
     }
 
@@ -4552,7 +4552,7 @@ app.post("/api/auth/send-login-otp", async (req, res) => {
         return res.status(404).json({ message: "Account not found" });
     }
     ensureAccountApprovalAllowed(db, user);
-    if (user.status === "Blocked") return res.status(403).json({ message: "This account is blocked" });
+    if (user.status === "Blocked" || user.accountArchived === true) return res.status(403).json({ message: "This account is blocked" });
     const twilioAdminLogin = requiresTwilioAdminLogin(user);
     if (twilioAdminLogin && (SMS_PROVIDER !== "twilio" || !smsProviderConfigured())) {
         return res.status(503).json({
@@ -4612,7 +4612,7 @@ app.post("/api/auth/verify-login-otp", async (req, res) => {
     await persistAuthLookupRepair(db);
     if (!user) return res.status(404).json({ message: "Account not found" });
     ensureAccountApprovalAllowed(db, user);
-    if (user.status === "Blocked") return res.status(403).json({ message: "This account is blocked" });
+    if (user.status === "Blocked" || user.accountArchived === true) return res.status(403).json({ message: "This account is blocked" });
     const verifiedAdminEmailOtp = normalizeRole(user.role) === "Admin" && emailDeliveryOk(user);
     if (requiresTwilioAdminLogin(user) && !verifiedAdminEmailOtp && !(smsDeliveryOk(user) && user.otpDelivery?.sms?.provider === "twilio")) {
         clearOtp(user);
@@ -4668,7 +4668,7 @@ app.get("/api/auth/verify", requireAuth, (req, res) => {
     const db = readDb();
     const user = db.users.find((item) => item.id === req.auth.id);
 
-    if (!user || user.status === "Blocked") {
+    if (!user || user.status === "Blocked" || user.accountArchived === true) {
         return res.status(401).json({ message: "Token user is not active" });
     }
 
@@ -4678,7 +4678,7 @@ app.get("/api/auth/verify", requireAuth, (req, res) => {
 app.get("/api/user/profile", requireAuth, (req, res) => {
     const db = readDb();
     const user = db.users.find((item) => item.id === req.auth.id);
-    if (!user || user.status === "Blocked") {
+    if (!user || user.status === "Blocked" || user.accountArchived === true) {
         return res.status(404).json({ message: "User profile not found" });
     }
     res.json({ user: publicUser(user) });
@@ -5405,6 +5405,9 @@ app.patch("/api/admin/users/:id/status", requireAuth, requireAdmin, async (req, 
         return res.status(404).json({ message: "User not found" });
     }
 
+    if (user.accountArchived === true) {
+        return res.status(400).json({ message: "Archived accounts can only be restored from account details" });
+    }
     if (user.role === "Admin") {
         if (!isMainAdmin(req.currentUser)) {
             return res.status(403).json({ message: "Only Main Admin can block or unblock admin accounts" });
