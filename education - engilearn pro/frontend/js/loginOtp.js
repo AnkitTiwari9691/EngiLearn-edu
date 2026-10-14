@@ -74,6 +74,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     async function sendOtp({ resendRequest = false } = {}) {
         const button = resendRequest ? resend : sendForm.querySelector("button[type='submit']");
+        const hadActiveLoginOtp = !verifyForm.hidden
+            && Number(sessionStorage.getItem("login_otp_expires_at") || 0) > Date.now();
         AuthUI.setLoading(button, true, resendRequest ? "Resending..." : "Sending...");
         AuthUI.alert(resendRequest
             ? "Resending OTP. Please wait while EngiLearn contacts your email or mobile."
@@ -87,10 +89,13 @@ document.addEventListener("DOMContentLoaded", () => {
             AuthUI.alert(AuthUI.otpMessage(data, "OTP sent successfully for login."), "success");
             AuthUI.startCountdown(resend, 60);
         } catch (error) {
-            if (identifier.value) {
-                sessionStorage.setItem("login_otp_identifier", identifier.value);
-                selectedRole() ? sessionStorage.setItem("login_otp_role", selectedRole()) : sessionStorage.removeItem("login_otp_role");
-                verifyForm.hidden = false;
+            if (!resendRequest || !hadActiveLoginOtp) {
+                sessionStorage.removeItem("login_otp_identifier");
+                sessionStorage.removeItem("login_otp_role");
+                sessionStorage.removeItem("login_otp_expires_at");
+                verifyForm.hidden = true;
+                statusPanel.hidden = true;
+                clearInterval(timerId);
             }
             AuthUI.alert(error.message, "error");
         } finally {
@@ -117,6 +122,14 @@ document.addEventListener("DOMContentLoaded", () => {
             AuthUI.alert("OTP login successful.", "success");
             AuthUI.redirectByRole(data.user);
         } catch (error) {
+            if (/OTP was not requested for this action/i.test(error.message || "")) {
+                sessionStorage.removeItem("login_otp_identifier");
+                sessionStorage.removeItem("login_otp_role");
+                sessionStorage.removeItem("login_otp_expires_at");
+                verifyForm.hidden = true;
+                statusPanel.hidden = true;
+                clearInterval(timerId);
+            }
             AuthUI.alert(error.message, "error");
         } finally {
             AuthUI.setLoading(button, false);
