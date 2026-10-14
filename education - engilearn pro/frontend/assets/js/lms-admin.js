@@ -505,8 +505,29 @@ const adminLms = {
         };
     },
 
-    async load() {
+    async restoreAdminSession(forceRefresh = false) {
         try {
+            if (forceRefresh || !EngiLearnAPI.token) {
+                const refreshed = await EngiLearnAPI.refreshSession();
+                if (refreshed.user) localStorage.setItem("mini_currentUser", JSON.stringify(refreshed.user));
+            }
+            if (!this.hasStoredAdminSession() && EngiLearnAPI.token) {
+                const session = await EngiLearnAPI.request("/auth/me");
+                if (session.user) localStorage.setItem("mini_currentUser", JSON.stringify(session.user));
+            }
+            return this.hasStoredAdminSession();
+        } catch (error) {
+            return false;
+        }
+    },
+
+    async load(sessionRecoveryAttempted = false) {
+        let attemptedRecovery = sessionRecoveryAttempted;
+        try {
+            if (!EngiLearnAPI.token && !attemptedRecovery) {
+                attemptedRecovery = true;
+                await this.restoreAdminSession();
+            }
             const [lmsData, analyticsData, usersData] = await Promise.all([
                 EngiLearnAPI.getAdminLms(),
                 EngiLearnAPI.getAnalytics().catch(() => null),
@@ -531,6 +552,12 @@ const adminLms = {
             };
             this.render();
         } catch (error) {
+            if (!attemptedRecovery && error.status === 401) {
+                attemptedRecovery = true;
+                if (await this.restoreAdminSession(true)) {
+                    return this.load(true);
+                }
+            }
             if (this.hasStoredAdminSession()) {
                 this.data = this.buildOfflineAdminData(error);
                 this.analytics = {
