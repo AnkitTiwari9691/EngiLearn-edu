@@ -2573,7 +2573,10 @@ async function requireAuth(req, res, next) {
         // Serverless instances can retain an old local snapshot after another
         // instance completes OTP login. Read the durable auth snapshot so the
         // newly issued token and its account are checked against current state.
-        db = await readMongoAuthUsersDb() || readDb();
+        // The auth snapshot can be missing an account even while its durable
+        // role collection still has it. Merge the user/admin collections into
+        // the fresh auth view before deciding that a signed-in account vanished.
+        db = await readMongoAdminUsersDb({ includeSupabaseBackup: false }) || readDb();
     } catch (error) {
         console.error("[auth-required] Mongo auth-state read failed:", error.message);
         return res.status(503).json({ message: "Could not check your login right now. Please retry." });
@@ -4661,7 +4664,7 @@ app.post("/api/auth/refresh-token", async (req, res) => {
 
     let db;
     try {
-        db = await readMongoAuthUsersDb() || readDb();
+        db = await readMongoAdminUsersDb({ includeSupabaseBackup: false }) || readDb();
     } catch (error) {
         console.error("[refresh-token] Mongo auth-state read failed:", error.message);
         return res.status(503).json({ message: "Could not check your login right now. Please retry." });
