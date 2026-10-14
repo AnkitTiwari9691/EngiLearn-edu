@@ -525,8 +525,7 @@ const adminLms = {
         let attemptedRecovery = sessionRecoveryAttempted;
         try {
             if (!EngiLearnAPI.token && !attemptedRecovery) {
-                attemptedRecovery = true;
-                await this.restoreAdminSession();
+                attemptedRecovery = await this.restoreAdminSession();
             }
             const [lmsData, analyticsData, usersData] = await Promise.all([
                 EngiLearnAPI.getAdminLms(),
