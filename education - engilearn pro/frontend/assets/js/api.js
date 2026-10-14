@@ -186,6 +186,10 @@ const EngiLearnAPI = {
                     await this.refreshSession();
                     return this.request(path, { ...options, _retried: true });
                 } catch (refreshError) {
+                    // A server/database outage does not mean the saved login is
+                    // invalid. Preserve it so the user is not forced through OTP
+                    // again when refresh can be retried.
+                    if (refreshError.status !== 401) throw refreshError;
                     this.token = "";
                     localStorage.removeItem("mini_currentUser");
                 }

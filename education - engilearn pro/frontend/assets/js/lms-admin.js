@@ -517,6 +517,7 @@ const adminLms = {
             }
             return this.hasStoredAdminSession();
         } catch (error) {
+            if (error?.status !== 401) throw error;
             return false;
         }
     },
@@ -553,8 +554,12 @@ const adminLms = {
         } catch (error) {
             if (!attemptedRecovery && error.status === 401) {
                 attemptedRecovery = true;
-                if (await this.restoreAdminSession(true)) {
-                    return this.load(true);
+                try {
+                    if (await this.restoreAdminSession(true)) {
+                        return this.load(true);
+                    }
+                } catch (recoveryError) {
+                    error = recoveryError;
                 }
             }
             if (this.hasStoredAdminSession()) {
@@ -571,8 +576,24 @@ const adminLms = {
                 this.showActionStatus("Backend is offline, so this admin page is showing saved browser data. Start backend to update live records.", "warning");
                 return;
             }
+            if (error.status !== 401) {
+                this.renderAdminSessionUnavailable(error.message);
+                return;
+            }
             this.renderAdminLogin(error.message);
         }
+    },
+
+    renderAdminSessionUnavailable(message = "EngiLearn could not check your login right now") {
+        document.querySelector(".lms-main").innerHTML = `
+            <div class="lms-panel lms-auth-card">
+                <h2>Checking Admin Session</h2>
+                <p class="lms-meta">${this.escapeHtml(message)}. Your saved login has not been cleared. Try again when the server is reachable.</p>
+                <button class="lms-btn wide" id="retryAdminSession" type="button">Retry</button>
+                <a class="lms-btn secondary" href="../index.html">Back Home</a>
+            </div>
+        `;
+        document.getElementById("retryAdminSession")?.addEventListener("click", () => this.load());
     },
 
     renderAdminLogin(message = "Admin login required") {
