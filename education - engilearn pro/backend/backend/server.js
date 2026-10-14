@@ -993,6 +993,16 @@ async function readMongoAdminUsersDb({ includeSupabaseBackup = true } = {}) {
             });
             if (!existing) {
                 mergedUsers.push(normalizeUser({ ...record, role: record.role || role || "Student" }));
+            } else if (
+                role === "Admin"
+                && !existing.refreshTokenHash
+                && record.refreshTokenHash
+                && normalizeRole(existing.role) === "Admin"
+            ) {
+                // A default admin can be synthesized while normalizing a stale
+                // snapshot. Preserve the durable role collection's active
+                // refresh proof so that the user can recover that session.
+                existing.refreshTokenHash = record.refreshTokenHash;
             }
             // The auth snapshot is the session source of truth. Role collections
             // are asynchronous mirrors and may contain a stale refresh hash;
@@ -2596,7 +2606,19 @@ async function requireAuth(req, res, next) {
         if (isTokenBlacklisted(db, token)) {
             return res.status(401).json({ message: "Token has been logged out" });
         }
-        const user = db.users.find((item) => Number(item.id) === Number(req.auth.id));
+        const user = db.users.find((item) => Number(item.id) === Number(req.auth.id))
+            || (() => {
+                // Access tokens are signed by us and carry the verified email
+                // and role. Recover old sessions whose account id was changed
+                // by account normalization, but only when that identity maps
+                // to exactly one active record of the same role.
+                const signedEmail = cleanEmail(req.auth.email || "");
+                const signedRole = normalizeRole(req.auth.role);
+                if (!signedEmail || !signedRole) return null;
+                const matches = db.users.filter((item) => cleanEmail(item.email || "") === signedEmail
+                    && normalizeRole(item.role) === signedRole);
+                return matches.length === 1 ? matches[0] : null;
+            })();
         if (!user) {
             return res.status(401).json({ message: "Login account was not found" });
         }
@@ -4679,8 +4701,11 @@ app.post("/api/auth/refresh-token", async (req, res) => {
         console.error("[refresh-token] Mongo auth-state read failed:", error.message);
         return res.status(503).json({ message: "Could not check your login right now. Please retry." });
     }
-    const user = db.users.find((item) => Number(item.id) === Number(payload.id));
-    if (!user || user.refreshTokenHash !== hashToken(refreshToken)) {
+    const refreshHash = hashToken(refreshToken);
+    const user = db.users.find((item) => Number(item.id) === Number(payload.id)
+        && item.refreshTokenHash === refreshHash)
+        || db.users.find((item) => item.refreshTokenHash === refreshHash);
+    if (!user) {
         clearRefreshCookie(res);
         return res.status(401).json({ message: "Invalid refresh token" });
     }
