@@ -8,6 +8,23 @@
   },
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
+      "missing": [
+        {
+          "type": "host",
+          "value": "engilearn-edu.vercel.app"
+        }
+      ],
+      "destination": "https://engilearn-edu.vercel.app/:path*",
+      "permanent": false
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true
