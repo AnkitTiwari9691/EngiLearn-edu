@@ -969,13 +969,6 @@ async function readMongoAdminUsersDb({ includeSupabaseBackup = true } = {}) {
     if (!isMongoReady()) return null;
     const primaryDb = await readMongoAuthUsersDb();
     const mergedUsers = [...(primaryDb?.users || [])];
-    const hasLookupMatch = (candidate) => mergedUsers.some((user) => {
-        if (!candidate) return false;
-        if (candidate.id && user.id && String(candidate.id) === String(user.id)) return true;
-        const candidateKeys = userIdentifierKeys(candidate);
-        const userKeys = userIdentifierKeys(user);
-        return [...candidateKeys].some((key) => userKeys.has(key));
-    });
     const accountCollections = await Promise.all([
         ["users", null],
         ["students", "Student"],
@@ -991,8 +984,19 @@ async function readMongoAdminUsersDb({ includeSupabaseBackup = true } = {}) {
     }
     accountCollections.forEach(({ records, role }) => {
         records.forEach((record) => {
-            if (!record || hasLookupMatch(record)) return;
-            mergedUsers.push(normalizeUser({ ...record, role: record.role || role || "Student" }));
+            if (!record) return;
+            const existing = mergedUsers.find((user) => {
+                if (record.id && user.id && String(record.id) === String(user.id)) return true;
+                const recordKeys = userIdentifierKeys(record);
+                const userKeys = userIdentifierKeys(user);
+                return [...recordKeys].some((key) => userKeys.has(key));
+            });
+            if (!existing) {
+                mergedUsers.push(normalizeUser({ ...record, role: record.role || role || "Student" }));
+            }
+            // The auth snapshot is the session source of truth. Role collections
+            // are asynchronous mirrors and may contain a stale refresh hash;
+            // only use them to recover accounts missing from the snapshot.
         });
     });
     return ensureCollections({ ...(primaryDb || {}), users: mergedUsers });
