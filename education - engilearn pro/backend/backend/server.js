@@ -2555,7 +2555,7 @@ async function verifyOtpForUser(user, otp, purpose) {
     return { ok: true };
 }
 
-function requireAuth(req, res, next) {
+async function requireAuth(req, res, next) {
     const token = tokenFromRequest(req);
 
     if (!token) {
@@ -2563,12 +2563,26 @@ function requireAuth(req, res, next) {
     }
 
     try {
-        const db = readDb();
+        req.auth = jwt.verify(token, JWT_SECRET);
+    } catch (error) {
+        return res.status(401).json({ message: "Invalid or expired login" });
+    }
+
+    let db;
+    try {
+        // Serverless instances can retain an old local snapshot after another
+        // instance completes OTP login. Read the durable auth snapshot so the
+        // newly issued token and its account are checked against current state.
+        db = await readMongoAuthUsersDb() || readDb();
+    } catch (error) {
+        console.error("[auth-required] Mongo auth-state read failed:", error.message);
+        return res.status(503).json({ message: "Could not check your login right now. Please retry." });
+    }
+
+    try {
         if (isTokenBlacklisted(db, token)) {
-            writeDb(db);
             return res.status(401).json({ message: "Token has been logged out" });
         }
-        req.auth = jwt.verify(token, JWT_SECRET);
         const user = db.users.find((item) => Number(item.id) === Number(req.auth.id));
         if (!user) {
             return res.status(401).json({ message: "Login account was not found" });
@@ -2579,15 +2593,15 @@ function requireAuth(req, res, next) {
         req.currentUser = user;
         next();
     } catch (error) {
-        res.status(401).json({ message: "Invalid or expired login" });
+        console.error("[auth-required] Token authorization failed:", error.message);
+        return res.status(401).json({ message: "Invalid or expired login" });
     }
 }
 
 function requireAdmin(req, res, next) {
-    const db = readDb();
-    const user = db.users.find((item) => item.id === req.auth.id);
+    const user = req.currentUser;
 
-    if (!user || user.role !== "Admin") {
+    if (!user || normalizeRole(user.role) !== "Admin") {
         return res.status(403).json({ message: "Admin access required" });
     }
 
@@ -2721,10 +2735,9 @@ function findPyqDuplicate(db, item, ignoreId = null) {
 }
 
 function requireStudent(req, res, next) {
-    const db = readDb();
-    const user = db.users.find((item) => item.id === req.auth.id);
+    const user = req.currentUser;
 
-    if (!user || user.role !== "Student") {
+    if (!user || normalizeRole(user.role) !== "Student") {
         return res.status(403).json({ message: "Student access required" });
     }
 
@@ -2737,10 +2750,9 @@ function requireStudent(req, res, next) {
 }
 
 function requireTeacher(req, res, next) {
-    const db = readDb();
-    const user = db.users.find((item) => item.id === req.auth.id);
+    const user = req.currentUser;
 
-    if (!user || user.role !== "Teacher") {
+    if (!user || normalizeRole(user.role) !== "Teacher") {
         return res.status(403).json({ message: "Teacher access required" });
     }
 
@@ -4635,40 +4647,44 @@ app.post("/api/auth/verify-login-otp", async (req, res) => {
     return issueAuthSession(res, db, user, "OTP login successful");
 });
 
-app.post("/api/auth/refresh-token", (req, res) => {
-    const db = readDb();
+app.post("/api/auth/refresh-token", async (req, res) => {
     const refreshToken = req.cookies?.[COOKIE_NAME];
     if (!refreshToken) return res.status(401).json({ message: "Refresh token missing" });
 
+    let payload;
     try {
-        const payload = jwt.verify(refreshToken, REFRESH_TOKEN_SECRET);
-        const user = db.users.find((item) => item.id === payload.id);
-        if (!user || user.refreshTokenHash !== hashToken(refreshToken)) {
-            clearRefreshCookie(res);
-            return res.status(401).json({ message: "Invalid refresh token" });
-        }
-        logAudit(db, req, "Refresh token rotated", user.email || user.mobile, user);
-        return issueAuthSession(res, db, user, "Token refreshed", req);
+        payload = jwt.verify(refreshToken, REFRESH_TOKEN_SECRET);
     } catch (error) {
         clearRefreshCookie(res);
         return res.status(401).json({ message: "Refresh token expired or invalid" });
     }
+
+    let db;
+    try {
+        db = await readMongoAuthUsersDb() || readDb();
+    } catch (error) {
+        console.error("[refresh-token] Mongo auth-state read failed:", error.message);
+        return res.status(503).json({ message: "Could not check your login right now. Please retry." });
+    }
+    const user = db.users.find((item) => Number(item.id) === Number(payload.id));
+    if (!user || user.refreshTokenHash !== hashToken(refreshToken)) {
+        clearRefreshCookie(res);
+        return res.status(401).json({ message: "Invalid refresh token" });
+    }
+    logAudit(db, req, "Refresh token rotated", user.email || user.mobile, user);
+    return issueAuthSession(res, db, user, "Token refreshed", req);
 });
 
 app.get("/api/auth/me", requireAuth, (req, res) => {
-    const db = readDb();
-    const user = db.users.find((item) => item.id === req.auth.id);
-
-    if (!user) {
+    if (!req.currentUser) {
         return res.status(404).json({ message: "User not found" });
     }
 
-    res.json({ user: publicUser(user) });
+    res.json({ user: publicUser(req.currentUser) });
 });
 
 app.get("/api/auth/verify", requireAuth, (req, res) => {
-    const db = readDb();
-    const user = db.users.find((item) => item.id === req.auth.id);
+    const user = req.currentUser;
 
     if (!user || user.status === "Blocked" || user.accountArchived === true) {
         return res.status(401).json({ message: "Token user is not active" });
@@ -4678,8 +4694,7 @@ app.get("/api/auth/verify", requireAuth, (req, res) => {
 });
 
 app.get("/api/user/profile", requireAuth, (req, res) => {
-    const db = readDb();
-    const user = db.users.find((item) => item.id === req.auth.id);
+    const user = req.currentUser;
     if (!user || user.status === "Blocked" || user.accountArchived === true) {
         return res.status(404).json({ message: "User profile not found" });
     }
