@@ -39,9 +39,18 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         AuthUI.setLoading(button, true, "Saving...");
         try {
-            await EngiLearnAPI.resetPassword({ identifier: identifier.value, role: selectedRole(), newPassword });
+            const resetData = await EngiLearnAPI.resetPassword({ identifier: identifier.value, role: selectedRole(), newPassword });
             localStorage.removeItem("engilearn_token");
             localStorage.removeItem("mini_currentUser");
+            const resetRole = String(resetData.user?.role || selectedRole() || "").toLowerCase();
+            if (resetRole === "admin" || resetRole === "academic admin" || resetRole === "content admin") {
+                const params = new URLSearchParams({ role: "Admin", identifier: identifier.value.trim(), returnTo: "pages/admin.html", autoSend: "1" });
+                AuthUI.alert("Password saved. Admin sign-in uses OTP; continue to verify your account.", "success");
+                sessionStorage.removeItem("reset_identifier");
+                sessionStorage.removeItem("reset_role");
+                setTimeout(() => { window.location.href = `login-otp.html?${params.toString()}`; }, 600);
+                return;
+            }
             const loginData = await EngiLearnAPI.login(identifier.value, newPassword, selectedRole());
             AuthUI.saveSession(loginData);
             AuthUI.alert("Password reset successful. Logging in with your new password...", "success");

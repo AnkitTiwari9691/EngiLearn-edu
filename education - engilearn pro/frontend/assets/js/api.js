@@ -201,6 +201,7 @@ const EngiLearnAPI = {
                 : `Request failed (${response.status}).`;
             const error = new Error(data.message || data.error || responseText.trim() || fallbackMessage);
             error.status = response.status;
+            error.code = data.code || "";
             error.requestId = response.headers.get("X-Request-Id") || "";
             throw error;
         }

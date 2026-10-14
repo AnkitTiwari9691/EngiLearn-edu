@@ -56,12 +56,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const savedIdentifier = sessionStorage.getItem("login_otp_identifier") || "";
     const savedRole = sessionStorage.getItem("login_otp_role") || "";
-    if (savedIdentifier) {
-        identifier.value = savedIdentifier;
+    const query = new URLSearchParams(window.location.search);
+    const initialIdentifier = query.get("identifier") || savedIdentifier;
+    const initialRole = query.get("role") || savedRole;
+    if (initialIdentifier) {
+        identifier.value = initialIdentifier;
+    }
+    if (initialRole) role.value = initialRole;
+    if (savedIdentifier && savedIdentifier === initialIdentifier) {
         verifyForm.hidden = false;
         showOtpStatus({ restored: true });
     }
-    if (savedRole) role.value = savedRole;
 
     function selectedRole() {
         const value = String(role?.value || "").trim();
@@ -121,4 +126,8 @@ document.addEventListener("DOMContentLoaded", () => {
     resend?.addEventListener("click", () => {
         sendOtp({ resendRequest: true });
     });
+
+    if (query.get("autoSend") === "1" && initialIdentifier && initialRole) {
+        sendOtp();
+    }
 });

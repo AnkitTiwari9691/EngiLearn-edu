@@ -553,38 +553,28 @@ const adminLms = {
         document.querySelector(".lms-main").innerHTML = `
             <div class="lms-panel lms-auth-card">
                 <h2>Admin Login Required</h2>
-                <p class="lms-meta">${this.escapeHtml(message)}. Login here to load dashboard details.</p>
-                <div class="lms-alert info">Admin must create a password with Forgot Password / OTP before first login.</div>
+                <p class="lms-meta">${this.escapeHtml(message)}. Admin accounts sign in with a one-time code.</p>
+                <div class="lms-alert info">Enter the email or mobile number registered to this admin account, then verify the OTP.</div>
                 <form class="lms-form" id="adminInlineLoginForm">
-                    <label class="wide">Admin ID or Email<input name="identifier" value="ADMIN001" required></label>
-                    <label class="wide">Password<input name="password" type="password" placeholder="Your own password" required></label>
-                    <button class="lms-btn wide" type="submit"><i class="fas fa-sign-in-alt"></i> Open Admin Dashboard</button>
+                    <label class="wide">Admin email or mobile<input name="identifier" value="" autocomplete="username" required></label>
+                    <button class="lms-btn wide" type="submit"><i class="fas fa-key"></i> Continue to OTP Sign In</button>
                     <div class="lms-form-status wide" id="adminInlineLoginStatus" aria-live="polite"></div>
                 </form>
                 <a class="lms-btn secondary" href="../index.html">Back Home</a>
             </div>
         `;
-        document.getElementById("adminInlineLoginForm").addEventListener("submit", (event) => this.inlineAdminLogin(event));
+        document.getElementById("adminInlineLoginForm").addEventListener("submit", (event) => this.inlineAdminOtp(event));
     },
 
-    async inlineAdminLogin(event) {
+    inlineAdminOtp(event) {
         event.preventDefault();
         const status = document.getElementById("adminInlineLoginStatus");
         const form = Object.fromEntries(new FormData(event.target));
-        status.className = "lms-form-status wide";
-        status.textContent = "Checking admin account...";
-
-        try {
-            const data = await EngiLearnAPI.login(form.identifier, form.password, "Admin");
-            EngiLearnAPI.token = data.token;
-            localStorage.setItem("mini_currentUser", JSON.stringify(data.user));
-            status.classList.add("success");
-            status.textContent = "Admin login successful. Loading dashboard...";
-            window.location.reload();
-        } catch (error) {
-            status.classList.add("error");
-            status.textContent = error.message || "Admin login failed.";
-        }
+        const identifier = String(form.identifier || "").trim();
+        if (!identifier) return;
+        status.textContent = "Opening secure OTP sign in...";
+        const params = new URLSearchParams({ role: "Admin", identifier, returnTo: "pages/admin.html", autoSend: "1" });
+        window.location.href = `../login-otp.html?${params.toString()}`;
     },
 
     render() {

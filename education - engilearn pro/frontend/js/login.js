@@ -22,6 +22,11 @@ document.addEventListener("DOMContentLoaded", () => {
             AuthUI.alert("Login successful. Opening dashboard...", "success");
             AuthUI.redirectByRole(data.user);
         } catch (error) {
+            if (error.code === "TWILIO_OTP_LOGIN_REQUIRED") {
+                const params = new URLSearchParams({ role: "Admin", identifier: String(payload.identifier || "").trim(), autoSend: "1" });
+                AuthUI.alert(`Admin sign-in uses a one-time code. <a href="login-otp.html?${params.toString()}">Continue to OTP sign in</a>.`, "info");
+                return;
+            }
             const needsPasswordSetup = /create your own password|forgot password|otp reset/i.test(error.message || "");
             if (needsPasswordSetup) {
                 sessionStorage.setItem("reset_identifier", String(payload.identifier || "").trim());
