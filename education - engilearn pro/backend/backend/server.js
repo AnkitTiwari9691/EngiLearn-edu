@@ -1604,6 +1604,12 @@ async function ensureDurableAuthUser(user, reason = "auth") {
 async function persistAuthSessionToMongoImmediate(db, user, session) {
     if (!isMongoReady() || !user || !session) return false;
     const dbToSave = ensureCollections(cleanRuntimeDb(db));
+    // A serverless instance may have loaded its in-memory auth snapshot before
+    // another instance created or repaired an account. Read the current durable
+    // snapshot and merge it before writing a session, so a successful login on
+    // a stale instance cannot erase accounts needed by the next request.
+    const currentMongoDb = await readMongoAdminUsersDb({ includeSupabaseBackup: false });
+    dbToSave.users = mergePersistedUsers(currentMongoDb?.users || [], dbToSave.users || []);
     const roleCollection = normalizeRole(user.role) === "Admin"
         ? "admins"
         : normalizeRole(user.role) === "Teacher" ? "teachers" : "students";
