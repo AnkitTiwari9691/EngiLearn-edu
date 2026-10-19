@@ -9,7 +9,7 @@ Disallow: /dashboard
 Disallow: /pages/dashboard
 Disallow: /pages/teacher
 Disallow: /pages/profile
-Disallow: /login
+Disallow: /login-otp
 Disallow: /signup
 Disallow: /reset-password
 Disallow: /forgot-password
