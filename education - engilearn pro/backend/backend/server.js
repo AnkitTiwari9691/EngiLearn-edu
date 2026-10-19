@@ -201,17 +201,25 @@ const DATA_COLLECTIONS = [
 // Account mirrors are append/update only. Account removal is handled as an
 // explicit archive operation so a stale serverless snapshot cannot prune users.
 const PRESERVED_ACCOUNT_COLLECTIONS = new Set(["users", "students", "teachers", "admins", "payments"]);
-const allowedOrigins = (process.env.CORS_ORIGINS || "http://localhost:5089,http://127.0.0.1:5089")
-    .split(",")
-    .map((origin) => origin.trim())
-    .filter(Boolean);
+// Keep the production site origins allowed even when CORS_ORIGINS is set in
+// the hosting environment. Previously that variable replaced the defaults,
+// which caused requests from the custom domain to fail with "Origin not allowed".
+const allowedOrigins = new Set([
+    "https://www.engilearn-edu.online",
+    "https://engilearn-edu.online",
+    "https://engilearn-edu.vercel.app",
+    "http://localhost:5089",
+    "http://127.0.0.1:5089",
+    ...(process.env.CORS_ORIGINS || "").split(",")
+].map((origin) => origin.trim().replace(/\/$/, "").toLowerCase()).filter(Boolean));
 
 function isAllowedCorsOrigin(origin) {
     if (!origin) return true;
-    if (allowedOrigins.includes(origin)) return true;
 
     try {
-        const { hostname } = new URL(origin);
+        const parsedOrigin = new URL(origin);
+        if (allowedOrigins.has(parsedOrigin.origin.toLowerCase())) return true;
+        const { hostname } = parsedOrigin;
         return ["localhost", "127.0.0.1", "::1"].includes(hostname)
             || /\.devtunnels\.ms$/i.test(hostname)
             || /\.vercel\.app$/i.test(hostname);
