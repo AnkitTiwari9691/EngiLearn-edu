@@ -270,7 +270,6 @@ async function loadPublicContent() {
     backendContent = readLocalJson("admin_content", backendContent) || backendContent;
     backendLectures = readLocalJson("backend_lectures", backendLectures) || backendLectures;
     backendAiTools = readLocalJson("engilearn_ai_tools", backendAiTools) || backendAiTools;
-    await loadStaticPyqContent();
     window.engilearnPlatformSettings = platformSettings;
     window.dispatchEvent(new CustomEvent("engilearn:settings", { detail: platformSettings }));
 
@@ -345,6 +344,41 @@ async function loadPublicContent() {
     } else {
         console.warn("Using default AI tools only:", toolsResult.reason?.message || toolsResult.reason);
     }
+}
+
+function initLazyStaticPyqContent() {
+    const section = document.getElementById("pyq");
+    if (!section) return;
+
+    let started = false;
+    const load = () => {
+        if (started) return;
+        started = true;
+        loadStaticPyqContent().then(() => renderPyq());
+    };
+
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+            if (!entries.some((entry) => entry.isIntersecting)) return;
+            observer.disconnect();
+            load();
+        }, { rootMargin: "700px 0px" });
+        observer.observe(section);
+        section.addEventListener("focusin", load, { once: true });
+        return;
+    }
+
+    const checkPosition = () => {
+        const bounds = section.getBoundingClientRect();
+        if (bounds.top > window.innerHeight + 700 || bounds.bottom < -700) return;
+        window.removeEventListener("scroll", checkPosition);
+        window.removeEventListener("resize", checkPosition);
+        load();
+    };
+    window.addEventListener("scroll", checkPosition, { passive: true });
+    window.addEventListener("resize", checkPosition, { passive: true });
+    section.addEventListener("focusin", load, { once: true });
+    checkPosition();
 }
 function currentUserIsAdmin() {
     try {
@@ -3827,6 +3861,7 @@ document.addEventListener("DOMContentLoaded", () => {
     applySectionVisibility();
     initVideoLectures();
     initPyqFilters();
+    initLazyStaticPyqContent();
     renderPyq();
     initContactForm();
     initTheme();
