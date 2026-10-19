@@ -1,9 +1,9 @@
-﻿(function () {
+(function () {
   "use strict";
 
   var SITE_NAME = "EngiLearn";
   var DEFAULT_DESC = "EngiLearn is an engineering education platform for branch-wise subjects, video lectures, RGPV PYQ papers, most repeated questions, AI study tools, assignments, live classes, and LMS dashboards.";
-  var ORIGIN = "https://engilearn-edu.vercel.app";
+  var ORIGIN = "https://www.engilearn-edu.online";
   var path = location.pathname.toLowerCase();
 
   var pages = [

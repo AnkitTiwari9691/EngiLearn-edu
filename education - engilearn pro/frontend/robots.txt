@@ -15,4 +15,4 @@ Disallow: /reset-password
 Disallow: /forgot-password
 Disallow: /otp-verification
 
-Sitemap: https://engilearn-edu.vercel.app/sitemap.xml
+Sitemap: https://www.engilearn-edu.online/sitemap.xml
