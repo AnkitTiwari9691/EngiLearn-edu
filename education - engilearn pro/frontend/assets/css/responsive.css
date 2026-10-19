@@ -2229,3 +2229,12 @@ object {
         max-inline-size: min(34vw, 120px) !important;
     }
 }
+
+/* Keep the Contact section title on one line across desktop and mobile. */
+#contact .section-heading h2 {
+    font-size: clamp(1rem, 4.2vw, 4.4rem) !important;
+    letter-spacing: -0.035em;
+    max-width: none;
+    white-space: nowrap;
+    width: 100%;
+}
