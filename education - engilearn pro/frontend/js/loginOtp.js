@@ -115,6 +115,7 @@ document.addEventListener("DOMContentLoaded", () => {
         event.preventDefault();
         event.stopPropagation();
         const button = verifyForm.querySelector("button[type='submit']");
+        let requestFreshOtp = false;
         AuthUI.stopSmsOtpAutofill();
         AuthUI.setLoading(button, true, "Verifying...");
         try {
@@ -129,14 +130,19 @@ document.addEventListener("DOMContentLoaded", () => {
                 sessionStorage.removeItem("login_otp_identifier");
                 sessionStorage.removeItem("login_otp_role");
                 sessionStorage.removeItem("login_otp_expires_at");
+                document.querySelectorAll("#verifyLoginOtpForm [data-otp]").forEach((input) => { input.value = ""; });
                 verifyForm.hidden = true;
                 statusPanel.hidden = true;
                 clearInterval(timerId);
+                requestFreshOtp = true;
+                AuthUI.alert("This saved OTP session is no longer active. Requesting a fresh code now.", "info");
+            } else {
+                AuthUI.alert(error.message, "error");
             }
-            AuthUI.alert(error.message, "error");
         } finally {
             AuthUI.setLoading(button, false);
         }
+        if (requestFreshOtp) await sendOtp();
     });
 
     resend?.addEventListener("click", () => {

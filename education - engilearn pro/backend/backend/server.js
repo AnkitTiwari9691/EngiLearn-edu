@@ -129,6 +129,7 @@ const STATIC_CACHE_OPTIONS = {
     setHeaders: setStaticCacheHeaders
 };
 const MONGO_SNAPSHOT_KEY = "engilearn-main-db";
+let otpChallengeIndexPromise = null;
 let mongoWritePending = false;
 let mongoQueuedDb = null;
 let authDbReadyPromise = null;
@@ -2179,6 +2180,113 @@ function generateOtp() {
     return String(crypto.randomInt(100000, 999999));
 }
 
+function otpChallengeId(user, purpose) {
+    const email = cleanEmail(user?.email || user?.emailAddress || user?.username || "");
+    const mobile = normalizeSmsRecipient(user?.mobile || user?.phone || user?.mobileNumber || "");
+    const identity = email || mobile;
+    if (!identity) return "";
+    const key = `${String(purpose || "").trim()}|${normalizeRole(user?.role)}|${identity}`;
+    return `engilearn:otp:${crypto.createHash("sha256").update(key).digest("hex")}`;
+}
+
+async function saveOtpChallenge(user, purpose) {
+    const id = otpChallengeId(user, purpose);
+    if (!id || !user?.otpHash) throw new Error("OTP challenge could not be saved");
+    const challenge = {
+        _id: id,
+        purpose,
+        role: normalizeRole(user.role),
+        accountId: user.id ?? null,
+        otpHash: user.otpHash,
+        otpExpiresAt: new Date(user.otpExpiresAt),
+        otpAttempts: Number(user.otpAttempts || 0),
+        otpResendCount: Number(user.otpResendCount || 0),
+        otpLastSentAt: user.otpLastSentAt,
+        otpDelivery: user.otpDelivery || {},
+        updatedAt: new Date()
+    };
+
+    if (isMongoReady()) {
+        if (!otpChallengeIndexPromise) {
+            otpChallengeIndexPromise = mongoose.connection.db.collection("otp_challenges")
+                .createIndex({ otpExpiresAt: 1 }, { expireAfterSeconds: 0 })
+                .catch((error) => {
+                    otpChallengeIndexPromise = null;
+                    throw error;
+                });
+        }
+        await otpChallengeIndexPromise;
+        await mongoose.connection.db.collection("otp_challenges").replaceOne({ _id: id }, challenge, { upsert: true });
+        return true;
+    }
+
+    const lifetime = Math.max(60, otpExpiresMinutes() * 60);
+    if (authBackupEnabled()) {
+        await upstashRedisCommand(["SET", id, JSON.stringify(challenge), "EX", String(lifetime)]);
+        return true;
+    }
+    if (supabaseAuthBackupEnabled()) {
+        await supabaseSetAuthBackup(id, challenge);
+        return true;
+    }
+    if (authStorageRequired()) {
+        const error = new Error("Secure OTP storage is temporarily unavailable. Please try again.");
+        error.statusCode = 503;
+        throw error;
+    }
+    return false;
+}
+
+async function readOtpChallenge(user, purpose) {
+    const id = otpChallengeId(user, purpose);
+    if (!id) return null;
+    if (isMongoReady()) {
+        return mongoose.connection.db.collection("otp_challenges").findOne({ _id: id });
+    }
+    if (authBackupEnabled()) {
+        const raw = await upstashRedisCommand(["GET", id]);
+        if (!raw) return null;
+        try { return typeof raw === "string" ? JSON.parse(raw) : raw; }
+        catch { return null; }
+    }
+    if (supabaseAuthBackupEnabled()) return supabaseGetAuthBackup(id);
+    return null;
+}
+
+async function deleteOtpChallenge(user, purpose) {
+    const id = otpChallengeId(user, purpose);
+    if (!id) return;
+    if (isMongoReady()) {
+        await mongoose.connection.db.collection("otp_challenges").deleteOne({ _id: id });
+    } else if (authBackupEnabled()) {
+        await upstashRedisCommand(["DEL", id]);
+    } else if (supabaseAuthBackupEnabled()) {
+        await supabaseDeleteAuthBackup(id);
+    }
+}
+
+async function incrementOtpChallengeAttempts(challenge) {
+    if (isMongoReady()) {
+        const result = await mongoose.connection.db.collection("otp_challenges").updateOne(
+            { _id: challenge._id, otpHash: challenge.otpHash, otpExpiresAt: { $gt: new Date() } },
+            { $inc: { otpAttempts: 1 }, $set: { updatedAt: new Date() } }
+        );
+        return result.modifiedCount > 0;
+    }
+    challenge.otpAttempts = Number(challenge.otpAttempts || 0) + 1;
+    challenge.updatedAt = new Date();
+    if (authBackupEnabled()) {
+        const ttl = Math.max(60, Math.ceil((new Date(challenge.otpExpiresAt).getTime() - Date.now()) / 1000));
+        await upstashRedisCommand(["SET", challenge._id, JSON.stringify(challenge), "EX", String(ttl)]);
+        return true;
+    }
+    if (supabaseAuthBackupEnabled()) {
+        await supabaseSetAuthBackup(challenge._id, challenge);
+        return true;
+    }
+    return false;
+}
+
 function otpText(otp) {
     return [
         "EngiLearn verification code",
@@ -2552,10 +2660,15 @@ async function setOtp(user, purpose, { incrementResend = false, preferredChannel
         Promise.all(deliveryTasks),
         new Promise((resolve) => setTimeout(resolve, Math.max(3000, otpDeliveryTimeoutMs)))
     ]);
+    await saveOtpChallenge(user, purpose);
     return otp;
 }
 
-function clearOtp(user) {
+function clearOtp(user, purpose = user?.otpPurpose) {
+    const cleanup = purpose ? deleteOtpChallenge(user, purpose) : Promise.resolve();
+    cleanup.catch((error) => {
+        console.error(`[auth:otp-clear] Challenge cleanup failed: ${error.message}`);
+    });
     delete user.otpHash;
     delete user.otpPurpose;
     delete user.otpExpiresAt;
@@ -2563,6 +2676,7 @@ function clearOtp(user) {
     delete user.otpLastSentAt;
     user.otpAttempts = 0;
     user.otpResendCount = 0;
+    return cleanup;
 }
 
 function resetExpiredOtpWindow(user) {
@@ -2572,21 +2686,33 @@ function resetExpiredOtpWindow(user) {
 }
 
 async function verifyOtpForUser(user, otp, purpose) {
-    if (!user?.otpHash || user.otpPurpose !== purpose) {
+    let challenge = null;
+    try {
+        challenge = await readOtpChallenge(user, purpose);
+    } catch (error) {
+        console.error(`[auth:otp-verify] Durable challenge read failed: ${error.message}`);
+        const storageError = new Error("OTP verification is temporarily unavailable. Please try again.");
+        storageError.statusCode = 503;
+        throw storageError;
+    }
+    const active = challenge || (user?.otpPurpose === purpose ? user : null);
+    if (!active?.otpHash || (challenge ? challenge.purpose !== purpose : user.otpPurpose !== purpose)) {
         return { ok: false, message: "OTP was not requested for this action" };
     }
 
-    if (!user.otpExpiresAt || new Date(user.otpExpiresAt).getTime() < Date.now()) {
+    const expiresAt = new Date(active.otpExpiresAt || 0).getTime();
+    if (!expiresAt || expiresAt < Date.now()) {
         return { ok: false, message: "OTP expired. Please request a new one." };
     }
 
-    if (Number(user.otpAttempts || 0) >= OTP_MAX_ATTEMPTS) {
+    if (Number(active.otpAttempts || 0) >= OTP_MAX_ATTEMPTS) {
         return { ok: false, message: "Too many OTP attempts. Please request a new OTP." };
     }
 
-    const valid = await bcrypt.compare(String(otp || ""), user.otpHash);
+    const valid = await bcrypt.compare(String(otp || ""), active.otpHash);
     if (!valid) {
-        user.otpAttempts = Number(user.otpAttempts || 0) + 1;
+        user.otpAttempts = Number(active.otpAttempts || 0) + 1;
+        if (challenge) await incrementOtpChallengeAttempts(challenge);
         return { ok: false, message: "Invalid OTP" };
     }
 
@@ -4174,7 +4300,9 @@ app.post("/api/auth/request-signup-otp", async (req, res) => {
 
     const otp = await setOtp(request, "signup");
     if (!otpDeliveryOk(request)) {
-        return otpDeliveryFailedResponse(res, request);
+        const response = otpDeliveryFailedBody(request);
+        await clearOtp(request, "signup");
+        return res.status(502).json(response);
     }
 
     db.signupRequests.push(request);
@@ -4272,6 +4400,7 @@ async function createSignup(req, res) {
     };
 
     db.users.push(user);
+    await clearOtp(request, "signup");
     db.signupRequests = (db.signupRequests || []).filter((item) => item.id !== request.id);
     await upsertMongoAuthRecord("users", user);
     await backupAuthUser(user, "signup");
@@ -4306,7 +4435,7 @@ app.post("/api/auth/verify-signup-otp", async (req, res) => {
     user.approvalStatus = "Approved";
     user.status = "Active";
     user.activity = "Signup verified; account activated automatically";
-    clearOtp(user);
+    await clearOtp(user, "signup");
     await backupAuthUser(user, "verify-signup");
     await writeDbAndWait(db);
     res.json({
@@ -4340,7 +4469,7 @@ app.post("/api/auth/resend-otp", async (req, res) => {
     const otp = await setOtp(user, purpose, { incrementResend: true, preferredChannel: identifierOtpChannel(identifier) });
     if (!otpDeliveryOk(user)) {
         const body = otpDeliveryFailedBody(user);
-        clearOtp(user);
+        await clearOtp(user, purpose);
         await writeDbAndWait(db);
         return res.status(502).json(body);
     }
@@ -4497,7 +4626,7 @@ app.post("/api/auth/forgot-password", async (req, res) => {
     const otp = await setOtp(user, "reset-password", { preferredChannel });
     if (!otpDeliveryOk(user) && normalizeRole(user.role) !== "Admin") {
         const body = otpDeliveryFailedBody(user);
-        clearOtp(user);
+        await clearOtp(user, "reset-password");
         await writeDbAndWait(db);
         return res.status(502).json(body);
     }
@@ -4542,7 +4671,7 @@ app.post("/api/auth/verify-reset-otp", async (req, res) => {
     }
 
     user.passwordResetVerified = true;
-    clearOtp(user);
+    await clearOtp(user, "reset-password");
     console.info("[auth:verify-reset-otp] OTP verified", passwordStateSummary(user));
     await writeDbAndWait(db);
     res.json({ message: "OTP verified. You can reset your password now." });
@@ -4576,7 +4705,7 @@ app.post("/api/auth/reset-password", async (req, res) => {
 
     user.passwordHash = await bcrypt.hash(newPassword, 10);
     markPasswordCreated(user, "Password reset");
-    clearOtp(user);
+    await clearOtp(user, "reset-password");
     user.loginAttempts = 0;
     user.failedLoginAttempts = 0;
     delete user.refreshTokenHash;
@@ -4652,7 +4781,7 @@ app.post("/api/auth/send-login-otp", async (req, res) => {
         : otpDeliveryOk(user);
     if (!deliverySucceeded) {
         const body = otpDeliveryFailedBody(user);
-        clearOtp(user);
+        await clearOtp(user, "login");
         await writeDbAndWait(db);
         return res.status(502).json(body);
     }
@@ -4680,9 +4809,13 @@ app.post("/api/auth/verify-login-otp", async (req, res) => {
     if (!user) return res.status(404).json({ message: "Account not found" });
     ensureAccountApprovalAllowed(db, user);
     if (user.status === "Blocked" || user.accountArchived === true) return res.status(403).json({ message: "This account is blocked" });
+    // Delivery metadata lives with the durable challenge too. Use it here so
+    // an older account snapshot cannot reject the OTP that was just sent.
+    const loginChallenge = await readOtpChallenge(user, "login");
+    if (loginChallenge?.otpDelivery) user.otpDelivery = loginChallenge.otpDelivery;
     const verifiedAdminEmailOtp = normalizeRole(user.role) === "Admin" && emailDeliveryOk(user);
     if (requiresTwilioAdminLogin(user) && !verifiedAdminEmailOtp && !(smsDeliveryOk(user) && user.otpDelivery?.sms?.provider === "twilio")) {
-        clearOtp(user);
+        await clearOtp(user, "login");
         await writeDbAndWait(db);
         return res.status(403).json({
             code: "TWILIO_SMS_REQUIRED",
@@ -4696,7 +4829,7 @@ app.post("/api/auth/verify-login-otp", async (req, res) => {
         return res.status(400).json({ message: result.message });
     }
 
-    clearOtp(user);
+    await clearOtp(user, "login");
     return issueAuthSession(res, db, user, "OTP login successful");
 });
 
