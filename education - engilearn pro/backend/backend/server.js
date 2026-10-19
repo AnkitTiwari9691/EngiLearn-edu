@@ -2655,10 +2655,13 @@ async function setOtp(user, purpose, { incrementResend = false, preferredChannel
             }
         })());
     }
-    const otpDeliveryTimeoutMs = Number.isFinite(Number(process.env.OTP_DELIVERY_TIMEOUT_MS)) ? Number(process.env.OTP_DELIVERY_TIMEOUT_MS) : 6500;
+    const configuredOtpDeliveryTimeoutMs = Number(process.env.OTP_DELIVERY_TIMEOUT_MS);
+    const otpDeliveryTimeoutMs = Math.min(2000, Math.max(500,
+        Number.isFinite(configuredOtpDeliveryTimeoutMs) ? configuredOtpDeliveryTimeoutMs : 2000
+    ));
     await Promise.race([
         Promise.all(deliveryTasks),
-        new Promise((resolve) => setTimeout(resolve, Math.max(3000, otpDeliveryTimeoutMs)))
+        new Promise((resolve) => setTimeout(resolve, otpDeliveryTimeoutMs))
     ]);
     await saveOtpChallenge(user, purpose);
     return otp;
