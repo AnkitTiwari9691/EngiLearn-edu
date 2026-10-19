@@ -65,7 +65,7 @@
             </form>
             <form class="auth-form auth-complete-form" id="verifyLoginOtpForm" hidden>
                 <div class="otp-grid">
-                    <input data-otp maxlength="1" inputmode="numeric">
+                    <input data-otp autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*">
                     <input data-otp maxlength="1" inputmode="numeric">
                     <input data-otp maxlength="1" inputmode="numeric">
                     <input data-otp maxlength="1" inputmode="numeric">
@@ -83,8 +83,8 @@
     </main>
     <script src="assets/js/api.js?v=54-auth-error-code"></script>
     <script src="js/toast.js?v=1"></script>
-    <script src="js/auth.js?v=53"></script>
-    <script src="js/loginOtp.js?v=58-login-otp-state-fix"></script>
+    <script src="js/auth.js?v=54-webotp"></script>
+    <script src="js/loginOtp.js?v=59-webotp"></script>
     <script src="./assets/js/theme-engine.js?v=8"></script>
   <script src="assets/js/seo-enhancements.js?v=2" defer></script>
 </body>

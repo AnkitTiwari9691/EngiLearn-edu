@@ -77,6 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const hadActiveLoginOtp = !verifyForm.hidden
             && Number(sessionStorage.getItem("login_otp_expires_at") || 0) > Date.now();
         AuthUI.setLoading(button, true, resendRequest ? "Resending..." : "Sending...");
+        AuthUI.startSmsOtpAutofill();
         AuthUI.alert(resendRequest
             ? "Resending OTP. Please wait while EngiLearn contacts your email or mobile."
             : "OTP request started. Please wait while EngiLearn sends it to your email or mobile.", "info");
@@ -89,6 +90,7 @@ document.addEventListener("DOMContentLoaded", () => {
             AuthUI.alert(AuthUI.otpMessage(data, "OTP sent successfully for login."), "success");
             AuthUI.startCountdown(resend, 60);
         } catch (error) {
+            AuthUI.stopSmsOtpAutofill();
             if (!resendRequest || !hadActiveLoginOtp) {
                 sessionStorage.removeItem("login_otp_identifier");
                 sessionStorage.removeItem("login_otp_role");
@@ -113,6 +115,7 @@ document.addEventListener("DOMContentLoaded", () => {
         event.preventDefault();
         event.stopPropagation();
         const button = verifyForm.querySelector("button[type='submit']");
+        AuthUI.stopSmsOtpAutofill();
         AuthUI.setLoading(button, true, "Verifying...");
         try {
             const data = await EngiLearnAPI.verifyLoginOtp({ identifier: identifier.value, otp: AuthUI.otpValue() });

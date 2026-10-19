@@ -42,7 +42,7 @@
 
             <form class="auth-form" id="verifyOtpForm" hidden>
                 <label>6-digit OTP
-                    <input id="otp" type="text" inputmode="numeric" maxlength="6" placeholder="123456" required>
+                    <input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" required>
                 </label>
                 <button class="auth-submit" id="verifyOtpBtn" type="submit">
                     <i class="fas fa-shield-halved"></i> Verify OTP
@@ -54,7 +54,7 @@
 
     <script src="assets/js/api.js?v=53"></script>
     <script src="assets/js/theme-engine.js?v=8"></script>
-    <script src="js/auth.js?v=39"></script>
+    <script src="js/auth.js?v=54-webotp"></script>
     <script src="js/otpVerification.js?v=1"></script>
   <script src="assets/js/seo-enhancements.js?v=2" defer></script>
 </body>

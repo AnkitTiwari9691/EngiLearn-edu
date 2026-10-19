@@ -5,6 +5,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const role = document.getElementById("role");
     if (identifier && !identifier.value) identifier.value = sessionStorage.getItem("reset_identifier") || "";
     if (role && sessionStorage.getItem("reset_role")) role.value = sessionStorage.getItem("reset_role");
+    const savedOtp = sessionStorage.getItem("reset_webotp_code") || "";
+    const savedOtpExpiry = Number(sessionStorage.getItem("reset_webotp_expires") || 0);
+    if (savedOtp && savedOtpExpiry > Date.now()) AuthUI.fillOtp(savedOtp);
+    sessionStorage.removeItem("reset_webotp_code");
+    sessionStorage.removeItem("reset_webotp_expires");
 
     const selectedRole = () => {
         const value = String(role?.value || "").trim();

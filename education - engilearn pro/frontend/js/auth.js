@@ -96,10 +96,47 @@ const AuthUI = {
         return [...document.querySelectorAll("[data-otp]")].map((input) => input.value.trim()).join("");
     },
 
+    fillOtp(code, selector = "[data-otp]") {
+        const digits = String(code || "").replace(/\D/g, "").slice(0, 6);
+        const boxes = [...document.querySelectorAll(selector)];
+        if (digits.length !== 6 || !boxes.length) return false;
+        boxes.forEach((input, index) => {
+            input.value = digits[index] || "";
+            input.dispatchEvent(new Event("input", { bubbles: true }));
+        });
+        return true;
+    },
+
+    startSmsOtpAutofill(onCode = (code) => this.fillOtp(code)) {
+        this.stopSmsOtpAutofill();
+        if (!window.isSecureContext || !("OTPCredential" in window) || !navigator.credentials?.get) return;
+        const controller = new AbortController();
+        this._otpAutofillController = controller;
+        try {
+            navigator.credentials.get({ otp: { transport: ["sms"] }, signal: controller.signal })
+                .then((credential) => {
+                    if (credential?.code) onCode(credential.code);
+                })
+                .catch(() => {});
+        } catch (error) {
+            // Unsupported browsers or policy restrictions should keep manual entry available.
+        }
+    },
+
+    stopSmsOtpAutofill() {
+        this._otpAutofillController?.abort();
+        this._otpAutofillController = null;
+    },
+
     wireOtpBoxes() {
         document.querySelectorAll("[data-otp]").forEach((input, index, boxes) => {
             input.addEventListener("input", () => {
-                input.value = input.value.replace(/\D/g, "").slice(0, 1);
+                const digits = input.value.replace(/\D/g, "");
+                if (digits.length > 1) {
+                    AuthUI.fillOtp(digits);
+                    return;
+                }
+                input.value = digits.slice(0, 1);
                 if (input.value && boxes[index + 1]) boxes[index + 1].focus();
             });
             input.addEventListener("keydown", (event) => {

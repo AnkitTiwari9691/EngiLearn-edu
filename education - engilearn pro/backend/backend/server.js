@@ -2190,6 +2190,13 @@ function otpText(otp) {
     ].join("\n");
 }
 
+function smsOtpText(otp) {
+    const origin = String(process.env.OTP_WEB_ORIGIN || "www.engilearn-edu.online")
+        .replace(/^https?:\/\//i, "")
+        .replace(/\/$/, "");
+    return `Your EngiLearn OTP is ${otp}. It expires in ${otpExpiresMinutes()} minutes.\n\n@${origin} #${otp}`;
+}
+
 function otpHtml(otp) {
     return `
         <div style="margin:0;padding:32px 16px;background:#f4f4f4;color:#111;font-family:Arial,sans-serif">
@@ -2366,7 +2373,7 @@ async function sendSmsOtp(user, otp) {
 
         const twilio = require("twilio")(process.env.TWILIO_ACCOUNT_SID, process.env.TWILIO_AUTH_TOKEN);
         await twilio.messages.create({
-            body: `Your EngiLearn OTP is ${otp}. It expires in ${otpExpiresMinutes()} minutes.`,
+            body: smsOtpText(otp),
             from: process.env.TWILIO_FROM_NUMBER || process.env.TWILIO_PHONE_NUMBER,
             to
         });
@@ -2406,7 +2413,7 @@ async function sendSmsOtp(user, otp) {
         form.set("apikey", process.env.TEXTLOCAL_API_KEY);
         form.set("numbers", to.replace(/\D/g, ""));
         form.set("sender", process.env.TEXTLOCAL_SENDER || "TXTLCL");
-        form.set("message", otpText(otp));
+        form.set("message", smsOtpText(otp));
         await postForm("https://api.textlocal.in/send/", {
             "Content-Type": "application/x-www-form-urlencoded"
         }, form);

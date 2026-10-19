@@ -35,6 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         requestingSignupOtp = true;
         AuthUI.setLoading(button, true, "Sending OTP...");
+        AuthUI.startSmsOtpAutofill();
         AuthUI.alert("OTP request started. Please wait while EngiLearn sends it to your email or mobile.", "info");
         try {
             const data = await EngiLearnAPI.requestSignupOtp(payload);
@@ -43,6 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
             completeForm.hidden = false;
             AuthUI.alert(AuthUI.otpMessage(data, "OTP sent successfully. Check your email or mobile, then create your password."), "success");
         } catch (error) {
+            AuthUI.stopSmsOtpAutofill();
             pendingPayload = null;
             sessionStorage.removeItem("pending_signup_payload");
             completeForm.hidden = true;
@@ -72,6 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const button = completeForm.querySelector("button[type='submit']");
+        AuthUI.stopSmsOtpAutofill();
         const form = Object.fromEntries(new FormData(completeForm).entries());
         if (form.password !== form.confirmPassword) {
             AuthUI.alert("Passwords do not match.", "error");
