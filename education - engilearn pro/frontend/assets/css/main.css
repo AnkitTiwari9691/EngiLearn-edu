@@ -1401,6 +1401,18 @@ a {
 .footer a {
     display: block;
     margin-top: 0.45rem;
+    text-decoration: none;
+    transition: color 160ms ease, transform 160ms ease;
+}
+
+.footer a:hover,
+.footer a:focus-visible {
+    color: #fff;
+    transform: translateX(2px);
+}
+
+.footer .footer-logo {
+    color: #f8fafc;
 }
 
 .footer h4 {
