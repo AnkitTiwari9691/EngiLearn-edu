@@ -268,7 +268,7 @@ async function ensureAuthDatabase() {
 }
 
 
-async function readAuthDb(routeName = "auth") {
+async function readAuthDb(routeName = "auth", { forceRefresh = false } = {}) {
     const ready = await ensureAuthDatabase();
     if (REQUIRE_MONGO && !ready && !isMongoReady() && !durableAuthBackupEnabled()) {
         const error = new Error("EngiLearn account database is starting. Please try again in a few seconds.");
@@ -279,7 +279,10 @@ async function readAuthDb(routeName = "auth") {
 
     const db = readDb();
     ensureCollections(db);
-    if ((db.users || []).length && Date.now() - lastAuthDbRefreshAt < AUTH_DB_REFRESH_TTL_MS) {
+    // OTPs are stored on the durable user record. A warm serverless instance
+    // can hold an older account snapshot than the instance that sent the OTP,
+    // so verification must bypass the short auth cache and read the latest OTP.
+    if (!forceRefresh && (db.users || []).length && Date.now() - lastAuthDbRefreshAt < AUTH_DB_REFRESH_TTL_MS) {
         db.__authOnly = true;
         return db;
     }
@@ -4662,7 +4665,7 @@ app.post("/api/auth/send-login-otp", async (req, res) => {
 });
 
 app.post("/api/auth/verify-login-otp", async (req, res) => {
-    const db = await readAuthDb("verify-login-otp");
+    const db = await readAuthDb("verify-login-otp", { forceRefresh: true });
     const identifier = String(req.body.identifier || req.body.email || req.body.mobile || "").trim();
     const selectedRole = isAutomaticRoleValue(req.body.role) ? null : normalizeRole(req.body.role);
     const user = await findAuthUserByIdentifierWithBackup(db, identifier, selectedRole);
