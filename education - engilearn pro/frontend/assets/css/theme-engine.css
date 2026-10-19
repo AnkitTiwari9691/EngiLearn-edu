@@ -4222,3 +4222,64 @@ body.theme-engine-ready[data-theme="dark"][data-ui-theme] .lecture-page > .lectu
     border-radius: 0.25rem;
     padding: 0 0.14em;
 }
+
+/* Simple theme: restrained colors, flat surfaces, and predictable spacing. */
+body.theme-engine-ready[data-ui-theme="simple"] {
+    --theme-primary: #2563eb;
+    --theme-on-primary: #ffffff;
+    --theme-accent: #2563eb;
+    --theme-bg: #f8fafc;
+    --theme-surface: #ffffff;
+    --theme-surface-strong: #f1f5f9;
+    --theme-text: #1f2937;
+    --theme-muted: #64748b;
+    --theme-border: #e2e8f0;
+    background: #f8fafc !important;
+    background-image: none !important;
+    color: #1f2937;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: light;
+}
+
+body.theme-engine-ready[data-ui-theme="simple"] :is(
+    .lms-panel, .lms-card, .lms-stat, .stat-card, .ai-card, .branch-card,
+    .lms-sidebar, .header, .admin-page-bar, .lms-form, .lms-table-wrap,
+    .website-control-card, .website-control-tile, .visibility-board, .visibility-tile
+) {
+    background: #ffffff !important;
+    background-image: none !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+body.theme-engine-ready[data-ui-theme="simple"] :is(button, .lms-btn, a.lms-btn) {
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+body.theme-engine-ready[data-theme="dark"][data-ui-theme="simple"] {
+    --theme-primary: #93c5fd;
+    --theme-on-primary: #0f172a;
+    --theme-accent: #93c5fd;
+    --theme-bg: #111827;
+    --theme-surface: #1f2937;
+    --theme-surface-strong: #273449;
+    --theme-text: #f1f5f9;
+    --theme-muted: #cbd5e1;
+    --theme-border: #374151;
+    background: #111827 !important;
+    color: #f1f5f9;
+    color-scheme: dark;
+}
+
+body.theme-engine-ready[data-theme="dark"][data-ui-theme="simple"] :is(
+    .lms-panel, .lms-card, .lms-stat, .stat-card, .ai-card, .branch-card,
+    .lms-sidebar, .header, .admin-page-bar, .lms-form, .lms-table-wrap,
+    .website-control-card, .website-control-tile, .visibility-board, .visibility-tile
+) {
+    background: #1f2937 !important;
+    border-color: #374151 !important;
+    color: #f1f5f9;
+}

@@ -11,6 +11,7 @@
         ["cyberpunk", "Cyberpunk", "Neon glow, dark grids, high energy", "fa-solid fa-bolt"],
         ["neon-grid", "Neon Grid", "Dark app-grid cards with glowing branch icons", "fa-solid fa-grip"],
         ["luxury-gold", "Luxury Gold", "Premium black and gold editorial finish", "fa-solid fa-crown"],
+        ["simple", "Simple", "Clean colors, clear spacing, and minimal decoration", "fa-solid fa-minus"],
         ["minimal-light", "Minimal Light", "Quiet whitespace and paper-like clarity", "fa-regular fa-sun"],
         ["material-design", "Material Design", "Structured surfaces and crisp elevation", "fa-solid fa-shapes"],
         ["apple-inspired", "Apple Inspired", "Soft gradients, calm spacing, polished cards", "fa-brands fa-apple"],
