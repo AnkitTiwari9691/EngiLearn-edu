@@ -4626,6 +4626,24 @@ body:not(.lms-body) main > #ai-tools.ai-lab-section {
     width: 100% !important;
 }
 
+/* Match the home hero's edge-to-edge width for supporting banners. */
+body:not(.lms-body) :is(
+    #ai-tools .ai-lab-header,
+    #branches .branch-hero-panel,
+    #videos .section-heading,
+    #pyq .pyq-hero,
+    #contact .section-heading,
+    .lecture-page > .lecture-hero,
+    .pyq-library-page > .pyq-library-hero,
+    .repeat-flow-page > .repeat-flow-hero,
+    .branch-detail-page > .branch-detail-hero
+) {
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: calc(50% - 50vw) !important;
+    max-width: 100vw !important;
+    width: 100vw !important;
+}
+
 body:not(.lms-body) main > #ai-tools.ai-lab-section > .container {
     margin-left: auto !important;
     margin-right: auto !important;
