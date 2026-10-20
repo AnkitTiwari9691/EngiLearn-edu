@@ -1774,13 +1774,17 @@ function resolvePyqLocalAssetUrl(record) {
 }
 
 function resolvePyqViewerUrl(record) {
+    const localAssetUrl = resolvePyqLocalAssetUrl(record);
+    if (localAssetUrl) return localAssetUrl;
     if (record?.id) return `${window.location.origin}/api/pyq/${encodeURIComponent(record.id)}/download`;
-    return resolvePyqLocalAssetUrl(record);
+    return "";
 }
 
 function resolvePyqDownloadUrl(record) {
+    const localAssetUrl = resolvePyqLocalAssetUrl(record);
+    if (localAssetUrl) return `${localAssetUrl}${localAssetUrl.includes("?") ? "&" : "?"}download=1`;
     if (record?.id) return `${window.location.origin}/api/pyq/${encodeURIComponent(record.id)}/download?download=1`;
-    return resolvePyqLocalAssetUrl(record);
+    return "";
 }
 
 function openPyqViewer(id) {
