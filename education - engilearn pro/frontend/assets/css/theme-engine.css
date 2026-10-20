@@ -4864,3 +4864,40 @@ body[data-theme="dark"].theme-engine-ready :is(
     background-image: radial-gradient(circle, rgba(255, 255, 255, .15) .8px, transparent 1px);
     box-shadow: inset 0 3px 0 #ed3438, 0 8px 22px rgba(0, 0, 0, .22);
 }
+
+/* Normalize supporting banners to one shared footprint. The home page's main
+   hero is intentionally excluded so its existing size and layout stay intact. */
+body:not(.lms-body) :is(
+    #ai-tools .ai-lab-header,
+    #branches .branch-hero-panel,
+    #videos .section-heading,
+    #pyq .pyq-hero,
+    #contact .section-heading,
+    .lecture-page > .lecture-hero,
+    .pyq-library-page > .pyq-library-hero,
+    .repeat-flow-page > .repeat-flow-hero,
+    .branch-detail-page > .branch-detail-hero
+) {
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+    min-height: clamp(190px, 18vw, 260px) !important;
+    padding: clamp(1.5rem, 3.6vw, 3.25rem) !important;
+    width: 100% !important;
+}
+
+@media (max-width: 700px) {
+    body:not(.lms-body) :is(
+        #ai-tools .ai-lab-header,
+        #branches .branch-hero-panel,
+        #videos .section-heading,
+        #pyq .pyq-hero,
+        #contact .section-heading,
+        .lecture-page > .lecture-hero,
+        .pyq-library-page > .pyq-library-hero,
+        .repeat-flow-page > .repeat-flow-hero,
+        .branch-detail-page > .branch-detail-hero
+    ) {
+        min-height: 180px !important;
+        padding: 1.35rem !important;
+    }
+}
