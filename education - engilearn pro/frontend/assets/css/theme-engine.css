@@ -4888,3 +4888,42 @@ body:not(.lms-body) :is(
 }
 
 
+/* Refine the AI Study Lab banner without changing its height or the home hero. */
+body:not(.lms-body) #ai-tools .ai-lab-header {
+    align-items: center !important;
+    background-color: #130d0e !important;
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, .13) .7px, transparent .95px),
+        linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px),
+        radial-gradient(ellipse at 82% 46%, rgba(190, 38, 43, .34), transparent 54%),
+        radial-gradient(ellipse at 12% 120%, rgba(112, 25, 29, .3), transparent 52%),
+        linear-gradient(112deg, #100d0d 0%, #261313 55%, #47191b 100%) !important;
+    background-position: 0 0, 0 0, 0 0, center, center, center !important;
+    background-repeat: repeat, repeat, repeat, no-repeat, no-repeat, no-repeat !important;
+    background-size: 20px 20px, 48px 48px, 48px 48px, cover, cover, cover !important;
+    border: 1px solid rgba(255, 255, 255, .2) !important;
+    border-radius: clamp(26px, 2.5vw, 42px) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09), 0 20px 48px rgba(0, 0, 0, .2) !important;
+    overflow: hidden !important;
+}
+
+body:not(.lms-body) #ai-tools .ai-lab-header > div:first-child {
+    margin-inline: auto !important;
+    max-width: min(100%, 1500px) !important;
+    width: 100% !important;
+}
+
+body:not(.lms-body) #ai-tools .ai-lab-header h2 {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+body.theme-engine-ready[data-ui-theme] #ai-tools .ai-lab-header::before {
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, .12) .65px, transparent .9px),
+        linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px) !important;
+    background-size: 20px 20px, 48px 48px, 48px 48px !important;
+    opacity: .68 !important;
+}
