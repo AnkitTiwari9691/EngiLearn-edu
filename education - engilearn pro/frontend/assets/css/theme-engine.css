@@ -4338,3 +4338,20 @@ body.theme-engine-ready[data-ui-theme] #branches .branch-hero-panel::after {
 body.theme-engine-ready[data-ui-theme] #branches .branch-hero-panel h2 {
     font-size: clamp(0.7rem, 5.2cqi, 5rem) !important;
 }
+
+/* Keep the Branch Navigator text readable when the light theme uses a pale accent. */
+body.theme-engine-ready[data-ui-theme] #branches .branch-hero-panel {
+    background-color: #271313 !important;
+    background-image: linear-gradient(110deg, #100e0e 0%, #321717 58%, #641c1c 100%) !important;
+}
+
+body.theme-engine-ready[data-ui-theme] #branches .branch-hero-panel h2,
+body.theme-engine-ready[data-ui-theme] #branches .branch-hero-panel p {
+    color: #ffffff !important;
+}
+
+body.theme-engine-ready[data-ui-theme] #branches .branch-hero-panel .section-kicker {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: rgba(255, 255, 255, 0.22) !important;
+    color: #ffffff !important;
+}
