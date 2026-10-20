@@ -7052,6 +7052,20 @@ body:not(.lms-body) #ai-tools .ai-lab-header {
     grid-template-columns: minmax(0, 1fr) !important;
 }
 
+body:not(.lms-body) main > .hero .hero-content,
+body:not(.lms-body) #ai-tools .ai-lab-header > div:first-child,
+body:not(.lms-body) #branches .branch-hero-panel > div:first-child,
+body:not(.lms-body) #videos .section-heading,
+body:not(.lms-body) #pyq .pyq-hero > div:first-child,
+body:not(.lms-body) #contact .section-heading,
+body:not(.lms-body) .lecture-page > .lecture-hero > div:first-child,
+body:not(.lms-body) .pyq-library-page > .pyq-library-hero > div:first-child,
+body:not(.lms-body) .repeat-flow-page > .repeat-flow-hero > div:first-child,
+body:not(.lms-body) .branch-detail-page > .branch-detail-hero > div:first-child {
+    container-type: inline-size;
+    min-width: 0;
+}
+
 body:not(.lms-body) main > .hero h1,
 body:not(.lms-body) #ai-tools .ai-lab-header h2,
 body:not(.lms-body) #branches .branch-hero-panel h2,
@@ -7063,12 +7077,13 @@ body:not(.lms-body) .pyq-library-page > .pyq-library-hero h1,
 body:not(.lms-body) .repeat-flow-page > .repeat-flow-hero h1,
 body:not(.lms-body) .branch-detail-page > .branch-detail-hero h1 {
     color: #fff !important;
-    font-size: clamp(0.95rem, 4.5vw, 4.4rem) !important;
+    font-size: clamp(0.7rem, 4.2cqi, 4.4rem) !important;
     font-weight: 900 !important;
     letter-spacing: -0.025em !important;
     line-height: 1 !important;
     max-width: none !important;
     text-transform: uppercase;
+    white-space: nowrap !important;
 }
 
 body:not(.lms-body) main > .hero p,

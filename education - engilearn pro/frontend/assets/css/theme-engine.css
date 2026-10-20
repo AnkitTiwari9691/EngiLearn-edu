@@ -4283,3 +4283,22 @@ body.theme-engine-ready[data-theme="dark"][data-ui-theme="simple"] :is(
     border-color: #374151 !important;
     color: #f1f5f9;
 }
+
+/* Keep feature-page banner titles to one line at every viewport width. */
+body.theme-engine-ready[data-ui-theme] .lecture-page > .lecture-hero > div:first-child,
+body.theme-engine-ready[data-ui-theme] .pyq-library-page > .pyq-library-hero > div:first-child,
+body.theme-engine-ready[data-ui-theme] .repeat-flow-page > .repeat-flow-hero > div:first-child,
+body.theme-engine-ready[data-ui-theme] .branch-detail-page > .branch-detail-hero > div:first-child {
+    container-type: inline-size !important;
+    min-width: 0 !important;
+}
+
+body.theme-engine-ready[data-ui-theme] .lecture-page > .lecture-hero h1,
+body.theme-engine-ready[data-ui-theme] .pyq-library-page > .pyq-library-hero h1,
+body.theme-engine-ready[data-ui-theme] .repeat-flow-page > .repeat-flow-hero h1,
+body.theme-engine-ready[data-ui-theme] .branch-detail-page > .branch-detail-hero h1 {
+    font-size: clamp(0.7rem, 4.2cqi, 4.4rem) !important;
+    max-width: none !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+}
