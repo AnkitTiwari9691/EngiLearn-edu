@@ -4304,35 +4304,30 @@ body.theme-engine-ready[data-ui-theme] .branch-detail-page > .branch-detail-hero
 
 /* Match the Branch Navigator banner's grid, dot overlay, and spacing to AI Study Lab. */
 body.theme-engine-ready[data-ui-theme] #branches .branch-hero-panel {
-    background: linear-gradient(135deg,
-        color-mix(in srgb, var(--theme-primary) 86%, #050505 14%),
-        color-mix(in srgb, var(--theme-accent) 38%, var(--theme-primary) 62%)) !important;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(135deg,
+            color-mix(in srgb, var(--theme-primary) 86%, #050505 14%),
+            color-mix(in srgb, var(--theme-accent) 38%, var(--theme-primary) 62%)) !important;
+    background-position: 0 0, 0 0, center !important;
+    background-repeat: repeat, repeat, no-repeat !important;
+    background-size: 26px 26px, 26px 26px, cover !important;
     border-radius: 28px !important;
     padding: clamp(1.2rem, 4vw, 2rem) !important;
 }
 
 body.theme-engine-ready[data-theme="dark"][data-ui-theme] #branches .branch-hero-panel {
-    background: linear-gradient(135deg,
-        color-mix(in srgb, var(--theme-surface-strong) 82%, var(--theme-primary) 18%),
-        color-mix(in srgb, var(--theme-surface) 78%, var(--theme-accent) 22%)) !important;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(135deg,
+            color-mix(in srgb, var(--theme-surface-strong) 82%, var(--theme-primary) 18%),
+            color-mix(in srgb, var(--theme-surface) 78%, var(--theme-accent) 22%)) !important;
 }
 
 body.theme-engine-ready[data-ui-theme] #branches .branch-hero-panel::after {
-    background: transparent !important;
-    background-image:
-        linear-gradient(color-mix(in srgb, var(--theme-banner-text, #ffffff) 12%, transparent) 1px, transparent 1px),
-        linear-gradient(90deg, color-mix(in srgb, var(--theme-banner-text, #ffffff) 12%, transparent) 1px, transparent 1px) !important;
-    background-position: 0 0, 0 0 !important;
-    background-repeat: repeat !important;
-    background-size: 26px 26px !important;
-    border: 0 !important;
-    box-shadow: none !important;
-    height: auto !important;
-    inset: 0 !important;
-    opacity: 0.45 !important;
-    right: auto !important;
-    top: auto !important;
-    width: auto !important;
+    display: none !important;
 }
 
 body.theme-engine-ready[data-ui-theme] #branches .branch-hero-panel h2 {
