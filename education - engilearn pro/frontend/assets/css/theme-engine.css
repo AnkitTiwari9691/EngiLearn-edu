@@ -4640,6 +4640,18 @@ body:not(.lms-body) main > :is(.stats, .ai-lab-section, .section-block) {
     width: min(94vw, 1728px) !important;
 }
 
+body:not(.lms-body) #branches.branch-showcase .branch-card .branch-image {
+    background-color: #251313 !important;
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, .13) .75px, transparent .95px),
+        linear-gradient(rgba(255, 255, 255, .085) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .085) 1px, transparent 1px),
+        linear-gradient(108deg, #100e0e 0%, #321717 58%, #641c1c 100%) !important;
+    background-position: 0 0, 0 0, 0 0, center !important;
+    background-repeat: repeat, repeat, repeat, no-repeat !important;
+    background-size: 20px 20px, 48px 48px, 48px 48px, cover !important;
+}
+
 @media (max-width: 900px) {
     body:not(.lms-body) :is(
         .lecture-page > .lecture-hero,
