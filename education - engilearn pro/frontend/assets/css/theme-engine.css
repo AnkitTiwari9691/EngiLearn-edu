@@ -4865,33 +4865,4 @@ body[data-theme="dark"].theme-engine-ready :is(
     box-shadow: inset 0 3px 0 #ed3438, 0 8px 22px rgba(0, 0, 0, .22);
 }
 
-/* Match supporting banner width to the home hero without changing height. */
-body:not(.lms-body) :is(
-    #ai-tools .ai-lab-header,
-    #branches .branch-hero-panel,
-    #videos .section-heading,
-    #pyq .pyq-hero,
-    #contact .section-heading
-) {
-    left: 50% !important;
-    margin: 0 !important;
-    max-width: 100vw !important;
-    position: relative !important;
-    transform: translateX(-50%) !important;
-    width: 100vw !important;
-}
-
-body:not(.lms-body) :is(
-    .lecture-page > .lecture-hero,
-    .pyq-library-page > .pyq-library-hero,
-    .repeat-flow-page > .repeat-flow-hero,
-    .branch-detail-page > .branch-detail-hero
-) {
-    left: 50% !important;
-    margin: 0 !important;
-    max-width: 100vw !important;
-    position: relative !important;
-    transform: translateX(-50%) !important;
-    width: 100vw !important;
-}
 
