@@ -4865,4 +4865,26 @@ body[data-theme="dark"].theme-engine-ready :is(
     box-shadow: inset 0 3px 0 #ed3438, 0 8px 22px rgba(0, 0, 0, .22);
 }
 
+/* Let supporting banners span the page width shown by the reference guide.
+   Keep their existing heights and leave the home hero unchanged. */
+body:not(.lms-body) :is(
+    #ai-tools .ai-lab-header,
+    #branches .branch-hero-panel,
+    #videos .section-heading,
+    #pyq .pyq-hero,
+    #contact .section-heading,
+    .lecture-page > .lecture-hero,
+    .pyq-library-page > .pyq-library-hero,
+    .repeat-flow-page > .repeat-flow-hero,
+    .branch-detail-page > .branch-detail-hero
+) {
+    left: 50% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    max-width: calc(100vw - 32px) !important;
+    position: relative !important;
+    transform: translateX(-50%) !important;
+    width: calc(100vw - 32px) !important;
+}
+
 
