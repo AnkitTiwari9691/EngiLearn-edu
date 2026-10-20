@@ -7026,3 +7026,8 @@ body:not(.lms-body) .branch-detail-page > .branch-detail-hero h1 {
     max-width: none !important;
     white-space: nowrap !important;
 }
+
+/* Give the AI study tools banner title more presence while keeping it on one line. */
+body:not(.lms-body) #ai-tools .ai-lab-header h2 {
+    font-size: clamp(0.7rem, 5.2cqi, 5rem) !important;
+}
