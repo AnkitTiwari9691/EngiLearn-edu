@@ -558,7 +558,6 @@ function renderHero(branch) {
     document.title = `${branch[2]} - EngiLearn Branch Hub`;
     document.getElementById("branchRank").textContent = branch[1];
     document.getElementById("branchTitle").textContent = branch[2];
-    document.getElementById("branchSummary").textContent = `Explore ${branch[2]} semester-wise subjects, uploaded notes, and internal video lectures in one branch-wise page.`;
     document.getElementById("branchStats").innerHTML = [
         ["8", "Semesters"],
         [uniqueSubjects, "Subjects"],
