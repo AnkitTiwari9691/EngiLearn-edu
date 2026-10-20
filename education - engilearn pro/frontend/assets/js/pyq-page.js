@@ -1765,7 +1765,8 @@ function resolvePyqLocalAssetUrl(record) {
     const value = String(record?.url || record?.fileUrl || record?.filePath || record?.downloadUrl || record?.sourceUrl || "").trim();
     if (!value || value === "#") return "";
     try {
-        const url = new URL(value, window.location.href);
+        const normalizedValue = /^(?:uploads|pyq-files)\//i.test(value) ? `/${value}` : value;
+        const url = new URL(normalizedValue, window.location.href);
         const allowedPath = /^\/(?:uploads|pyq-files)\//i.test(url.pathname);
         return url.origin === window.location.origin && allowedPath ? url.href : "";
     } catch (error) {
