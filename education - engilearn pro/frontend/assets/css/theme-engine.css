@@ -4617,6 +4617,22 @@ body.theme-engine-ready[data-ui-theme] #contact .section-heading::after {
     opacity: 1 !important;
 }
 
+/* The AI tools section was left-aligned and narrower than the other home
+   sections. Center its outer section and let its content use the same width. */
+body:not(.lms-body) main > #ai-tools.ai-lab-section {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    max-width: min(94vw, 1728px) !important;
+    width: 100% !important;
+}
+
+body:not(.lms-body) main > #ai-tools.ai-lab-section > .container {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    max-width: 100% !important;
+    width: 100% !important;
+}
+
 @media (max-width: 900px) {
     body:not(.lms-body) :is(
         .lecture-page > .lecture-hero,
