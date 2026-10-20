@@ -4633,6 +4633,13 @@ body:not(.lms-body) main > #ai-tools.ai-lab-section > .container {
     width: 100% !important;
 }
 
+body:not(.lms-body) main > :is(.stats, .ai-lab-section, .section-block) {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    max-width: min(94vw, 1728px) !important;
+    width: min(94vw, 1728px) !important;
+}
+
 @media (max-width: 900px) {
     body:not(.lms-body) :is(
         .lecture-page > .lecture-hero,
