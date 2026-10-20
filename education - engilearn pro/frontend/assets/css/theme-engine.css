@@ -5036,3 +5036,9 @@ body:not(.lms-body) :is(
     margin-right: auto !important;
     text-align: center !important;
 }
+
+/* Bring the AI Study Lab heading up to the scale of the other banners. */
+body:not(.lms-body) #ai-tools .ai-lab-header h2 {
+    font-size: clamp(2.25rem, 4.8vw, 4.5rem) !important;
+    line-height: 1.04 !important;
+}
