@@ -4949,3 +4949,27 @@ body:not(.lms-body) :is(
     transform: none !important;
     width: 100vw !important;
 }
+
+/* Keep supporting banners inside their page container, like the home hero. */
+body:not(.lms-body) :is(
+    #ai-tools .ai-lab-header,
+    #branches .branch-hero-panel,
+    #videos .section-heading,
+    #pyq .pyq-hero,
+    #contact .section-heading,
+    .lecture-page > .lecture-hero,
+    .pyq-library-page > .pyq-library-hero,
+    .repeat-flow-page > .repeat-flow-hero,
+    .branch-detail-page > .branch-detail-hero
+) {
+    box-sizing: border-box !important;
+    left: auto !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    max-width: none !important;
+    padding-left: clamp(1.25rem, 3vw, 3rem) !important;
+    padding-right: clamp(1.25rem, 3vw, 3rem) !important;
+    position: relative !important;
+    transform: none !important;
+    width: 100% !important;
+}
