@@ -4927,3 +4927,25 @@ body.theme-engine-ready[data-ui-theme] #ai-tools .ai-lab-header::before {
     background-size: 20px 20px, 48px 48px, 48px 48px !important;
     opacity: .68 !important;
 }
+
+/* Align full-bleed supporting banners with the viewport while preserving a safe text inset. */
+body:not(.lms-body) :is(
+    #ai-tools .ai-lab-header,
+    #branches .branch-hero-panel,
+    #videos .section-heading,
+    #pyq .pyq-hero,
+    #contact .section-heading,
+    .lecture-page > .lecture-hero,
+    .pyq-library-page > .pyq-library-hero,
+    .repeat-flow-page > .repeat-flow-hero,
+    .branch-detail-page > .branch-detail-hero
+) {
+    box-sizing: border-box !important;
+    left: auto !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: calc(50% - 50vw) !important;
+    padding-left: clamp(1.25rem, 3vw, 3rem) !important;
+    padding-right: clamp(1.25rem, 3vw, 3rem) !important;
+    transform: none !important;
+    width: 100vw !important;
+}
