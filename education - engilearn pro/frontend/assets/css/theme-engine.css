@@ -4898,7 +4898,7 @@ body:not(.lms-body) :is(
 ) {
     box-sizing: border-box !important;
     max-width: 100% !important;
-    min-height: clamp(190px, 18vw, 260px) !important;
+    min-height: calc(100vh - 120px) !important;
     padding: clamp(1.5rem, 3.6vw, 3.25rem) !important;
     width: 100% !important;
 }
@@ -4915,7 +4915,7 @@ body:not(.lms-body) :is(
         .repeat-flow-page > .repeat-flow-hero,
         .branch-detail-page > .branch-detail-hero
     ) {
-        min-height: 180px !important;
+        min-height: calc(100svh - 96px) !important;
         padding: 1.35rem !important;
     }
 }
