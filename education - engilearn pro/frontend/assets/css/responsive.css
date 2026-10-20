@@ -2268,3 +2268,21 @@ main > .stats,
 main > .ai-tools {
     margin-block-start: clamp(1.25rem, 2.2vw, 2rem) !important;
 }
+
+/* Keep every video tile the same height within its grid row. */
+.video-grid > .video-card {
+    align-self: stretch !important;
+    display: flex;
+    flex-direction: column;
+}
+
+.video-grid > .video-card .video-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.video-grid > .video-card .video-actions {
+    margin-block-start: auto;
+    padding-block-start: 1rem;
+}
