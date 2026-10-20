@@ -7307,3 +7307,92 @@ body:not(.lms-body) main > .hero .hero-shortcuts a:hover {
     box-shadow: 0 8px 22px rgba(220, 55, 55, .18) !important;
     transform: translateY(-2px);
 }
+
+/* Give the in-page PYQ reader a focused, full-height workspace. */
+.pyq-viewer-dialog {
+    height: 96dvh;
+    max-height: 96dvh;
+    max-width: 96vw;
+    width: min(1480px, 96vw);
+}
+
+.pyq-viewer-shell {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+    height: 100%;
+    max-height: 96dvh;
+    padding: clamp(.75rem, 1.4vw, 1.2rem);
+    border-radius: 24px;
+}
+
+.pyq-viewer-top {
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    flex: 0 0 auto;
+    padding: .15rem .2rem .85rem;
+}
+
+.pyq-viewer-top > div:first-child {
+    min-width: 0;
+}
+
+.pyq-viewer-top h2 {
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.pyq-viewer-top .tool-close {
+    align-items: center;
+    background: #111;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 50%;
+    color: #fff;
+    display: inline-flex;
+    flex: 0 0 42px;
+    font-size: 1.5rem;
+    height: 42px;
+    justify-content: center;
+    margin: 0;
+    position: static;
+    transition: background .18s ease, transform .18s ease;
+    width: 42px;
+}
+
+.pyq-viewer-top .tool-close:hover {
+    background: #e7353b;
+    transform: rotate(90deg);
+}
+
+.pyq-viewer-top .tool-close:focus-visible {
+    outline: 3px solid rgba(231, 53, 59, .45);
+    outline-offset: 3px;
+}
+
+.pyq-viewer-frame-wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.pyq-viewer-frame {
+    height: 100%;
+    min-height: 0;
+}
+
+@media (max-width: 720px) {
+    .pyq-viewer-dialog {
+        height: calc(100dvh - 16px);
+        max-height: calc(100dvh - 16px);
+        max-width: calc(100vw - 16px);
+        width: calc(100vw - 16px);
+    }
+
+    .pyq-viewer-shell {
+        max-height: calc(100dvh - 16px);
+    }
+
+    .pyq-viewer-top {
+        align-items: flex-start;
+    }
+}
