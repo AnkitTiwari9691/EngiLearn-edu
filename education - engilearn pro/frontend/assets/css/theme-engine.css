@@ -4674,27 +4674,15 @@ body:not(.lms-body) main > .hero .cta-buttons .cta-secondary:hover {
     body:not(.lms-body) main > .hero .cta-buttons .cta-btn { min-height: 42px; padding: .68rem 1rem; }
 }
 
-/* Shared banner finish from the reference: subtle microdots, fine grid, and
-   a black-to-deep-red sweep from left to right. */
-body.theme-engine-ready[data-ui-theme] :is(
-    main > .hero,
-    #ai-tools .ai-lab-header,
-    #branches .branch-hero-panel,
-    #videos .section-heading,
-    #pyq .pyq-hero,
-    #contact .section-heading,
+/* Carry the home banner's grid, microdots, and red glow to standalone page
+   banners. Leave every banner on the home page untouched. */
+body.theme-engine-ready[data-theme][data-ui-theme] :is(
     .lecture-page > .lecture-hero,
     .pyq-library-page > .pyq-library-hero,
     .repeat-flow-page > .repeat-flow-hero,
     .branch-detail-page > .branch-detail-hero
 ),
 body:not(.lms-body) :is(
-    main > .hero,
-    #ai-tools .ai-lab-header,
-    #branches .branch-hero-panel,
-    #videos .section-heading,
-    #pyq .pyq-hero,
-    #contact .section-heading,
     .lecture-page > .lecture-hero,
     .pyq-library-page > .pyq-library-hero,
     .repeat-flow-page > .repeat-flow-hero,
@@ -4705,13 +4693,10 @@ body:not(.lms-body) :is(
         radial-gradient(circle, rgba(255, 255, 255, .13) .75px, transparent .95px),
         linear-gradient(rgba(255, 255, 255, .075) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255, 255, 255, .075) 1px, transparent 1px),
-        linear-gradient(105deg, #100d0d 0%, #241213 54%, #641d1d 100%) !important;
-    background-position: 0 0, 0 0, 0 0, center !important;
-    background-repeat: repeat, repeat, repeat, no-repeat !important;
-    background-size: 20px 20px, 60px 60px, 60px 60px, cover !important;
-}
-
-body.theme-engine-ready[data-ui-theme] #branches .branch-hero-panel::after {
-    background: none !important;
-    background-image: none !important;
+        radial-gradient(ellipse at 54% 18%, rgba(112, 27, 30, .24), transparent 43%),
+        radial-gradient(ellipse at 0% 100%, rgba(126, 24, 30, .3), transparent 44%),
+        linear-gradient(110deg, #090909 0%, #0d0c0c 70%, #121010 100%) !important;
+    background-position: 0 0, 0 0, 0 0, center, center, center !important;
+    background-repeat: repeat, repeat, repeat, no-repeat, no-repeat, no-repeat !important;
+    background-size: 20px 20px, 60px 60px, 60px 60px, cover, cover, cover !important;
 }
