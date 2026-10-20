@@ -7031,3 +7031,12 @@ body:not(.lms-body) .branch-detail-page > .branch-detail-hero h1 {
 body:not(.lms-body) #ai-tools .ai-lab-header h2 {
     font-size: clamp(0.7rem, 5.2cqi, 5rem) !important;
 }
+
+/* Keep the branch section wrapper from adding a second card around its banner. */
+#branches.branch-showcase,
+body.theme-engine-ready[data-ui-theme] #branches.branch-showcase {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
