@@ -5774,6 +5774,20 @@ function findPyqContentByIdOrPath(db, requestedIdOrPath) {
     });
 }
 
+let staticPyqIndexCache = null;
+function findStaticPyqContentByIdOrPath(requestedIdOrPath) {
+    if (!staticPyqIndexCache) {
+        const indexPath = path.join(FRONTEND_DIR, "assets", "data", "pyq-index.json");
+        try {
+            const parsed = JSON.parse(fs.readFileSync(indexPath, "utf8"));
+            staticPyqIndexCache = Array.isArray(parsed) ? parsed : [];
+        } catch (error) {
+            staticPyqIndexCache = [];
+        }
+    }
+    return findPyqContentByIdOrPath({ content: staticPyqIndexCache }, requestedIdOrPath);
+}
+
 async function findPublicPayloadPyqContentByIdOrPath(requestedIdOrPath) {
     const payload = await publicContentPayloadFresh();
     try {
@@ -5874,6 +5888,7 @@ app.get("/api/pyq/:id/download", async (req, res) => {
             item = findPyqContentByIdOrPath(db, req.params.id);
         }
     }
+    if (!item) item = findStaticPyqContentByIdOrPath(req.params.id);
     if (!item) {
         return res.status(404).json({ message: "PYQ record not found" });
     }
