@@ -138,7 +138,7 @@ let publicContentRetryTimer = null;
 let backendContent = readLocalJson("admin_content", []);
 let staticPyqContent = [];
 let staticPyqContentPromise = null;
-let backendLectures = readLocalJson("backend_lectures", []);
+let backendLectures = [];
 let backendAiTools = readLocalJson("engilearn_ai_tools", []) || [];
 let platformSettings = {
     sections: { videos: true, pyq: true, tools: true, prompts: false },
@@ -238,29 +238,6 @@ function getBranchSubjects(branchId) {
     });
 }
 
-function getTeacherVideos(branchId, semester, subject) {
-    const branch = branches.find(([id]) => id === branchId);
-    const branchName = branch ? branch[2] : "Engineering";
-    const encodedSearch = encodeURIComponent(`${branchName} ${subject} RGPV semester ${semester} lecture`);
-
-    return [
-        {
-            teacher: "Teacher 1",
-            title: `${subject} Complete Lecture`,
-            description: `${branchName} Sem ${semester} lecture by Teacher 1.`,
-            embed: "https://www.youtube.com/embed/videoseries?list=PL9ooVrP1hQOG6DQnOD6ujdCEchaqADfCU",
-            open: `https://www.youtube.com/results?search_query=${encodedSearch}+teacher+1`
-        },
-        {
-            teacher: "Teacher 2",
-            title: `${subject} Problem Solving`,
-            description: `${branchName} Sem ${semester} practice session by Teacher 2.`,
-            embed: "https://www.youtube.com/embed/videoseries?list=PLWPirh4EWFpF_2T13UeEgZWZHc8nHBuXp",
-            open: `https://www.youtube.com/results?search_query=${encodedSearch}+teacher+2`
-        }
-    ];
-}
-
 async function loadPublicContent() {
     publicContentLoading = true;
     platformSettings = {
@@ -268,7 +245,7 @@ async function loadPublicContent() {
         ...(readLocalJson("engilearn_public_settings", null) || {})
     };
     backendContent = readLocalJson("admin_content", backendContent) || backendContent;
-    backendLectures = readLocalJson("backend_lectures", backendLectures) || backendLectures;
+    localStorage.removeItem("backend_lectures");
     backendAiTools = readLocalJson("engilearn_ai_tools", backendAiTools) || backendAiTools;
     window.engilearnPlatformSettings = platformSettings;
     window.dispatchEvent(new CustomEvent("engilearn:settings", { detail: platformSettings }));
@@ -334,7 +311,9 @@ async function loadPublicContent() {
         backendLectures = lecturesResult.value.lectures || [];
         localStorage.setItem("backend_lectures", JSON.stringify(backendLectures));
     } else {
-        console.warn("Using local lectures only:", lecturesResult.reason?.message || lecturesResult.reason);
+        backendLectures = [];
+        localStorage.setItem("backend_lectures", "[]");
+        console.warn("Lecture library unavailable:", lecturesResult.reason?.message || lecturesResult.reason);
     }
 
     if (toolsResult.status === "fulfilled") {
@@ -3577,8 +3556,7 @@ function renderVideoLectures() {
     const summary = document.getElementById("videoSummary");
     const teacherSelect = document.getElementById("videoTeacherSelect");
     const backendVideos = getBackendVideos(branchId, semester, subject);
-    const fallbackVideos = getTeacherVideos(branchId, semester, subject);
-    activeVideoCards = [...backendVideos, ...fallbackVideos];
+    activeVideoCards = backendVideos;
     activeVideoIndex = Math.min(activeVideoIndex, Math.max(activeVideoCards.length - 1, 0));
     const cards = activeVideoCards.map((video, index) => renderTeacherVideoCard(video, index));
     const teachers = [...new Set(backendVideos.map((video) => video.teacher).filter(Boolean))];
@@ -3609,7 +3587,7 @@ function renderVideoLectures() {
     if (summary) {
         summary.innerHTML = `
             <span><i class="fas fa-database"></i> ${backendVideos.length} uploaded lectures</span>
-            <span><i class="fas fa-user-tie"></i> ${teachers.length || "Suggested"} teachers</span>
+            <span><i class="fas fa-user-tie"></i> ${teachers.length} teachers</span>
             <span><i class="fas fa-display"></i> Opens in website player</span>
             <span><i class="fas fa-file-lines"></i> Notes shown when uploaded by admin</span>
         `;

@@ -455,7 +455,7 @@ function currentFilters() {
 
 async function loadBranchData() {
     branchContent = JSON.parse(localStorage.getItem("admin_content") || "[]");
-    branchLectures = JSON.parse(localStorage.getItem("backend_lectures") || "[]");
+    branchLectures = [];
     branchSettings = {
         ...branchSettings,
         ...(JSON.parse(localStorage.getItem("engilearn_public_settings") || "null") || {})
@@ -489,6 +489,8 @@ async function loadBranchData() {
         branchLectures = data.lectures || branchLectures;
         localStorage.setItem("backend_lectures", JSON.stringify(branchLectures));
     } catch (error) {
+        branchLectures = [];
+        localStorage.setItem("backend_lectures", "[]");
         console.warn("Branch lecture backend unavailable:", error.message);
     }
 }

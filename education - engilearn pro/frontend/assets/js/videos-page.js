@@ -2105,51 +2105,8 @@ function normalizeLectureUnit(value) {
 function lectureUnitLabel(unit) {
     return lectureUnits.find(([id]) => id === unit)?.[1] || "All Units";
 }
-function makeSuggestedLectures() {
-    const templates = [
-        ["Complete Concept Class", "https://www.youtube.com/embed/videoseries?list=PL9ooVrP1hQOG6DQnOD6ujdCEchaqADfCU", "Teacher 1"],
-        ["Problem Solving Session", "https://www.youtube.com/embed/videoseries?list=PLWPirh4EWFpF_2T13UeEgZWZHc8nHBuXp", "Teacher 2"],
-        ["RGPV Exam Revision", "https://www.youtube.com/embed/videoseries?list=PLbGui_ZYuhigZkqrHbI_ZkPBrIr5Rsd5L", "Teacher 3"]
-    ];
-    const lectures = [];
-
-    libraryBranches.filter(([id]) => id !== "all").forEach(([branchId, branchName]) => {
-        ["1", "2", "3", "4", "5", "6", "7", "8"].forEach((semester) => {
-            subjectsForBranchSemester(branchId, semester).forEach((subject, subjectIndex) => {
-                const subjectMeta = buildLectureSubject(branchId, semester, subject, subjectIndex);
-                [1, 2, 3, 4, 5].forEach((unitNumber) => {
-                    const [label, embed, teacher] = templates[(unitNumber - 1) % templates.length];
-                    lectures.push({
-                        id: `${branchId}-${semester}-${subjectIndex}-unit-${unitNumber}`,
-                        source: "suggested",
-                        branchId,
-                        branch: branchName,
-                        semester,
-                        unit: `unit-${unitNumber}`,
-                        unitLabel: `Unit ${unitNumber}`,
-                        subject: subjectMeta.subject,
-                        subjectCode: subjectMeta.subjectCode,
-                        subjectKey: subjectMeta.subjectKey,
-                        chapter: `Unit ${unitNumber} - ${label}`,
-                        teacher,
-                        title: `${subjectMeta.subjectCode} ${subjectMeta.subject} Unit ${unitNumber} ${label}`,
-                        description: `${branchName} Semester ${semester} ${subjectMeta.subjectCode} ${subjectMeta.subject} Unit ${unitNumber} lecture with exam-focused explanations and practice flow.`,
-                        embed,
-                        open: embed,
-                        notes: "",
-                        views: 0,
-                        type: "video"
-                    });
-                });
-            });
-        });
-    });
-
-    return lectures;
-}
-
 async function loadLectures() {
-    let backend = JSON.parse(localStorage.getItem("backend_lectures") || "[]");
+    let backend = [];
 
     if (window.EngiLearnAPI) {
         try {
@@ -2157,7 +2114,9 @@ async function loadLectures() {
             backend = data.lectures || [];
             localStorage.setItem("backend_lectures", JSON.stringify(backend));
         } catch (error) {
-            console.warn("Lecture backend unavailable, using saved data.", error.message);
+            backend = [];
+            localStorage.setItem("backend_lectures", "[]");
+            console.warn("Lecture library unavailable.", error.message);
         }
     }
 
@@ -2195,7 +2154,7 @@ async function loadLectures() {
 
     lectureRecords = isSubscriberLibrary()
         ? uploaded.filter((lecture) => lecture.isSubscriber && lecture.isActive)
-        : [...uploaded.filter((lecture) => lecture.isActive), ...makeSuggestedLectures().map((lecture) => ({ ...lecture, contentType: "youtube" }))];
+        : uploaded.filter((lecture) => lecture.isActive);
 }
 
 function findBranchId(branchName) {
