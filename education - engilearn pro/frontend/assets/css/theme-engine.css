@@ -4328,10 +4328,13 @@ body.theme-engine-ready[data-ui-theme] #branches .branch-hero-panel::after {
     border: 0 !important;
     box-shadow: none !important;
     display: block !important;
+    height: auto !important;
     inset: 0 !important;
     opacity: 1 !important;
+    position: absolute !important;
     right: auto !important;
     top: auto !important;
+    width: auto !important;
     z-index: 0 !important;
 }
 
