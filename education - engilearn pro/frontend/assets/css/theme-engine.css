@@ -4575,6 +4575,47 @@ body.theme-engine-ready[data-theme][data-ui-theme] #branches .branch-hero-panel 
     white-space: normal !important;
 }
 
+/* Match home-page section banners to the supplied AI Study Lab reference.
+   The main .hero banner is deliberately excluded. */
+body.theme-engine-ready[data-theme][data-ui-theme] :is(
+    #ai-tools .ai-lab-header,
+    #branches .branch-hero-panel,
+    #videos .section-heading,
+    #pyq .pyq-hero,
+    #contact .section-heading
+),
+body:not(.lms-body) :is(
+    #ai-tools .ai-lab-header,
+    #branches .branch-hero-panel,
+    #videos .section-heading,
+    #pyq .pyq-hero,
+    #contact .section-heading
+) {
+    background-color: #251313 !important;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, .085) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .085) 1px, transparent 1px),
+        linear-gradient(108deg, #100e0e 0%, #321717 58%, #641c1c 100%) !important;
+    background-position: 0 0, 0 0, center !important;
+    background-repeat: repeat, repeat, no-repeat !important;
+    background-size: 48px 48px, 48px 48px, cover !important;
+    border: 1px solid rgba(255, 255, 255, .14) !important;
+    border-radius: 28px !important;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, .14) !important;
+}
+
+body.theme-engine-ready[data-ui-theme] #ai-tools .ai-lab-header::before,
+body.theme-engine-ready[data-ui-theme] #branches .branch-hero-panel::after,
+body.theme-engine-ready[data-ui-theme] #videos .section-heading::after,
+body.theme-engine-ready[data-ui-theme] #pyq .pyq-hero::after,
+body.theme-engine-ready[data-ui-theme] #contact .section-heading::after {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, .085) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .085) 1px, transparent 1px) !important;
+    background-size: 48px 48px !important;
+    opacity: 1 !important;
+}
+
 @media (max-width: 900px) {
     body:not(.lms-body) :is(
         .lecture-page > .lecture-hero,
