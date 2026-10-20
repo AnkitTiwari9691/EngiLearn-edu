@@ -4284,24 +4284,6 @@ body.theme-engine-ready[data-theme="dark"][data-ui-theme="simple"] :is(
     color: #f1f5f9;
 }
 
-/* Keep feature-page banner titles to one line at every viewport width. */
-body.theme-engine-ready[data-ui-theme] .lecture-page > .lecture-hero > div:first-child,
-body.theme-engine-ready[data-ui-theme] .pyq-library-page > .pyq-library-hero > div:first-child,
-body.theme-engine-ready[data-ui-theme] .repeat-flow-page > .repeat-flow-hero > div:first-child,
-body.theme-engine-ready[data-ui-theme] .branch-detail-page > .branch-detail-hero > div:first-child {
-    container-type: inline-size !important;
-    min-width: 0 !important;
-}
-
-body.theme-engine-ready[data-ui-theme] .lecture-page > .lecture-hero h1,
-body.theme-engine-ready[data-ui-theme] .pyq-library-page > .pyq-library-hero h1,
-body.theme-engine-ready[data-ui-theme] .repeat-flow-page > .repeat-flow-hero h1,
-body.theme-engine-ready[data-ui-theme] .branch-detail-page > .branch-detail-hero h1 {
-    font-size: clamp(0.7rem, 4.2cqi, 4.4rem) !important;
-    max-width: none !important;
-    white-space: nowrap !important;
-}
-
 /* Match the Branch Navigator banner's grid, dot overlay, and spacing to AI Study Lab. */
 body.theme-engine-ready[data-ui-theme] #branches .branch-hero-panel {
     background-image: linear-gradient(135deg,
@@ -4357,4 +4339,265 @@ body.theme-engine-ready[data-ui-theme] #branches .branch-hero-panel .section-kic
     background: rgba(255, 255, 255, 0.12) !important;
     border-color: rgba(255, 255, 255, 0.22) !important;
     color: #ffffff !important;
+}
+
+/* v103: Give every public-facing banner one consistent look and safe text layout. */
+body:not(.lms-body) :is(
+    main > .hero,
+    #ai-tools .ai-lab-header,
+    #branches .branch-hero-panel,
+    #videos .section-heading,
+    #pyq .pyq-hero,
+    #contact .section-heading,
+    .lecture-page > .lecture-hero,
+    .pyq-library-page > .pyq-library-hero,
+    .repeat-flow-page > .repeat-flow-hero,
+    .branch-detail-page > .branch-detail-hero
+) {
+    background-color: #090909 !important;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.065) 1px, transparent 1px),
+        radial-gradient(ellipse at 8% 100%, rgba(205, 35, 35, 0.34), transparent 48%),
+        linear-gradient(120deg, #090909 0%, #101010 62%, #111111 100%) !important;
+    background-size: 48px 48px, 48px 48px, cover, cover !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 28px !important;
+    box-shadow: 0 26px 70px rgba(0, 0, 0, 0.16) !important;
+    color: #fff !important;
+    overflow: hidden !important;
+}
+
+body:not(.lms-body) :is(
+    .lecture-page > .lecture-hero,
+    .pyq-library-page > .pyq-library-hero,
+    .repeat-flow-page > .repeat-flow-hero,
+    .branch-detail-page > .branch-detail-hero,
+    #pyq .pyq-hero
+) {
+    align-items: center !important;
+    gap: clamp(1rem, 3vw, 2.5rem) !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+}
+
+body:not(.lms-body) :is(
+    .lecture-page > .lecture-hero > div:first-child,
+    .pyq-library-page > .pyq-library-hero > div:first-child,
+    .repeat-flow-page > .repeat-flow-hero > div:first-child,
+    .branch-detail-page > .branch-detail-hero > div:first-child,
+    #pyq .pyq-hero > div:first-child,
+    #videos .section-heading,
+    #contact .section-heading
+) {
+    container-type: inline-size;
+    min-width: 0 !important;
+    position: relative;
+    z-index: 1;
+}
+
+body:not(.lms-body) :is(
+    main > .hero h1,
+    #ai-tools .ai-lab-header h2,
+    #branches .branch-hero-panel h2,
+    #videos .section-heading h2,
+    #pyq .pyq-hero h2,
+    #contact .section-heading h2,
+    .lecture-page > .lecture-hero h1,
+    .pyq-library-page > .pyq-library-hero h1,
+    .repeat-flow-page > .repeat-flow-hero h1,
+    .branch-detail-page > .branch-detail-hero h1
+) {
+    font-size: clamp(1.75rem, min(4.1vw, 4.2cqi), 3.8rem) !important;
+    letter-spacing: 0 !important;
+    line-height: 1.06 !important;
+    max-width: 100% !important;
+    overflow-wrap: normal !important;
+    white-space: normal !important;
+}
+
+body:not(.lms-body) :is(
+    .lecture-page > .lecture-hero p,
+    .pyq-library-page > .pyq-library-hero p,
+    .repeat-flow-page > .repeat-flow-hero p,
+    .branch-detail-page > .branch-detail-hero p,
+    #pyq .pyq-hero p,
+    #videos .section-heading p,
+    #contact .section-heading p
+) {
+    color: rgba(255, 255, 255, 0.76) !important;
+    line-height: 1.55;
+    max-width: 70ch;
+}
+
+body:not(.lms-body) :is(
+    .lecture-page > .lecture-hero .pyq-kicker,
+    .pyq-library-page > .pyq-library-hero .pyq-kicker,
+    .repeat-flow-page > .repeat-flow-hero .repeat-kicker,
+    .branch-detail-page > .branch-detail-hero .pyq-kicker,
+    #pyq .pyq-hero .pyq-kicker,
+    #ai-tools .ai-lab-header .section-kicker,
+    #branches .branch-hero-panel .section-kicker,
+    #videos .section-heading .section-kicker,
+    #contact .section-heading .section-kicker
+) {
+    background: rgba(255, 255, 255, 0.09) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 999px !important;
+    color: #fff !important;
+    display: inline-flex;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+    padding: 0.52rem 0.78rem;
+    text-transform: uppercase;
+    width: max-content;
+}
+
+body:not(.lms-body) :is(
+    .lecture-page > .lecture-hero .lecture-hero-stats,
+    .pyq-library-page > .pyq-library-hero .pyq-library-stats,
+    .repeat-flow-page > .repeat-flow-hero .repeat-hero-stats,
+    .branch-detail-page > .branch-detail-hero .branch-detail-stats,
+    #pyq .pyq-hero .pyq-hero-stats
+) {
+    align-self: center !important;
+    min-width: 0 !important;
+    position: relative;
+    width: min(100%, 440px);
+    z-index: 1;
+}
+
+body:not(.lms-body) :is(
+    .lecture-page > .lecture-hero .lecture-hero-stats,
+    .pyq-library-page > .pyq-library-hero .pyq-library-stats,
+    .repeat-flow-page > .repeat-flow-hero .repeat-hero-stats,
+    .branch-detail-page > .branch-detail-hero .branch-detail-stats
+):empty {
+    display: none !important;
+}
+
+body:not(.lms-body) :is(
+    .lecture-page > .lecture-hero .lecture-hero-stats span,
+    .pyq-library-page > .pyq-library-hero .pyq-library-stats span,
+    .repeat-flow-page > .repeat-flow-hero .repeat-hero-stats > *,
+    .branch-detail-page > .branch-detail-hero .branch-detail-stats > *,
+    #pyq .pyq-hero .pyq-hero-stats span
+) {
+    background: rgba(255, 255, 255, 0.09) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 18px !important;
+    color: rgba(255, 255, 255, 0.78) !important;
+    min-width: 0 !important;
+}
+
+body:not(.lms-body) :is(
+    .lecture-page > .lecture-hero .lecture-hero-stats strong,
+    .pyq-library-page > .pyq-library-hero .pyq-library-stats strong,
+    .repeat-flow-page > .repeat-flow-hero .repeat-hero-stats strong,
+    .branch-detail-page > .branch-detail-hero .branch-detail-stats strong,
+    #pyq .pyq-hero .pyq-hero-stats strong
+) {
+    color: #fff !important;
+}
+
+body:not(.lms-body) :is(#videos .section-heading, #contact .section-heading) {
+    align-items: center !important;
+    background-color: #090909 !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 28px !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.55fr) !important;
+    margin-bottom: 1.25rem !important;
+    min-height: 180px;
+    overflow: hidden;
+    padding: clamp(1.3rem, 4vw, 2.5rem) !important;
+}
+
+body:not(.lms-body) #videos .section-heading::before,
+body:not(.lms-body) #contact .section-heading::before {
+    background: rgba(255, 255, 255, 0.09) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 999px !important;
+    color: #fff !important;
+    display: inline-flex;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+    grid-column: 1 / -1;
+    margin-bottom: 0.3rem;
+    padding: 0.52rem 0.78rem;
+    text-transform: uppercase;
+    width: max-content;
+}
+
+body:not(.lms-body) #ai-tools .ai-lab-header,
+body:not(.lms-body) #branches .branch-hero-panel {
+    border-radius: 28px !important;
+    min-height: 180px;
+    padding: clamp(1.3rem, 4vw, 2.5rem) !important;
+}
+
+body:not(.lms-body) #ai-tools .ai-lab-header > div:first-child,
+body:not(.lms-body) #branches .branch-hero-panel > div:first-child {
+    container-type: inline-size;
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+}
+
+body:not(.lms-body) .lecture-page > .lecture-hero::before,
+body:not(.lms-body) .pyq-library-page > .pyq-library-hero::before {
+    opacity: 0.5 !important;
+}
+
+body:not(.lms-body) .pyq-library-page > .pyq-library-hero::before {
+    background-image: none !important;
+}
+
+/* The Branch Navigator already has theme-specific rules; keep it in sync. */
+body.theme-engine-ready[data-theme][data-ui-theme] #branches .branch-hero-panel {
+    background-color: #090909 !important;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.065) 1px, transparent 1px),
+        radial-gradient(ellipse at 8% 100%, rgba(205, 35, 35, 0.34), transparent 48%),
+        linear-gradient(120deg, #090909 0%, #101010 62%, #111111 100%) !important;
+    background-size: 48px 48px, 48px 48px, cover, cover !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+body.theme-engine-ready[data-theme][data-ui-theme] #branches .branch-hero-panel h2 {
+    font-size: clamp(1.75rem, min(4.1vw, 4.2cqi), 3.8rem) !important;
+    line-height: 1.06 !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+}
+
+@media (max-width: 900px) {
+    body:not(.lms-body) :is(
+        .lecture-page > .lecture-hero,
+        .pyq-library-page > .pyq-library-hero,
+        .repeat-flow-page > .repeat-flow-hero,
+        .branch-detail-page > .branch-detail-hero,
+        #pyq .pyq-hero
+    ) {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    body:not(.lms-body) :is(
+        .lecture-page > .lecture-hero .lecture-hero-stats,
+        .pyq-library-page > .pyq-library-hero .pyq-library-stats,
+        .repeat-flow-page > .repeat-flow-hero .repeat-hero-stats,
+        .branch-detail-page > .branch-detail-hero .branch-detail-stats,
+        #pyq .pyq-hero .pyq-hero-stats
+    ) {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        max-width: 100%;
+    }
+
+    body:not(.lms-body) :is(#videos .section-heading, #contact .section-heading) {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
 }
