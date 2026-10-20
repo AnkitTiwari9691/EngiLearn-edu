@@ -6997,61 +6997,7 @@ body {
     }
 }
 
-/* Give the site's main section and page banners one shared dark red grid style. */
-body:not(.lms-body) main > .hero,
-body:not(.lms-body) #ai-tools .ai-lab-header,
-body:not(.lms-body) #branches .branch-hero-panel,
-body:not(.lms-body) #videos .section-heading,
-body:not(.lms-body) #pyq .pyq-hero,
-body:not(.lms-body) #contact .section-heading,
-body:not(.lms-body) .lecture-page > .lecture-hero,
-body:not(.lms-body) .pyq-library-page > .pyq-library-hero,
-body:not(.lms-body) .repeat-flow-page > .repeat-flow-hero,
-body:not(.lms-body) .branch-detail-page > .branch-detail-hero {
-    background-color: #271313 !important;
-    background-image:
-        linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-        linear-gradient(110deg, #100e0e 0%, #321717 58%, #641c1c 100%) !important;
-    background-size: 42px 42px, 42px 42px, 100% 100% !important;
-    border: 1px solid rgba(255, 255, 255, 0.14) !important;
-    border-radius: clamp(20px, 2.4vw, 32px) !important;
-    box-shadow: 0 18px 60px rgba(8, 8, 8, 0.16) !important;
-    color: #fff !important;
-    overflow: hidden;
-    text-align: left !important;
-}
-
-body:not(.lms-body) main > .hero,
-body:not(.lms-body) #ai-tools .ai-lab-header,
-body:not(.lms-body) #branches .branch-hero-panel,
-body:not(.lms-body) #videos .section-heading,
-body:not(.lms-body) #pyq .pyq-hero,
-body:not(.lms-body) #contact .section-heading,
-body:not(.lms-body) .lecture-page > .lecture-hero,
-body:not(.lms-body) .pyq-library-page > .pyq-library-hero,
-body:not(.lms-body) .repeat-flow-page > .repeat-flow-hero,
-body:not(.lms-body) .branch-detail-page > .branch-detail-hero {
-    padding: clamp(1.2rem, 3vw, 2.2rem) !important;
-}
-
-body:not(.lms-body) main > .hero::before,
-body:not(.lms-body) .ai-lab-header::before,
-body:not(.lms-body) .ai-lab-header::after,
-body:not(.lms-body) #branches .branch-hero-panel::after,
-body:not(.lms-body) #videos .section-heading::after,
-body:not(.lms-body) #pyq .pyq-hero::after,
-body:not(.lms-body) #contact .section-heading::after,
-body:not(.lms-body) .pyq-library-hero::before,
-body:not(.lms-body) .repeat-flow-hero::before,
-body:not(.lms-body) .branch-detail-hero::after {
-    display: none !important;
-}
-
-body:not(.lms-body) #ai-tools .ai-lab-header {
-    grid-template-columns: minmax(0, 1fr) !important;
-}
-
+/* Keep banner titles on one line while restoring each banner's own design. */
 body:not(.lms-body) main > .hero .hero-content,
 body:not(.lms-body) #ai-tools .ai-lab-header > div:first-child,
 body:not(.lms-body) #branches .branch-hero-panel > div:first-child,
@@ -7076,25 +7022,7 @@ body:not(.lms-body) .lecture-page > .lecture-hero h1,
 body:not(.lms-body) .pyq-library-page > .pyq-library-hero h1,
 body:not(.lms-body) .repeat-flow-page > .repeat-flow-hero h1,
 body:not(.lms-body) .branch-detail-page > .branch-detail-hero h1 {
-    color: #fff !important;
     font-size: clamp(0.7rem, 4.2cqi, 4.4rem) !important;
-    font-weight: 900 !important;
-    letter-spacing: -0.025em !important;
-    line-height: 1 !important;
     max-width: none !important;
-    text-transform: uppercase;
     white-space: nowrap !important;
-}
-
-body:not(.lms-body) main > .hero p,
-body:not(.lms-body) #ai-tools .ai-lab-header p,
-body:not(.lms-body) #branches .branch-hero-panel p,
-body:not(.lms-body) #videos .section-heading p,
-body:not(.lms-body) #pyq .pyq-hero p,
-body:not(.lms-body) #contact .section-heading p,
-body:not(.lms-body) .lecture-page > .lecture-hero p,
-body:not(.lms-body) .pyq-library-page > .pyq-library-hero p,
-body:not(.lms-body) .repeat-flow-page > .repeat-flow-hero p,
-body:not(.lms-body) .branch-detail-page > .branch-detail-hero p {
-    color: rgba(255, 255, 255, 0.78) !important;
 }
