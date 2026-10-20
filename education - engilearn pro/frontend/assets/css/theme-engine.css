@@ -4601,3 +4601,75 @@ body.theme-engine-ready[data-theme][data-ui-theme] #branches .branch-hero-panel 
         grid-template-columns: minmax(0, 1fr) !important;
     }
 }
+/* Home hero controls: protect their dark glass search field and brand pill CTAs
+   from the global theme form/button treatments above. */
+body:not(.lms-body) main > .hero .hero-search input,
+body:not(.lms-body) main > .hero .hero-search input[type="search"] {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    min-height: 0 !important;
+}
+
+body:not(.lms-body) main > .hero .hero-search input::placeholder {
+    color: rgba(255, 255, 255, .74) !important;
+    -webkit-text-fill-color: rgba(255, 255, 255, .74) !important;
+    opacity: 1 !important;
+}
+
+body:not(.lms-body) main > .hero .hero-search input::-webkit-search-cancel-button {
+    filter: invert(1);
+}
+
+body:not(.lms-body) main > .hero .cta-buttons {
+    align-items: center;
+    gap: .65rem;
+    justify-content: flex-start;
+}
+
+body:not(.lms-body) main > .hero .cta-buttons .cta-btn {
+    align-items: center;
+    border-radius: 999px !important;
+    display: inline-flex;
+    font-size: .92rem;
+    font-weight: 700;
+    gap: .55rem;
+    justify-content: center;
+    line-height: 1.2;
+    min-height: 44px;
+    padding: .72rem 1.2rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+body:not(.lms-body) main > .hero .cta-buttons .cta-primary {
+    background: #dc3737 !important;
+    border: 1px solid #dc3737 !important;
+    color: #fff !important;
+}
+
+body:not(.lms-body) main > .hero .cta-buttons .cta-primary:hover {
+    background: #ef4444 !important;
+    border-color: #ef4444 !important;
+}
+
+body:not(.lms-body) main > .hero .cta-buttons .cta-secondary {
+    background: rgba(255, 255, 255, .06) !important;
+    border: 1px solid rgba(255, 255, 255, .3) !important;
+    color: #fff !important;
+}
+
+body:not(.lms-body) main > .hero .cta-buttons .cta-secondary:hover {
+    background: rgba(255, 255, 255, .12) !important;
+    border-color: rgba(255, 255, 255, .5) !important;
+}
+
+@media (max-width: 760px) {
+    body:not(.lms-body) main > .hero .cta-buttons { justify-content: flex-start; }
+    body:not(.lms-body) main > .hero .cta-buttons .cta-btn { min-height: 42px; padding: .68rem 1rem; }
+}
