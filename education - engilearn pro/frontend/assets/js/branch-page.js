@@ -660,7 +660,8 @@ function renderBranchPyq(branch) {
         grid.innerHTML = uploaded.map((item) => {
             const fallbackUrl = buildBranchPyqUrl(branch, item.semester || filters.semester, item.subject || filters.subject);
             const fileUrl = safeBranchUrl(item.fileUrl || item.url);
-            const openUrl = fileUrl === "#" ? fallbackUrl : fileUrl;
+            const sourceUrl = fileUrl === "#" ? fallbackUrl : item.fileUrl || item.url;
+            const openUrl = window.EngiLearnPDF?.toViewerUrl(sourceUrl, item.title || "PYQ Paper") || sourceUrl;
             return `
         <article class="branch-resource-card branch-pyq-card">
             <div class="branch-resource-icon"><i class="fas fa-file-pdf"></i></div>
@@ -668,7 +669,7 @@ function renderBranchPyq(branch) {
             <h3>${escapeBranchHtml(item.title || "Previous Year Question Paper")}</h3>
             <p>${escapeBranchHtml(item.description || "Content Admin uploaded PYQ PDF for this branch.")}</p>
             <div class="branch-resource-actions">
-                <a class="pyq-btn secondary" href="${openUrl}" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i> Open PDF</a>
+                <a class="pyq-btn secondary" href="${escapeBranchHtml(openUrl)}"><i class="fas fa-file-pdf"></i> Open PDF</a>
                 <a class="pyq-btn ghost" href="${fallbackUrl}"><i class="fas fa-table-list"></i> Library</a>
             </div>
         </article>`;

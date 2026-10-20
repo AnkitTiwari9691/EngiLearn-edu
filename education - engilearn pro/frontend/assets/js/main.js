@@ -3320,7 +3320,7 @@ function renderPyq() {
                     ${paper.tags.slice(0, 2).map((tag) => `<span><i class="fas fa-tag"></i> ${escapeHtml(tag)}</span>`).join("")}
                 </div>
                 <div class="pyq-actions">
-                    <a href="${safeExternalUrl(viewUrl)}" target="_blank" rel="noopener noreferrer" data-raw-pdf="true" class="pyq-btn"><i class="fas fa-file-pdf"></i> Open PDF</a>
+                    <a href="${escapeHtml(window.EngiLearnPDF?.toViewerUrl(viewUrl, paper.title) || viewUrl)}" class="pyq-btn"><i class="fas fa-file-pdf"></i> Open PDF</a>
                     <a href="${safeExternalUrl(downloadUrl)}" download class="pyq-btn secondary"><i class="fas fa-download"></i> Download</a>
                 </div>
             </article>

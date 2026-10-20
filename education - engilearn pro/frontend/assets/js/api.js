@@ -855,7 +855,7 @@ window.EngiLearnAPI = EngiLearnAPI;
         const link = event.target?.closest?.("a[href]");
         if (!link) return;
         const href = link.getAttribute("href") || "";
-        if (!isPdfTarget(href) || isDownloadIntent(link) || link.dataset.rawPdf === "true" || /\/api\/pyq\/[^/?#]+\/download(?:$|[?#])/i.test(href)) return;
+        if (!isPdfTarget(href) || isDownloadIntent(link)) return;
         event.preventDefault();
         event.stopPropagation();
         window.location.href = toViewerUrl(href, link.dataset.title || link.getAttribute("aria-label") || link.textContent || "PYQ Paper");
