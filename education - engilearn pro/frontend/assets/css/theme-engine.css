@@ -5118,3 +5118,17 @@ body:not(.lms-body) :is(
         white-space: normal !important;
     }
 }
+
+/* Make the fine dot texture clearly visible over the banner grid. */
+body:not(.lms-body) #ai-tools .ai-lab-header::before,
+body:not(.lms-body) #branches .branch-hero-panel::after,
+body:not(.lms-body) #videos .section-heading::after,
+body:not(.lms-body) #pyq .pyq-hero::after,
+body:not(.lms-body) #contact .section-heading::after {
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, .28) 1px, transparent 1.45px),
+        linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px) !important;
+    background-size: 20px 20px, 48px 48px, 48px 48px !important;
+    opacity: 1 !important;
+}
