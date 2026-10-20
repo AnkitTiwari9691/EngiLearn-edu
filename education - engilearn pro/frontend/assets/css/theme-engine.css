@@ -4626,24 +4626,6 @@ body:not(.lms-body) main > #ai-tools.ai-lab-section {
     width: 100% !important;
 }
 
-/* Match the home hero's edge-to-edge width for supporting banners. */
-body:not(.lms-body) :is(
-    #ai-tools .ai-lab-header,
-    #branches .branch-hero-panel,
-    #videos .section-heading,
-    #pyq .pyq-hero,
-    #contact .section-heading,
-    .lecture-page > .lecture-hero,
-    .pyq-library-page > .pyq-library-hero,
-    .repeat-flow-page > .repeat-flow-hero,
-    .branch-detail-page > .branch-detail-hero
-) {
-    margin-left: calc(50% - 50vw) !important;
-    margin-right: calc(50% - 50vw) !important;
-    max-width: 100vw !important;
-    width: 100vw !important;
-}
-
 body:not(.lms-body) main > #ai-tools.ai-lab-section > .container {
     margin-left: auto !important;
     margin-right: auto !important;
@@ -4881,6 +4863,58 @@ body[data-theme="dark"].theme-engine-ready :is(
 ) {
     background-image: radial-gradient(circle, rgba(255, 255, 255, .15) .8px, transparent 1px);
     box-shadow: inset 0 3px 0 #ed3438, 0 8px 22px rgba(0, 0, 0, .22);
+}
+
+/* Banner dimensions: keep home section headers compact, and size standalone
+   page banners like the home hero without changing the home hero itself. */
+body:not(.lms-body) :is(
+    #ai-tools .ai-lab-header,
+    #branches .branch-hero-panel,
+    #videos .section-heading,
+    #pyq .pyq-hero,
+    #contact .section-heading
+) {
+    box-sizing: border-box !important;
+    left: 50% !important;
+    margin: 0 !important;
+    max-width: 100vw !important;
+    min-height: clamp(190px, 18vw, 260px) !important;
+    position: relative !important;
+    transform: translateX(-50%) !important;
+    width: 100vw !important;
+}
+
+body:not(.lms-body) :is(
+    .lecture-page > .lecture-hero,
+    .pyq-library-page > .pyq-library-hero,
+    .repeat-flow-page > .repeat-flow-hero,
+    .branch-detail-page > .branch-detail-hero
+) {
+    box-sizing: border-box !important;
+    left: 50% !important;
+    margin: 0 !important;
+    max-width: 100vw !important;
+    min-height: calc(100vh - 120px) !important;
+    position: relative !important;
+    transform: translateX(-50%) !important;
+    width: 100vw !important;
+}
+
+@media (max-width: 700px) {
+    body:not(.lms-body) :is(
+        #ai-tools .ai-lab-header,
+        #branches .branch-hero-panel,
+        #videos .section-heading,
+        #pyq .pyq-hero,
+        #contact .section-heading
+    ) { min-height: 180px !important; }
+
+    body:not(.lms-body) :is(
+        .lecture-page > .lecture-hero,
+        .pyq-library-page > .pyq-library-hero,
+        .repeat-flow-page > .repeat-flow-hero,
+        .branch-detail-page > .branch-detail-hero
+    ) { min-height: calc(100svh - 96px) !important; }
 }
 
 /* Normalize supporting banners to one shared footprint. The home page's main
