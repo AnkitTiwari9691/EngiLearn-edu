@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/main.css?v=branch-banner-wrapper-fix">
+    <link rel="stylesheet" href="assets/css/main.css?v=home-banner-search-animation">
     <link rel="stylesheet" href="assets/css/auth.css?v=24">
     <link rel="stylesheet" href="assets/css/tools.css?v=23">
     <link rel="stylesheet" href="assets/css/responsive.css?v=57-video-card-alignment">
@@ -109,9 +109,20 @@
 
     <main>
         <section class="hero" id="home">
+            <div class="hero-quickbar" aria-label="Quick search and links">
+                <form class="hero-search" id="heroSearchForm" role="search">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                    <input id="heroSearchInput" type="search" placeholder="Search branches, subjects, topics..." aria-label="Search branches, subjects, and topics">
+                    <button type="submit">Search</button>
+                </form>
+                <nav class="hero-shortcuts" aria-label="Popular destinations">
+                    <a href="pages/dashboard.html#live"><i class="fas fa-video" aria-hidden="true"></i> Live Classes</a>
+                    <a href="pages/repeated-questions.html"><i class="fas fa-square-check" aria-hidden="true"></i> Quizzes</a>
+                    <a href="pages/dashboard.html"><i class="fas fa-award" aria-hidden="true"></i> Certificates</a>
+                </nav>
+            </div>
             <div class="hero-content">
-                <h1>Complete Engineering Education Platform</h1>
-                <p></p>
+                <h1>Complete Engineering Education <span>Platform</span></h1>
                 <div class="cta-buttons">
                     <a href="#branches" class="cta-btn cta-primary">
                         <i class="fas fa-rocket"></i> Explore Branches
@@ -621,7 +632,7 @@
     <script src="assets/js/auth.js?v=38"></script>
     <script src="assets/js/nav.js?v=3"></script>
     <script src="assets/js/tools.js?v=25-server-entitlement"></script>
-    <script src="assets/js/animations.js?v=22"></script>
+    <script src="assets/js/animations.js?v=home-banner-search-animation"></script>
   <script src="assets/js/seo-enhancements.js?v=2" defer></script>
 </body>
 </html>
