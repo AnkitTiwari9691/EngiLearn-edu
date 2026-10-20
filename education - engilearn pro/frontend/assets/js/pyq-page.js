@@ -1761,36 +1761,31 @@ function ensurePyqViewerDialog() {
     return dialog;
 }
 
-function isHostedPyqDeploy() {
-    const host = String(window.location.hostname || "").toLowerCase();
-    return host.endsWith(".vercel.app") || host.includes("devtunnels.ms");
-}
-
-function resolvePyqAssetUrl(value, record = null) {
-    const url = String(value || "").trim();
-
-    if (!/^\/?(uploads|pyq-files)\//i.test(url)) return url;
-    const path = url.startsWith("/") ? url : `/${url}`;
-    return `${window.location.origin}${path}`;
+function resolvePyqLocalAssetUrl(record) {
+    const value = String(record?.url || record?.fileUrl || record?.filePath || record?.downloadUrl || record?.sourceUrl || "").trim();
+    if (!value || value === "#") return "";
+    try {
+        const url = new URL(value, window.location.href);
+        const allowedPath = /^\/(?:uploads|pyq-files)\//i.test(url.pathname);
+        return url.origin === window.location.origin && allowedPath ? url.href : "";
+    } catch (error) {
+        return "";
+    }
 }
 
 function resolvePyqViewerUrl(record) {
-    const directUrl = resolvePyqAssetUrl(record?.url || record?.fileUrl || record?.filePath || record?.downloadUrl || record?.sourceUrl, record);
-    if (directUrl && directUrl !== "#") return directUrl;
     if (record?.id) return `${window.location.origin}/api/pyq/${encodeURIComponent(record.id)}/download`;
-    return "";
+    return resolvePyqLocalAssetUrl(record);
 }
 
 function resolvePyqDownloadUrl(record) {
-    const directUrl = resolvePyqAssetUrl(record?.url || record?.fileUrl || record?.filePath || record?.downloadUrl || record?.sourceUrl, record);
-    if (directUrl && directUrl !== "#") return directUrl;
     if (record?.id) return `${window.location.origin}/api/pyq/${encodeURIComponent(record.id)}/download?download=1`;
-    return "";
+    return resolvePyqLocalAssetUrl(record);
 }
 
 function openPyqViewer(id) {
     const record = records.find((item) => item.id === id);
-    if (!record || !record.url || record.url === "#") {
+    if (!record || !resolvePyqViewerUrl(record)) {
         showDetails(id);
         return;
     }
@@ -1842,7 +1837,7 @@ function triggerPyqDeviceDownload(url, fileName) {
 
 async function downloadPyqFile(id, button = null) {
     const record = records.find((item) => item.id === id);
-    if (!record || !record.url || record.url === "#") {
+    if (!record || !resolvePyqDownloadUrl(record)) {
         showDetails(id);
         return;
     }
