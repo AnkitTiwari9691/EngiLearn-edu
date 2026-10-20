@@ -7220,3 +7220,30 @@ body[data-theme="dark"] #videos .video-summary span {
 @media (max-width: 480px) {
     #videos .video-controls { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Keep the full lecture library action beside the video status chips. */
+#videos .video-toolbar {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem 1.2rem;
+    justify-content: space-between;
+    margin: .85rem 0 1.1rem;
+}
+
+#videos .video-toolbar .video-summary {
+    flex: 1 1 620px;
+    margin: 0;
+    min-width: min(100%, 320px);
+}
+
+#videos .video-toolbar .video-library-action {
+    flex: 0 0 auto;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+    #videos .video-toolbar { align-items: stretch; }
+    #videos .video-toolbar .video-library-action { margin-left: 0; }
+}
