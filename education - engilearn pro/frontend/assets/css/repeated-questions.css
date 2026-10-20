@@ -2660,3 +2660,12 @@ body[data-theme="dark"] .repeat-question-sheet tbody tr:hover,
         padding: 0.9rem !important;
     }
 }
+
+/* Keep branch card names on one line in the repeated questions selector. */
+.repeat-flow-body .repeat-branch-card h3 {
+    font-size: clamp(.9rem, 1.25vw, 1.08rem) !important;
+    letter-spacing: -.02em;
+    overflow: hidden !important;
+    text-overflow: ellipsis;
+    white-space: nowrap !important;
+}
