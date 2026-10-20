@@ -4973,3 +4973,66 @@ body:not(.lms-body) :is(
     transform: none !important;
     width: 100% !important;
 }
+
+/* Center banner copy and give supporting banners a clear, consistent curve. */
+body:not(.lms-body) :is(
+    #ai-tools .ai-lab-header,
+    #branches .branch-hero-panel,
+    #videos .section-heading,
+    #pyq .pyq-hero,
+    #contact .section-heading,
+    .lecture-page > .lecture-hero,
+    .pyq-library-page > .pyq-library-hero,
+    .repeat-flow-page > .repeat-flow-hero,
+    .branch-detail-page > .branch-detail-hero
+) {
+    border-radius: clamp(26px, 2.4vw, 42px) !important;
+    overflow: hidden !important;
+    text-align: center !important;
+}
+
+body:not(.lms-body) :is(
+    #ai-tools .ai-lab-header > div:first-child,
+    #branches .branch-hero-panel > div,
+    #videos .section-heading > div,
+    #pyq .pyq-hero > div:first-child,
+    #contact .section-heading > div,
+    .lecture-page > .lecture-hero > div:first-child,
+    .pyq-library-page > .pyq-library-hero > div:first-child,
+    .repeat-flow-page > .repeat-flow-hero > div:first-child,
+    .branch-detail-page > .branch-detail-hero > div:first-child
+) {
+    margin-inline: auto !important;
+    text-align: center !important;
+}
+
+body:not(.lms-body) :is(
+    #ai-tools .ai-lab-header .section-kicker,
+    #branches .branch-hero-panel .section-kicker,
+    #videos .section-heading::before,
+    #contact .section-heading::before,
+    #pyq .pyq-hero .pyq-kicker,
+    .lecture-page > .lecture-hero .pyq-kicker,
+    .pyq-library-page > .pyq-library-hero .pyq-kicker,
+    .repeat-flow-page > .repeat-flow-hero .repeat-kicker,
+    .branch-detail-page > .branch-detail-hero .pyq-kicker
+) {
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+body:not(.lms-body) :is(
+    #ai-tools .ai-lab-header h2,
+    #branches .branch-hero-panel h2,
+    #videos .section-heading h2,
+    #pyq .pyq-hero h2,
+    #contact .section-heading h2,
+    .lecture-page > .lecture-hero h1,
+    .pyq-library-page > .pyq-library-hero h1,
+    .repeat-flow-page > .repeat-flow-hero h1,
+    .branch-detail-page > .branch-detail-hero h1
+) {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+}
