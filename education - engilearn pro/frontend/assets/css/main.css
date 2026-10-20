@@ -1491,7 +1491,7 @@ body::before {
     background-size: 18px 18px;
     content: "";
     inset: 0;
-    mask-image: linear-gradient(to bottom, black, transparent 68%);
+    mask-image: none;
     opacity: 0.22;
     pointer-events: none;
     position: fixed;
