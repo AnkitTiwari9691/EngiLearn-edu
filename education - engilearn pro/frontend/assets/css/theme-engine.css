@@ -5104,3 +5104,17 @@ body:not(.lms-body) :is(
     margin-right: auto !important;
     text-align: left !important;
 }
+
+/* Keep the full AI Study Lab title on one line at desktop widths. */
+@media (min-width: 761px) {
+    body:not(.lms-body) #ai-tools .ai-lab-header h2 {
+        white-space: nowrap !important;
+    }
+}
+
+@media (max-width: 760px) {
+    body:not(.lms-body) #ai-tools .ai-lab-header h2 {
+        font-size: clamp(1.65rem, 7vw, 2.5rem) !important;
+        white-space: normal !important;
+    }
+}
