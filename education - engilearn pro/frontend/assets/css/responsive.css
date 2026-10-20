@@ -2257,3 +2257,14 @@ object {
     white-space: nowrap;
     width: 100%;
 }
+
+/* Tighten oversized vertical gaps between homepage sections consistently. */
+main > .section-block {
+    margin-block-start: clamp(1.25rem, 2.2vw, 2rem) !important;
+    padding-block: clamp(1rem, 2vw, 1.75rem) !important;
+}
+
+main > .stats,
+main > .ai-tools {
+    margin-block-start: clamp(1.25rem, 2.2vw, 2rem) !important;
+}
