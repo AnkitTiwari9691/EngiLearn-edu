@@ -19,11 +19,77 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/main.css?v=pyq-modal-polish-v104">
+    <link rel="stylesheet" href="../assets/css/main.css?v=pyq-canvas-viewer-v105">
     <link rel="stylesheet" href="../assets/css/responsive.css?v=52">
     
     <link rel="stylesheet" href="../assets/css/theme-engine.css?v=all-banner-sizing-v18">
   <link rel="stylesheet" href="../assets/css/seo-enhancements.css?v=1">
+    <style>
+        .pyq-viewer-frame-wrap {
+            display: flex;
+            flex: 1 1 auto;
+            flex-direction: column;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .pyq-pdf-toolbar {
+            align-items: center;
+            background: var(--white, #fff);
+            border: 1px solid var(--border, #e5e7eb);
+            border-radius: 14px;
+            display: flex;
+            flex: 0 0 auto;
+            flex-wrap: wrap;
+            gap: .5rem;
+            justify-content: center;
+            margin-bottom: .65rem;
+            padding: .5rem;
+        }
+
+        .pyq-pdf-toolbar[hidden] { display: none; }
+        .pyq-pdf-toolbar .pyq-btn { min-height: 38px; padding: .45rem .7rem; }
+
+        .pyq-pdf-page-count {
+            color: var(--dark, #111827);
+            font-size: .9rem;
+            font-weight: 700;
+            min-width: 76px;
+            text-align: center;
+        }
+
+        .pyq-pdf-page-stage {
+            align-items: flex-start;
+            background: #eef0f3;
+            border-radius: 14px;
+            display: flex;
+            flex: 1 1 auto;
+            justify-content: center;
+            min-height: 0;
+            overflow: auto;
+            padding: 14px;
+        }
+
+        [data-theme="dark"] .pyq-pdf-page-stage { background: #09090b; }
+
+        .pyq-pdf-page-canvas {
+            background: #fff;
+            box-shadow: 0 8px 32px rgba(15, 23, 42, .2);
+            display: block;
+            flex: 0 0 auto;
+            height: auto;
+            max-width: 100%;
+        }
+
+        .pyq-pdf-viewer-state {
+            align-self: center;
+            color: var(--gray, #667085);
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 2rem;
+            text-align: center;
+        }
+    </style>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1W4DBNS2P3"></script>
     <script>
@@ -84,7 +150,7 @@
     <script src="../assets/js/nav.js?v=3"></script>
     <script src="../assets/js/theme-engine.js?v=8"></script>
     <script src="../assets/js/subject-similarity.js?v=1"></script>
-    <script src="../assets/js/pyq-page.js?v=69-embedded-safe-pdf-viewer"></script>
+    <script src="../assets/js/pyq-page.js?v=70-canvas-pdf-no-links"></script>
   <script src="../assets/js/seo-enhancements.js?v=2" defer></script>
 </body>
 </html>
