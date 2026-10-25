@@ -1,0 +1,150 @@
+/* Tablet layout refinements for the public homepage and its content grids. */
+@media (min-width: 600px) and (max-width: 1024px) {
+    body:not(.lms-body) .header {
+        min-height: 0;
+        padding: 0.45rem 0.75rem;
+    }
+
+    body:not(.lms-body) .nav-container {
+        min-height: 58px;
+        padding: 0.4rem 0.65rem;
+    }
+
+    body:not(.lms-body) main > .hero {
+        align-items: stretch;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(1.4rem, 4vw, 2.4rem);
+        justify-content: flex-end;
+        margin: 0.75rem;
+        margin-top: 88px;
+        min-height: clamp(360px, 52vw, 500px);
+        padding: clamp(1.5rem, 4vw, 2.75rem);
+    }
+
+    body:not(.lms-body) main > .hero .hero-quickbar {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0.7rem;
+        left: 0;
+        position: relative;
+        right: auto;
+        top: auto;
+        width: 100%;
+    }
+
+    body:not(.lms-body) main > .hero .hero-search {
+        max-width: none;
+        min-width: 0;
+        width: 100%;
+    }
+
+    body:not(.lms-body) main > .hero .hero-shortcuts {
+        justify-content: flex-start;
+    }
+
+    body:not(.lms-body) main > .hero .hero-content {
+        margin: 0;
+        max-width: 100%;
+        width: 100%;
+    }
+
+    body:not(.lms-body) main > .hero h1 {
+        font-size: clamp(2.1rem, 5.3vw, 3.8rem) !important;
+        max-width: 18ch;
+    }
+
+    .stats,
+    .ai-lab-section .ai-grid,
+    .branch-showcase .branches-grid,
+    .pyq-grid,
+    #videos .video-grid,
+    .lecture-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .stat-card {
+        min-height: 145px;
+    }
+
+    .ai-lab-section .ai-card,
+    .ai-lab-section .ai-card:nth-child(n),
+    .branch-showcase .branch-card,
+    .branch-showcase .branch-card:nth-child(n) {
+        grid-column: auto;
+        min-width: 0;
+    }
+
+    .section-block,
+    .ai-tools,
+    .branch-showcase,
+    #videos,
+    #pyq,
+    #contact {
+        padding-inline: clamp(1rem, 3vw, 2rem);
+    }
+}
+
+@media (max-width: 599px) {
+    body:not(.lms-body) main > .hero {
+        align-items: stretch;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        justify-content: flex-end;
+        margin: 0.6rem;
+        margin-top: 82px;
+        min-height: 360px;
+        padding: 1.15rem;
+    }
+
+    body:not(.lms-body) main > .hero .hero-quickbar {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0.6rem;
+        left: auto;
+        position: relative;
+        right: auto;
+        top: auto;
+        width: 100%;
+    }
+
+    body:not(.lms-body) main > .hero .hero-search {
+        max-width: none;
+        min-width: 0;
+        width: 100%;
+    }
+
+    body:not(.lms-body) main > .hero .hero-shortcuts {
+        justify-content: flex-start;
+    }
+
+    body:not(.lms-body) main > .hero .hero-shortcuts a {
+        font-size: 0.66rem;
+        padding: 0.4rem 0.52rem;
+    }
+
+    body:not(.lms-body) main > .hero .hero-content {
+        margin: 0;
+        max-width: 100%;
+        width: 100%;
+    }
+
+    body:not(.lms-body) main > .hero h1 {
+        font-size: clamp(1.9rem, 8vw, 2.6rem) !important;
+        line-height: 1.02;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .stat-card {
+        min-height: 132px;
+        padding: 0.9rem;
+    }
+
+    .stat-number {
+        font-size: clamp(1.8rem, 8vw, 2.7rem);
+    }
+}
