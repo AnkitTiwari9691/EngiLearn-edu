@@ -2198,7 +2198,7 @@ async function loadLectures() {
         const unit = inferLectureUnit(lecture);
         return {
             ...lecture,
-            source: "rgpv",
+            source: "curated",
             subjectKey: subjectMeta.subjectKey,
             unit,
             unitLabel: lecture.unit === "unassigned" && unit !== "unassigned"
@@ -2350,9 +2350,9 @@ function renderLecturePlayer(lecture) {
     player.innerHTML = `
         <div class="lecture-player-frame">${frame}</div>
         <div class="lecture-player-info">
-            <span class="video-badge inline">${isSubscriberLibrary() ? "Subscriber Video" : (lecture.source === "backend" ? "Admin Uploaded" : (lecture.source === "rgpv" ? "RGPV Official Video" : "Video Lecture"))}</span>
+            <span class="video-badge inline">${isSubscriberLibrary() ? "Subscriber Video" : (lecture.source === "backend" ? "Admin Uploaded" : (lecture.source === "curated" ? "Curated YouTube Lesson" : "Video Lecture"))}</span>
             <h2>${escapeLectureHtml(lecture.title)}</h2>
-            <p>${escapeLectureHtml(lecture.branch)} | Sem ${escapeLectureHtml(lecture.semester)} | ${escapeLectureHtml(lecture.subjectCode || "")} ${escapeLectureHtml(lecture.subject)} | ${lecture.source === "rgpv" ? "RGPV Official Source" : escapeLectureHtml(lecture.teacher)}</p>
+            <p>${escapeLectureHtml(lecture.branch)} | Sem ${escapeLectureHtml(lecture.semester)} | ${escapeLectureHtml(lecture.subjectCode || "")} ${escapeLectureHtml(lecture.subject)} | ${lecture.source === "curated" ? `YouTube channel: ${escapeLectureHtml(lecture.teacher)}` : escapeLectureHtml(lecture.teacher)}</p>
             <div class="video-actions">
                 <button class="video-btn ghost" id="lectureMute" type="button"><i class="fas ${lectureMuted ? "fa-volume-xmark" : "fa-volume-high"}"></i> ${lectureMuted ? "Unmute" : "Mute"}</button>
                 <button class="video-btn ${watched ? "secondary" : ""}" id="lectureWatched" type="button"><i class="fas fa-check"></i> ${watched ? "Watched" : "Mark Watched"}</button>
@@ -2469,10 +2469,10 @@ function renderLectureGrid() {
         <article class="lecture-card ${index === selectedLectureIndex ? "active" : ""}" data-lecture-index="${index}">
             <div class="lecture-card-icon"><i class="fas fa-play"></i></div>
             <div>
-                <span class="video-badge">${isSubscriberLibrary() ? "Subscriber" : (lecture.source === "backend" ? "Content Admin Upload" : (lecture.source === "rgpv" ? "RGPV Official Video" : "Video Lecture"))}</span>
+                <span class="video-badge">${isSubscriberLibrary() ? "Subscriber" : (lecture.source === "backend" ? "Content Admin Upload" : (lecture.source === "curated" ? "Curated YouTube Lesson" : "Video Lecture"))}</span>
                 <h3>${escapeLectureHtml(lecture.title)}</h3>
                 <p>${escapeLectureHtml(lecture.branch)} | Sem ${escapeLectureHtml(lecture.semester)} | ${escapeLectureHtml(lecture.subjectCode || "")} ${escapeLectureHtml(lecture.subject)}</p>
-                <p class="lecture-meta-line"><strong>${escapeLectureHtml(lecture.unitLabel || lectureUnitLabel(lecture.unit))}</strong> | ${lecture.source === "rgpv" ? "Source: RGPV" : `Teacher: ${escapeLectureHtml(lecture.teacher)}`} | ${Number(lecture.views || 0)} views | ${watched.includes(String(lecture.id)) ? "Watched" : "Not watched"}</p>
+                <p class="lecture-meta-line"><strong>${escapeLectureHtml(lecture.unitLabel || lectureUnitLabel(lecture.unit))}</strong> | ${lecture.source === "curated" ? `YouTube channel: ${escapeLectureHtml(lecture.teacher)}` : `Teacher: ${escapeLectureHtml(lecture.teacher)}`} | ${Number(lecture.views || 0)} views | ${watched.includes(String(lecture.id)) ? "Watched" : "Not watched"}</p>
                 <button class="video-btn lecture-watch-btn" type="button"><i class="fas fa-play"></i> Watch inside website</button>
                 ${lectureDownloadUrl(lecture) ? `<a class="video-btn secondary" href="${safeLectureUrl(lectureDownloadUrl(lecture))}" download><i class="fas fa-download"></i> Download video file</a>` : ""}
             </div>
@@ -2480,7 +2480,7 @@ function renderLectureGrid() {
     `).join("");
 
     document.getElementById("lectureResultText").textContent = filteredLectures.length
-        ? `${filteredLectures.length} playable lectures · ${filteredLectures.filter((lecture) => lecture.source === "rgpv").length} official RGPV videos`
+        ? `${filteredLectures.length} playable lectures · ${filteredLectures.filter((lecture) => lecture.source === "curated").length} curated YouTube lessons`
         : `No playable lectures match these filters`;
     document.getElementById("lectureStats").innerHTML = `
         <span><strong>${libraryBranches.length - 1}</strong> Branches</span>
