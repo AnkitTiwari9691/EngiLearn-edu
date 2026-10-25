@@ -10,10 +10,39 @@ function initMobileNavigation() {
     });
 
     menu.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
+        link.addEventListener("click", (event) => {
             document.body.classList.remove("nav-open");
             toggle.setAttribute("aria-expanded", "false");
             toggle.innerHTML = `<i class="fas fa-bars"></i>`;
+
+            let destination;
+            try {
+                destination = new URL(link.href, window.location.href);
+            } catch (error) {
+                return;
+            }
+            if (destination.origin !== window.location.origin
+                || destination.pathname !== window.location.pathname
+                || destination.search !== window.location.search
+                || !destination.hash) return;
+
+            const targetId = decodeURIComponent(destination.hash.slice(1));
+            const target = document.getElementById(targetId);
+            if (!target) return;
+
+            event.preventDefault();
+            if (window.location.hash !== destination.hash) {
+                window.history.pushState(null, "", destination.hash);
+            }
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+
+            // Long sections can load cards during the scroll and move the target.
+            window.setTimeout(() => {
+                if (!target.isConnected || window.location.hash !== destination.hash) return;
+                const headerBottom = document.querySelector(".header")?.getBoundingClientRect().bottom || 0;
+                const offset = target.getBoundingClientRect().top - headerBottom - 12;
+                if (Math.abs(offset) > 48) window.scrollBy({ top: offset, behavior: "smooth" });
+            }, 900);
         });
     });
 }
