@@ -822,6 +822,14 @@ window.EngiLearnAPI = EngiLearnAPI;
         return element?.hasAttribute?.("download") || text.includes("download") || className.includes("download");
     };
 
+    const isSameOriginPdf = (href) => {
+        try {
+            return new URL(href, window.location.href).origin === window.location.origin;
+        } catch (error) {
+            return false;
+        }
+    };
+
     const pagePrefix = () => (window.location.pathname.includes("/pages/") ? "" : "pages/");
 
     const normalizePdfSource = (href) => {
@@ -855,7 +863,7 @@ window.EngiLearnAPI = EngiLearnAPI;
         const link = event.target?.closest?.("a[href]");
         if (!link) return;
         const href = link.getAttribute("href") || "";
-        if (!isPdfTarget(href) || isDownloadIntent(link)) return;
+        if (!isPdfTarget(href) || isDownloadIntent(link) || !isSameOriginPdf(href)) return;
         event.preventDefault();
         event.stopPropagation();
         window.location.href = toViewerUrl(href, link.dataset.title || link.getAttribute("aria-label") || link.textContent || "PYQ Paper");

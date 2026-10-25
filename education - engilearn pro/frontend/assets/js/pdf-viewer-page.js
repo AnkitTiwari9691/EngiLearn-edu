@@ -50,9 +50,21 @@ const lookupPyqApiUrl = async (url) => {
                     }
                 });
         }) : null;
-        return match?.id
-            ? `${window.location.origin}/api/pyq/${encodeURIComponent(match.id)}/download`
-            : "";
+        if (!match) return "";
+        for (const candidate of [match.filePath, match.fileUrl, match.url]) {
+            const value = String(candidate || "").trim();
+            if (!value) continue;
+            try {
+                const normalized = /^(?:pyq-files|uploads)\//i.test(value) ? `/${value}` : value;
+                const assetUrl = new URL(normalized, window.location.origin);
+                if (assetUrl.origin === window.location.origin && /^\/(?:pyq-files|uploads)\//i.test(assetUrl.pathname)) {
+                    return assetUrl.href;
+                }
+            } catch (error) {
+                continue;
+            }
+        }
+        return match.id ? `${window.location.origin}/api/pyq/${encodeURIComponent(match.id)}/download` : "";
     } catch (error) {
         return "";
     }

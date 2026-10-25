@@ -632,18 +632,18 @@ function uploadedBranchPyq(branch) {
 }
 
 function branchPyqAssetUrl(item) {
-    if (item?.id) {
-        return `${window.location.origin}/api/pyq/${encodeURIComponent(item.id)}/download`;
-    }
     const value = String(item?.fileUrl || item?.filePath || item?.url || "").trim();
-    if (!value || value === "#") return "";
-    try {
-        const url = new URL(value, window.location.origin);
-        const allowedPath = /^\/(?:pyq-files|uploads)\//i.test(url.pathname);
-        return url.origin === window.location.origin && allowedPath ? url.href : "";
-    } catch (error) {
-        return "";
+    if (value && value !== "#") {
+        try {
+            const normalized = /^(?:pyq-files|uploads)\//i.test(value) ? `/${value}` : value;
+            const url = new URL(normalized, window.location.origin);
+            const allowedPath = /^\/(?:pyq-files|uploads)\//i.test(url.pathname);
+            if (url.origin === window.location.origin && allowedPath) return url.href;
+        } catch (error) {
+            // Fall back to the API record URL below when the asset path is not usable.
+        }
     }
+    return item?.id ? `${window.location.origin}/api/pyq/${encodeURIComponent(item.id)}/download` : "";
 }
 
 function renderBranchPyq(branch) {
