@@ -466,9 +466,11 @@ let pyqPdfDocument = null;
 let pyqPdfRenderTask = null;
 let pyqPdfCurrentPage = 1;
 let pyqPdfZoom = 1;
-let pyqPdfFitWidth = true;
+let pyqPdfFitMode = "page";
 let pyqPdfViewerSequence = 0;
 let pyqPdfRenderSequence = 0;
+let pyqPdfThumbnailObserver = null;
+let pyqPdfResizeTimer = 0;
 const repeatedQuestionLookup = new Map();
 const pyqCanonicalSubjectUrl = "../assets/data/branch-subject-options.csv?v=8";
 const pyqStaticIndexUrl = "../assets/data/pyq-index.json?v=2";
@@ -1801,6 +1803,9 @@ function disposePyqPdfViewer() {
     pyqPdfRenderSequence += 1;
     pyqPdfRenderTask?.cancel();
     pyqPdfRenderTask = null;
+    pyqPdfThumbnailObserver?.disconnect();
+    pyqPdfThumbnailObserver = null;
+    window.clearTimeout(pyqPdfResizeTimer);
     const documentToDestroy = pyqPdfDocument;
     pyqPdfDocument = null;
     if (documentToDestroy) documentToDestroy.destroy().catch(() => {});
@@ -1814,6 +1819,51 @@ function updatePyqPdfControls() {
     pageLabel.textContent = `${pyqPdfCurrentPage} of ${pyqPdfDocument.numPages}`;
     previousButton.disabled = pyqPdfCurrentPage <= 1;
     nextButton.disabled = pyqPdfCurrentPage >= pyqPdfDocument.numPages;
+    document.querySelectorAll(".pyq-pdf-page-thumb").forEach((button) => {
+        if (Number(button.dataset.page) === pyqPdfCurrentPage) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+    });
+}
+
+function buildPyqPdfThumbnails(viewerSequence) {
+    const rail = document.getElementById("pyqPdfThumbnails");
+    if (!rail || !pyqPdfDocument) return;
+    rail.replaceChildren();
+    pyqPdfThumbnailObserver?.disconnect();
+    pyqPdfThumbnailObserver = new IntersectionObserver((entries) => {
+        entries.forEach(async (entry) => {
+            if (!entry.isIntersecting) return;
+            const button = entry.target;
+            pyqPdfThumbnailObserver?.unobserve(button);
+            try {
+                const page = await pyqPdfDocument.getPage(Number(button.dataset.page));
+                if (viewerSequence !== pyqPdfViewerSequence || !button.isConnected) return;
+                const baseViewport = page.getViewport({ scale: 1 });
+                const scale = Math.min(.2, 88 / baseViewport.width, 112 / baseViewport.height);
+                const viewport = page.getViewport({ scale });
+                const canvas = document.createElement("canvas");
+                canvas.width = Math.ceil(viewport.width);
+                canvas.height = Math.ceil(viewport.height);
+                canvas.setAttribute("aria-hidden", "true");
+                await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+                if (viewerSequence === pyqPdfViewerSequence && button.isConnected) button.prepend(canvas);
+            } catch (error) {
+                button.classList.add("thumbnail-unavailable");
+            }
+        });
+    }, { root: rail, rootMargin: "100px 0px" });
+
+    for (let number = 1; number <= pyqPdfDocument.numPages; number += 1) {
+        const button = document.createElement("button");
+        button.className = "pyq-pdf-page-thumb";
+        button.type = "button";
+        button.dataset.page = String(number);
+        button.setAttribute("aria-label", `Show page ${number}`);
+        button.innerHTML = `<span>Page ${number}</span>`;
+        rail.append(button);
+        pyqPdfThumbnailObserver.observe(button);
+    }
+    updatePyqPdfControls();
 }
 
 async function renderPyqPdfPage(viewerSequence = pyqPdfViewerSequence) {
@@ -1827,7 +1877,12 @@ async function renderPyqPdfPage(viewerSequence = pyqPdfViewerSequence) {
         if (!stage) return;
         const baseViewport = page.getViewport({ scale: 1 });
         const availableWidth = Math.max(280, stage.clientWidth - 32);
-        const scale = pyqPdfFitWidth ? Math.min(2, availableWidth / baseViewport.width) : pyqPdfZoom;
+        const availableHeight = Math.max(220, stage.clientHeight - 32);
+        const scale = pyqPdfFitMode === "page"
+            ? Math.min(2, availableWidth / baseViewport.width, availableHeight / baseViewport.height)
+            : pyqPdfFitMode === "width"
+                ? Math.min(2, availableWidth / baseViewport.width)
+                : pyqPdfZoom;
         const viewport = page.getViewport({ scale });
         const outputScale = Math.min(window.devicePixelRatio || 1, 2);
         const canvas = document.createElement("canvas");
@@ -1885,11 +1940,15 @@ async function openPyqViewer(id) {
                 <span class="pyq-pdf-page-count" id="pyqPdfPageCount" aria-live="polite">1 of 1</span>
                 <button class="pyq-btn secondary" id="pyqPdfNext" type="button" aria-label="Next page">Next <i class="fas fa-chevron-right"></i></button>
                 <button class="pyq-btn secondary" id="pyqPdfZoomOut" type="button" aria-label="Zoom out"><i class="fas fa-minus"></i></button>
-                <button class="pyq-btn secondary" id="pyqPdfFit" type="button">Fit width</button>
+                <button class="pyq-btn secondary" id="pyqPdfFitPage" type="button">Fit page</button>
+                <button class="pyq-btn secondary" id="pyqPdfFitWidth" type="button">Fit width</button>
                 <button class="pyq-btn secondary" id="pyqPdfZoomIn" type="button" aria-label="Zoom in"><i class="fas fa-plus"></i></button>
             </div>
-            <div class="pyq-pdf-page-stage" id="pyqPdfPageStage" role="region" aria-label="Question paper pages">
-                <div class="pyq-pdf-viewer-state">Opening paper inside EngiLearn...</div>
+            <div class="pyq-pdf-layout">
+                <nav class="pyq-pdf-thumbnails" id="pyqPdfThumbnails" aria-label="PDF page thumbnails"></nav>
+                <div class="pyq-pdf-page-stage" id="pyqPdfPageStage" role="region" aria-label="Question paper pages">
+                    <div class="pyq-pdf-viewer-state">Opening paper inside EngiLearn...</div>
+                </div>
             </div>
         </div>
     </div>`;
@@ -1917,7 +1976,8 @@ async function openPyqViewer(id) {
         pyqPdfDocument = loadedDocument;
         pyqPdfCurrentPage = 1;
         pyqPdfZoom = 1;
-        pyqPdfFitWidth = true;
+        pyqPdfFitMode = "page";
+        buildPyqPdfThumbnails(viewerSequence);
         document.getElementById("pyqPdfToolbar").hidden = false;
         await renderPyqPdfPage(viewerSequence);
     } catch (error) {
@@ -2268,6 +2328,13 @@ document.addEventListener("DOMContentLoaded", () => {
             openPyqViewer(openButton.dataset.pyqOpen);
             return;
         }
+        const pageThumb = event.target.closest(".pyq-pdf-page-thumb");
+        if (pageThumb) {
+            pyqPdfCurrentPage = Number(pageThumb.dataset.page) || 1;
+            updatePyqPdfControls();
+            renderPyqPdfPage();
+            return;
+        }
         if (event.target.closest("#pyqPdfPrevious")) {
             if (pyqPdfCurrentPage > 1) {
                 pyqPdfCurrentPage -= 1;
@@ -2283,19 +2350,24 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
         if (event.target.closest("#pyqPdfZoomIn")) {
-            pyqPdfFitWidth = false;
+            pyqPdfFitMode = "custom";
             pyqPdfZoom = Math.min(3, pyqPdfZoom + 0.2);
             renderPyqPdfPage();
             return;
         }
         if (event.target.closest("#pyqPdfZoomOut")) {
-            pyqPdfFitWidth = false;
+            pyqPdfFitMode = "custom";
             pyqPdfZoom = Math.max(0.5, pyqPdfZoom - 0.2);
             renderPyqPdfPage();
             return;
         }
-        if (event.target.closest("#pyqPdfFit")) {
-            pyqPdfFitWidth = true;
+        if (event.target.closest("#pyqPdfFitPage")) {
+            pyqPdfFitMode = "page";
+            renderPyqPdfPage();
+            return;
+        }
+        if (event.target.closest("#pyqPdfFitWidth")) {
+            pyqPdfFitMode = "width";
             renderPyqPdfPage();
             return;
         }
@@ -2312,6 +2384,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (button) showDetails(button.dataset.pyqDetails);
         const relatedButton = event.target.closest("[data-repeat-papers]");
         if (relatedButton) showRelatedPapers(relatedButton.dataset.repeatPapers);
+    });
+    window.addEventListener("resize", () => {
+        if (!pyqPdfDocument || pyqPdfFitMode === "custom") return;
+        window.clearTimeout(pyqPdfResizeTimer);
+        const viewerSequence = pyqPdfViewerSequence;
+        pyqPdfResizeTimer = window.setTimeout(() => renderPyqPdfPage(viewerSequence), 120);
     });
     document.getElementById("closePyqDetails").addEventListener("click", () => document.getElementById("pyqDetailDialog").close());
     loadLibrary();
