@@ -153,6 +153,74 @@
     padding: 0 13px;
 }
 
+.pdf-reader-layout {
+    align-items: stretch;
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.pdf-page-thumbnails {
+    align-content: start;
+    background: #f8f9fb;
+    border-right: 1px solid rgba(100, 116, 139, 0.2);
+    display: flex;
+    flex: 0 0 132px;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+    overflow: auto;
+    padding: 14px 10px;
+}
+
+[data-theme="dark"] .pdf-page-thumbnails {
+    background: #101114;
+}
+
+.pdf-page-thumb {
+    align-items: center;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: var(--text, #111827);
+    cursor: pointer;
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 6px;
+    padding: 7px;
+    width: 100%;
+}
+
+.pdf-page-thumb:hover,
+.pdf-page-thumb:focus-visible {
+    background: rgba(225, 29, 46, 0.06);
+    outline: none;
+}
+
+.pdf-page-thumb[aria-current="page"] {
+    background: rgba(225, 29, 46, 0.08);
+    border-color: var(--accent-color, #ef233c);
+}
+
+.pdf-page-thumb canvas {
+    background: #fff;
+    border: 1px solid rgba(100, 116, 139, 0.24);
+    border-radius: 3px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+    display: block;
+    height: auto;
+    max-height: 132px;
+    max-width: 100%;
+    width: auto;
+}
+
+.pdf-page-thumb span {
+    font-size: 0.72rem;
+    font-weight: 750;
+}
+
 .pdf-page-count {
     min-width: 88px;
     color: var(--text, #111827);
@@ -198,6 +266,10 @@
             min-height: 0;
         }
 
+        body.pdf-viewer-embedded .pdf-page-thumbnails {
+            display: none;
+        }
+
         .pdf-viewer-state {
             display: grid;
             place-items: center;
@@ -241,6 +313,20 @@
     .pdf-frame-wrap {
         padding: 10px;
             }
+
+            .pdf-page-thumbnails {
+                flex: 0 0 94px;
+                gap: 6px;
+                padding: 8px 5px;
+            }
+
+            .pdf-page-thumb {
+                padding: 5px;
+            }
+
+            .pdf-page-thumb canvas {
+                max-height: 92px;
+            }
         }
 
         /* Keep the PDF reader as a single fitted workspace: no outer page scroll. */
@@ -278,10 +364,31 @@
             overflow: auto;
         }
 
+        .pdf-page-thumbnails {
+            flex-basis: 140px;
+        }
+
         @media (max-width: 720px) {
             .pdf-viewer-page {
                 height: calc(100dvh - 96px);
                 margin: 88px auto 8px;
+            }
+
+            .pdf-reader-layout {
+                flex-direction: column;
+            }
+
+            .pdf-page-thumbnails {
+                border-bottom: 1px solid rgba(100, 116, 139, 0.2);
+                border-right: 0;
+                flex: 0 0 112px;
+                flex-direction: row;
+                overflow-x: auto;
+                overflow-y: hidden;
+            }
+
+            .pdf-page-thumb {
+                width: 74px;
             }
 
         }
@@ -328,16 +435,20 @@
                 <span class="pdf-page-count" id="pdfPageCount" aria-live="polite">0 of 0</span>
                 <button class="lms-btn secondary" id="pdfNextPage" type="button" aria-label="Next page">Next <i class="fas fa-chevron-right"></i></button>
                 <button class="lms-btn secondary" id="pdfZoomOut" type="button" aria-label="Zoom out"><i class="fas fa-minus"></i></button>
-                <button class="lms-btn secondary" id="pdfFitPage" type="button">Fit width</button>
+                <button class="lms-btn secondary" id="pdfFitPage" type="button">Fit page</button>
+                <button class="lms-btn secondary" id="pdfFitWidth" type="button">Fit width</button>
                 <button class="lms-btn secondary" id="pdfZoomIn" type="button" aria-label="Zoom in"><i class="fas fa-plus"></i></button>
             </div>
-            <div class="pdf-frame-wrap" id="pdfFrameWrap" aria-live="polite"></div>
+            <div class="pdf-reader-layout">
+                <nav class="pdf-page-thumbnails" id="pdfPageThumbnails" aria-label="PDF page thumbnails"></nav>
+                <div class="pdf-frame-wrap" id="pdfFrameWrap" aria-live="polite"></div>
+            </div>
         </section>
     </main>
 
     <script src="../assets/js/api.js?v=55-same-origin-pdf-routing"></script>
     <script src="../assets/js/theme-engine.js?v=8"></script>
-    <script type="module" src="../assets/js/pdf-viewer-page.js?v=3-local-pyq-mapping"></script>
+    <script type="module" src="../assets/js/pdf-viewer-page.js?v=4-page-thumbnails-fit"></script>
   <script src="../assets/js/seo-enhancements.js?v=2" defer></script>
     <script src="../assets/js/nav.js?v=4-google-vignette-nav"></script>
 </body>

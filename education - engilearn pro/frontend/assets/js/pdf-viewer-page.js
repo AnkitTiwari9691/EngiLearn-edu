@@ -8,11 +8,13 @@ const title = params.get("title") || "PYQ Paper";
 const embeddedViewer = params.get("embed") === "1";
 const titleNode = document.getElementById("pdfViewerTitle");
 const frameWrap = document.getElementById("pdfFrameWrap");
+const thumbnails = document.getElementById("pdfPageThumbnails");
 const toolbar = document.getElementById("pdfReaderToolbar");
 const pageCount = document.getElementById("pdfPageCount");
 const prevButton = document.getElementById("pdfPrevPage");
 const nextButton = document.getElementById("pdfNextPage");
-const fitButton = document.getElementById("pdfFitPage");
+const fitPageButton = document.getElementById("pdfFitPage");
+const fitWidthButton = document.getElementById("pdfFitWidth");
 const backButton = document.getElementById("pdfBackBtn");
 
 if (embeddedViewer) document.body.classList.add("pdf-viewer-embedded");
@@ -91,14 +93,65 @@ const resolveAllowedFile = async () => {
 let pdfDocument = null;
 let currentPage = 1;
 let zoomScale = 1.2;
-let fitToWidth = true;
+let fitMode = "page";
 let activeRenderTask = null;
 let resizeTimer = 0;
+
+const updateThumbnailSelection = () => {
+    thumbnails.querySelectorAll(".pdf-page-thumb").forEach((button) => {
+        const selected = Number(button.dataset.page) === currentPage;
+        if (selected) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+    });
+};
 
 const updatePageControls = () => {
     pageCount.textContent = `${currentPage} of ${pdfDocument.numPages}`;
     prevButton.disabled = currentPage <= 1;
     nextButton.disabled = currentPage >= pdfDocument.numPages;
+    updateThumbnailSelection();
+};
+
+const buildPageThumbnails = () => {
+    thumbnails.replaceChildren();
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(async (entry) => {
+            if (!entry.isIntersecting) return;
+            const button = entry.target;
+            observer.unobserve(button);
+            try {
+                const page = await pdfDocument.getPage(Number(button.dataset.page));
+                const baseViewport = page.getViewport({ scale: 1 });
+                const scale = Math.min(0.2, 94 / baseViewport.width, 122 / baseViewport.height);
+                const viewport = page.getViewport({ scale });
+                const canvas = document.createElement("canvas");
+                canvas.width = Math.ceil(viewport.width);
+                canvas.height = Math.ceil(viewport.height);
+                canvas.setAttribute("aria-hidden", "true");
+                await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+                button.prepend(canvas);
+            } catch (error) {
+                button.classList.add("thumbnail-unavailable");
+            }
+        });
+    }, { root: thumbnails, rootMargin: "100px 0px" });
+
+    for (let number = 1; number <= pdfDocument.numPages; number += 1) {
+        const button = document.createElement("button");
+        button.className = "pdf-page-thumb";
+        button.type = "button";
+        button.dataset.page = String(number);
+        button.setAttribute("aria-label", `Show page ${number}`);
+        button.innerHTML = `<span>Page ${number}</span>`;
+        button.addEventListener("click", () => {
+            currentPage = number;
+            updateThumbnailSelection();
+            renderPage();
+        });
+        thumbnails.append(button);
+        observer.observe(button);
+    }
+    updateThumbnailSelection();
 };
 
 const renderPage = async () => {
@@ -109,7 +162,12 @@ const renderPage = async () => {
         const page = await pdfDocument.getPage(currentPage);
         const baseViewport = page.getViewport({ scale: 1 });
         const availableWidth = Math.max(280, frameWrap.clientWidth - 40);
-        const scale = fitToWidth ? Math.min(2, availableWidth / baseViewport.width) : zoomScale;
+        const availableHeight = Math.max(220, frameWrap.clientHeight - 40);
+        const scale = fitMode === "page"
+            ? Math.min(2, availableWidth / baseViewport.width, availableHeight / baseViewport.height)
+            : fitMode === "width"
+                ? Math.min(2, availableWidth / baseViewport.width)
+                : zoomScale;
         const viewport = page.getViewport({ scale });
         const outputScale = Math.min(window.devicePixelRatio || 1, 2);
         const canvas = document.createElement("canvas");
@@ -150,21 +208,25 @@ nextButton.addEventListener("click", () => {
     }
 });
 document.getElementById("pdfZoomIn").addEventListener("click", () => {
-    fitToWidth = false;
+    fitMode = "custom";
     zoomScale = Math.min(3, zoomScale + 0.2);
     renderPage();
 });
 document.getElementById("pdfZoomOut").addEventListener("click", () => {
-    fitToWidth = false;
+    fitMode = "custom";
     zoomScale = Math.max(0.5, zoomScale - 0.2);
     renderPage();
 });
-fitButton.addEventListener("click", () => {
-    fitToWidth = true;
+fitPageButton.addEventListener("click", () => {
+    fitMode = "page";
+    renderPage();
+});
+fitWidthButton.addEventListener("click", () => {
+    fitMode = "width";
     renderPage();
 });
 window.addEventListener("resize", () => {
-    if (!fitToWidth) return;
+    if (fitMode === "custom") return;
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(renderPage, 120);
 });
@@ -186,6 +248,7 @@ if (!pdfUrl) {
         });
         pdfDocument = await loadingTask.promise;
         currentPage = 1;
+        buildPageThumbnails();
         toolbar.hidden = false;
         await renderPage();
     } catch (error) {
