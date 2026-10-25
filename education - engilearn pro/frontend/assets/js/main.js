@@ -83,6 +83,26 @@ const branches = [
 const PYQ_PAGE_SIZE = 8;
 const PUBLIC_CONTENT_TIMEOUT_MS = 3500;
 
+function updateHomepageLectureCount() {
+    const countElement = document.getElementById("uploadedLectureCount");
+    if (!countElement) return;
+
+    const curated = Array.isArray(window.ENGILEARN_RGPV_VIDEOS) ? window.ENGILEARN_RGPV_VIDEOS : [];
+    const published = Array.isArray(backendLectures) ? backendLectures : [];
+    const identities = new Set();
+
+    [...curated, ...published].forEach((lecture, index) => {
+        const url = String(lecture.videoUrl || lecture.videoMeta?.url || "").trim();
+        let identity = url.toLowerCase();
+        const youtubeId = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|shorts\/|watch\?(?:[^#]*&)?v=))([\w-]{11})/i)?.[1];
+        if (youtubeId) identity = `youtube:${youtubeId}`;
+        if (!identity) identity = `${lecture.sourceType || "lecture"}:${lecture.id ?? index}`;
+        identities.add(identity);
+    });
+
+    countElement.textContent = identities.size.toLocaleString();
+}
+
 function readLocalJson(key, fallback) {
     try {
         const raw = localStorage.getItem(key);
@@ -246,6 +266,7 @@ async function loadPublicContent() {
     backendAiTools = readLocalJson("engilearn_ai_tools", backendAiTools) || backendAiTools;
     window.engilearnPlatformSettings = platformSettings;
     window.dispatchEvent(new CustomEvent("engilearn:settings", { detail: platformSettings }));
+    updateHomepageLectureCount();
 
     if (!window.EngiLearnAPI) {
         publicContentLoading = false;
@@ -307,8 +328,7 @@ async function loadPublicContent() {
     if (lecturesResult.status === "fulfilled") {
         backendLectures = lecturesResult.value.lectures || [];
         localStorage.setItem("backend_lectures", JSON.stringify(backendLectures));
-        const lectureCount = document.getElementById("uploadedLectureCount");
-        if (lectureCount) lectureCount.textContent = backendLectures.length.toLocaleString();
+        updateHomepageLectureCount();
     } else {
         backendLectures = [];
         localStorage.setItem("backend_lectures", "[]");
@@ -3238,6 +3258,13 @@ function initVideoLectures() {
         renderVideoLectures();
     }, 140));
     document.addEventListener("click", (event) => {
+        const recommendationButton = event.target.closest(".video-recommendation-watch");
+        if (recommendationButton) {
+            event.stopPropagation();
+            playVideoInPage(recommendationButton.dataset.videoIndex);
+            return;
+        }
+
         const watchButton = event.target.closest(".video-watch-btn");
         if (watchButton) {
             playVideoInPage(watchButton.dataset.videoIndex);
@@ -3329,9 +3356,41 @@ function renderVideoLectures() {
     const summary = document.getElementById("videoSummary");
     const teacherSelect = document.getElementById("videoTeacherSelect");
     const backendVideos = getBackendVideos(branchId, semester, subject);
-    activeVideoCards = backendVideos;
+    const curatedSource = Array.isArray(window.ENGILEARN_RGPV_VIDEOS) ? window.ENGILEARN_RGPV_VIDEOS : [];
+    const curatedVideos = curatedSource.map((video) => ({
+        id: video.id,
+        source: "curated",
+        teacher: video.teacher || "RGPV lecture channel",
+        title: video.title,
+        subject: `${video.subjectCode} - ${video.subject}`,
+        chapter: video.unitLabel || video.chapter || "Lecture",
+        description: video.description || `${video.title} · ${video.subject}`,
+        embed: toEmbedUrl(video.videoUrl),
+        open: video.videoUrl,
+        notes: "",
+        views: 0,
+        type: "YouTube"
+    }));
+    const normalizedSubject = normalizeText(subject);
+    const recommendationsForFilters = curatedVideos.filter((video, index) => {
+        const source = curatedSource[index];
+        const sameBranch = branchId === "all" || source.branchId === "all" || source.branchId === branchId;
+        const sameSemester = semesterMatches(semester, source.semester);
+        const sourceSubject = normalizeText(video.subject);
+        const sameSubject = !normalizedSubject || normalizedSubject === "all" || sourceSubject.includes(normalizedSubject) || normalizedSubject.includes(sourceSubject);
+        return sameBranch && sameSemester && sameSubject;
+    });
+    const recommendationsForSemester = curatedVideos.filter((video, index) => semesterMatches(semester, curatedSource[index]?.semester));
+    const recommendationPool = recommendationsForFilters.length
+        ? recommendationsForFilters
+        : (recommendationsForSemester.length ? recommendationsForSemester : curatedVideos);
+    const recommendedVideos = recommendationPool.slice(0, 3);
+    const videoIdentity = (video) => String(video.open || video.embed || video.id || "").replace(/\/embed\//, "/watch?v=").toLowerCase();
+    const activeIdentities = new Set(backendVideos.map(videoIdentity));
+    const uniqueRecommendations = recommendedVideos.filter((video) => !activeIdentities.has(videoIdentity(video)));
+    activeVideoCards = [...backendVideos, ...uniqueRecommendations];
     activeVideoIndex = Math.min(activeVideoIndex, Math.max(activeVideoCards.length - 1, 0));
-    const cards = activeVideoCards.map((video, index) => renderTeacherVideoCard(video, index));
+    const cards = backendVideos.map((video, index) => renderTeacherVideoCard(video, index));
     const teachers = [...new Set(backendVideos.map((video) => video.teacher).filter(Boolean))];
 
     if (teacherSelect && teacherSelect.value === "all") {
@@ -3340,7 +3399,7 @@ function renderVideoLectures() {
 
     const subscription = platformSettings.subscription || {};
     const subscriptionCard = subscription.videos !== false ? `
-        <article class="video-card video-subscription-card" role="link" tabindex="0" aria-label="Open Subscriber Video Library" onclick="window.location.href='pages/subscriber-videos.html'" onkeydown="if(event.key==='Enter'||event.key===' ') window.location.href='pages/subscriber-videos.html'">
+        <article class="video-card video-subscription-card" role="link" tabindex="0" aria-label="Open Subscriber Video Library" onclick="if(event.target.closest('.video-recommendation-watch')) return; window.location.href='pages/subscriber-videos.html'" onkeydown="if(event.target.closest('.video-recommendation-watch')) return; if(event.key==='Enter'||event.key===' ') window.location.href='pages/subscriber-videos.html'">
             <span class="video-badge">Subscription</span>
             <div class="video-card-preview">
                 <i class="fas fa-crown"></i>
@@ -3350,6 +3409,25 @@ function renderVideoLectures() {
             <div class="video-content">
                 <h3>${escapeHtml(subscription.title || "Subscriber Video Library")}</h3>
                 <p>${escapeHtml(subscription.description || "Open premium and subscriber videos in the learning player.")}</p>
+                ${uniqueRecommendations.length ? `
+                    <div class="video-recommendations" aria-label="Recommended video lectures">
+                        <h4><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Recommended lectures</h4>
+                        <div class="video-recommendation-list">
+                            ${uniqueRecommendations.map((video, index) => `
+                                <div class="video-recommendation-item">
+                                    <span class="video-recommendation-thumbnail">
+                                        ${video.open.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|shorts\/|watch\?(?:[^#]*&)?v=))([\w-]{11})/i)
+                                            ? `<img src="https://i.ytimg.com/vi/${video.open.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|shorts\/|watch\?(?:[^#]*&)?v=))([\w-]{11})/i)[1]}/mqdefault.jpg" alt="" loading="lazy">`
+                                            : `<i class="fas fa-circle-play" aria-hidden="true"></i>`}
+                                        <span class="video-recommendation-play"><i class="fas fa-play" aria-hidden="true"></i></span>
+                                    </span>
+                                    <span class="video-recommendation-copy"><strong>${escapeHtml(video.title)}</strong><small>${escapeHtml(video.subject)} · ${escapeHtml(video.chapter)}</small></span>
+                                    <button class="video-recommendation-watch" type="button" data-video-index="${backendVideos.length + index}" aria-label="Watch ${escapeHtml(video.title)}"><i class="fas fa-play" aria-hidden="true"></i> Watch here</button>
+                                </div>
+                            `).join("")}
+                        </div>
+                    </div>
+                ` : ""}
                 <div class="video-actions">
                     <a class="video-btn" href="pages/subscriber-videos.html" onclick="event.stopPropagation()"><i class="fas fa-lock-open"></i> Open Subscriber Videos</a>
                 </div>
