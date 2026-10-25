@@ -3012,121 +3012,40 @@ function downloadPyqResults() {
     URL.revokeObjectURL(url);
 }
 
-function pyqRepeatedQuestionBank(subject) {
-    const name = String(subject || "this subject").trim();
-    const key = name.toLowerCase();
-    const banks = [
-        [["data structure", "algorithm", "dsa"], [
-            "Explain arrays, linked lists, stacks, and queues with suitable applications.",
-            "Construct and explain binary trees, traversal methods, and binary search trees.",
-            "Explain graph representation, BFS, and DFS with an example.",
-            "Compare sorting techniques and analyze their time complexity.",
-            "Explain asymptotic notation and algorithm design strategies."
-        ]],
-        [["object oriented", "oop"], [
-            "Explain classes, objects, constructors, and object-oriented principles.",
-            "Differentiate inheritance, polymorphism, abstraction, and encapsulation.",
-            "Explain exception handling with a suitable program example.",
-            "Discuss interfaces, packages, and reusable component design.",
-            "Design an object-oriented solution for a real-world problem."
-        ]],
-        [["database", "dbms"], [
-            "Explain ER model and convert an ER diagram into relational tables.",
-            "Explain normalization up to BCNF with a suitable example.",
-            "Write SQL queries using joins, subqueries, grouping, and aggregate functions.",
-            "Explain transactions, concurrency control, and recovery techniques.",
-            "Compare indexing, hashing, and query optimization techniques."
-        ]],
-        [["operating system", " os"], [
-            "Explain operating-system services, structure, and system calls.",
-            "Compare CPU scheduling algorithms with an example.",
-            "Explain process synchronization, semaphores, and critical-section problem.",
-            "Explain deadlock prevention, avoidance, detection, and recovery.",
-            "Compare paging, segmentation, virtual memory, and page replacement."
-        ]],
-        [["computer network", " cn", "communication"], [
-            "Explain OSI and TCP/IP models with protocol responsibilities.",
-            "Compare switching, routing, and addressing techniques.",
-            "Explain error detection, flow control, and data-link protocols.",
-            "Explain TCP, UDP, congestion control, and transport-layer services.",
-            "Discuss application-layer protocols and network security basics."
-        ]],
-        [["mathematics", "math"], [
-            "Solve a representative numerical problem from this unit.",
-            "Derive the main theorem or formula and state its conditions.",
-            "Apply the unit method to an engineering problem.",
-            "Compare alternative solution methods with a worked example.",
-            "Solve a previous-year style long-answer numerical problem."
-        ]],
-        [["electronic", "circuit", "electrical", "power"], [
-            "Explain the main circuit or device characteristics with diagrams.",
-            "Analyze the principal network using standard methods.",
-            "Derive the important operating relation and solve a numerical problem.",
-            "Compare major devices, configurations, or control techniques.",
-            "Explain practical applications, protection, and performance considerations."
-        ]]
-    ];
-    const match = banks.find(([keywords]) => keywords.some((keyword) => key.includes(keyword)));
-    return match?.[1] || [
-        `Explain the fundamental concepts and scope of ${name}.`,
-        `Discuss the principal methods and techniques used in ${name}.`,
-        `Solve a representative problem based on ${name}.`,
-        `Compare important models, processes, or approaches in ${name}.`,
-        `Explain applications, limitations, and recent developments in ${name}.`
-    ];
-}
+const homepageTopRepeatedRgpvQuestions = [
+    "Construct an equivalent FA for the given regular expression (0+1)*(00+11) (0+1)*",
+    "Explain Arden’s theorem and Pumping Lemma.",
+    "Convert the following NFA to an equivalent DFA."
+];
 
-function buildHomepagePracticePrompts(records, selectedBranch, semester, subject) {
-    const groups = new Map();
-    records.forEach((record) => {
-        const sem = String(record.semester || "").replace(/^Sem\s*/i, "") || "All";
-        const recordSubject = String(record.subject || record.title || "General").trim();
-        if (semester !== "all" && sem !== semester) return;
-        if (subject !== "all" && recordSubject !== subject) return;
-        if (selectedBranch !== "all") {
-            const branchInfo = branches.find(([id]) => id === selectedBranch);
-            const branchText = `${branchInfo?.[2] || selectedBranch} ${selectedBranch}`.toLowerCase();
-            const haystack = `${branch} ${recordSubject}`.toLowerCase();
-            const branchMatch = haystack.includes(selectedBranch) || branchText.split(" ").some((part) => part.length > 3 && haystack.includes(part));
-            if (!branchMatch) return;
-        }
-        const key = `${sem}|${recordSubject}`;
-        if (!groups.has(key)) groups.set(key, { subject: recordSubject });
+function buildHomepageRepeatedQuestionCard() {
+    const params = new URLSearchParams({
+        branch: "cse",
+        semester: "5",
+        subject: "code:CS-501::subject:Theory of Computation"
     });
-
-    return [...groups.values()]
-        .flatMap((group) => pyqRepeatedQuestionBank(group.subject).map((question) => ({ question, subject: group.subject })))
-        .slice(0, 6);
-}
-
-function buildHomepageRepeatedQuestionCard(records, selectedBranch, semester, subject) {
-    const params = new URLSearchParams({ branch: selectedBranch, semester, subject });
     const url = `pages/repeated-questions.html?${params.toString()}`;
-    const questions = buildHomepagePracticePrompts(records, selectedBranch, semester, subject).slice(0, 3);
-    const selectedBranchName = selectedBranch === "all" ? "All Branches" : (branches.find(([id]) => id === selectedBranch)?.[2] || selectedBranch.toUpperCase());
-    const selectedSemester = semester === "all" ? "All Semesters" : `Semester ${semester}`;
-    const selectedSubject = subject === "all" ? "All Subjects" : subject;
     return `
         <article class="pyq-card pyq-repeat-home-card pyq-repeat-cta-card fade-in">
             <div class="pyq-repeat-cta-top">
                 <span class="pyq-repeat-mini-icon"><i class="fas fa-bullseye"></i></span>
                 <div>
-                    <span class="pyq-kicker">Exam Focus</span>
-                    <h3>Practice Prompts</h3>
-                    <p>Suggested questions to help you revise this subject. These are not extracted from uploaded papers.</p>
+                    <span class="pyq-kicker">RGPV Question History</span>
+                    <h3>Most Repeated Questions</h3>
+                    <p>Top repeats in EngiLearn’s indexed RGPV question history.</p>
                 </div>
             </div>
             <div class="pyq-repeat-cta-stats">
-                <span><strong>${escapeHtml(selectedBranchName)}</strong>Branch</span>
-                <span><strong>${escapeHtml(selectedSemester)}</strong>Semester</span>
-                <span><strong>${questions.length}</strong>Prompts</span>
+                <span><strong>CSE</strong>Branch</span>
+                <span><strong>Semester 5</strong>Semester</span>
+                <span><strong>20 years</strong>Highest repeat</span>
             </div>
             <div class="pyq-repeat-cta-list">
-                ${(questions.length ? questions : [{ question: `Browse available practice questions for ${selectedSubject}.` }]).map((item) => `
-                    <span><i class="fas fa-lightbulb"></i><strong>${escapeHtml(item.question)}</strong><small>Suggested practice prompt</small></span>
+                ${homepageTopRepeatedRgpvQuestions.map((question) => `
+                    <span><i class="fas fa-lightbulb"></i><strong>${escapeHtml(question)}</strong><small>CS-501 · Theory of Computation · Seen in 20 indexed exam years</small></span>
                 `).join("")}
             </div>
-            <a class="pyq-btn pyq-repeat-all-btn" href="${escapeHtml(url)}" aria-label="Browse question practice"><i class="fas fa-arrow-right"></i> Browse Question Practice</a>
+            <a class="pyq-btn pyq-repeat-all-btn" href="${escapeHtml(url)}" aria-label="Explore repeated RGPV questions"><i class="fas fa-arrow-right"></i> Explore Repeated Questions</a>
         </article>
     `;
 }
@@ -3209,7 +3128,7 @@ function renderPyq() {
         return;
     }
     const visibleCards = allCards.slice(0, pyqVisibleCount);
-    const repeatedCard = buildHomepageRepeatedQuestionCard(pyqExportRecords, selectedBranch, semester, subject);
+    const repeatedCard = buildHomepageRepeatedQuestionCard();
     const cardsWithRepeated = [...visibleCards];
     cardsWithRepeated.push(repeatedCard);
 
