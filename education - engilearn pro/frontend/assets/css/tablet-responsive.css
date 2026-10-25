@@ -85,25 +85,24 @@
     }
 }
 
-@media (max-width: 1024px) {
-    /* Let each PYQ card end after its metadata instead of filling a tall row. */
-    .pyq-grid {
-        align-items: start !important;
-        grid-auto-rows: auto !important;
-    }
+/* Compact every card in the PYQ section at every viewport size. */
+.pyq-grid {
+    align-items: start !important;
+    grid-auto-rows: auto !important;
+}
 
-    .pyq-grid .pyq-paper-card,
-    .pyq-grid .pyq-repeat-cta-card {
-        align-self: start !important;
-        display: flex !important;
-        height: auto !important;
-        min-height: 0 !important;
-    }
+.pyq-grid .pyq-paper-card,
+.pyq-grid .pyq-repeat-cta-card {
+    align-self: start !important;
+    display: flex !important;
+    flex-direction: column;
+    height: auto !important;
+    min-height: 0 !important;
+}
 
-    .pyq-grid .pyq-paper-card .pyq-actions,
-    .pyq-grid .pyq-repeat-cta-card .pyq-repeat-all-btn {
-        margin-top: 0.35rem !important;
-    }
+.pyq-grid .pyq-paper-card .pyq-actions,
+.pyq-grid .pyq-repeat-cta-card .pyq-repeat-all-btn {
+    margin-top: 0.35rem !important;
 }
 
 @media (max-width: 599px) {
