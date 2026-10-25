@@ -870,7 +870,8 @@
                             <span class="lms-badge" id="advertisingPreviewPlacement">Homepage</span>
                             <h3 id="advertisingPreviewTitle">Advertising Preview</h3>
                             <p id="advertisingPreviewMessage">Saved advertising will preview here.</p>
-                            <a id="advertisingPreviewLink" href="#" target="_blank" rel="noopener">Open linked page</a>
+                            <a id="advertisingPreviewLink" target="_blank" rel="noopener noreferrer" hidden>Open linked page</a>
+                            <span id="advertisingPreviewNoLink">No destination added</span>
                         </div>
                     </div>
                 </div>
@@ -1006,7 +1007,7 @@
     <script src="../assets/js/api.js?v=55-same-origin-pdf-routing"></script>
     <script src="../assets/js/nav.js?v=3"></script>
     <script src="../assets/js/theme-engine.js?v=8"></script>
-    <script src="../assets/js/lms-admin.js?v=91-transient-session-retry"></script>
+    <script src="../assets/js/lms-admin.js?v=92-safe-ad-preview-links"></script>
     <script>
         if ("caches" in window) {
             caches.keys().then((keys) => keys.filter((key) => key.startsWith("engilearn-v") && key !== "engilearn-v66").forEach((key) => caches.delete(key)));

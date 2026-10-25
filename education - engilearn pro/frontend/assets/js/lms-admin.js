@@ -2515,11 +2515,21 @@ const adminLms = {
         const previewPlacement = document.getElementById("advertisingPreviewPlacement");
         if (previewPlacement) previewPlacement.textContent = placementLabels[advertising.placement] || "Homepage";
         const previewLink = document.getElementById("advertisingPreviewLink");
+        const previewNoLink = document.getElementById("advertisingPreviewNoLink");
         if (previewLink) {
-            const link = String(advertising.linkUrl || "").trim();
-            previewLink.href = link || "#";
-            previewLink.textContent = link ? "Open linked page" : "No link added";
-            previewLink.classList.toggle("disabled", !link);
+            const rawLink = String(advertising.linkUrl || "").trim();
+            let safeLink = "";
+            try {
+                const destination = new URL(rawLink);
+                if (["https:", "http:"].includes(destination.protocol)) safeLink = destination.href;
+            } catch (error) {
+                safeLink = "";
+            }
+            previewLink.hidden = !safeLink;
+            if (safeLink) previewLink.href = safeLink;
+            else previewLink.removeAttribute("href");
+            previewLink.classList.toggle("disabled", !safeLink);
+            if (previewNoLink) previewNoLink.hidden = Boolean(safeLink);
         }
         const previewMedia = document.getElementById("advertisingPreviewMedia");
         if (previewMedia) {
