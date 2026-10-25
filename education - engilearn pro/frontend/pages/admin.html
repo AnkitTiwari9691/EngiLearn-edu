@@ -281,9 +281,9 @@
                         <label>Title<input name="title" required></label>
                         <label>Teacher<input name="teacherName" required></label>
                         <label>Course<input name="course" required></label>
-                        <label>Branch<input name="branch" value="Computer Science & Engineering" required></label>
-                        <label>Semester<input name="semester" value="3" required></label>
-                        <label>Subject<input name="subject" value="Data Structure" required></label>
+                        <label>Branch<select name="branch" data-rgpv-branch required></select></label>
+                        <label>Semester<select name="semester" data-rgpv-semester required></select></label>
+                        <label>Subject<input name="subject" data-rgpv-subject list="rgpvLectureSubjects" value="Data Structure" placeholder="Choose a semester to see RGPV subjects" required></label>
                         <label>Chapter<input name="chapter" placeholder="Unit 1"></label>
                         <label>Source Type<select name="sourceType"><option value="youtube">YouTube</option><option value="drive">Google Drive</option><option value="mp4">MP4 Upload</option></select></label>
                         <label class="wide">Video URL<input name="videoUrl" placeholder="YouTube embed URL, Drive link, or leave blank for MP4 upload"></label>
@@ -324,9 +324,9 @@
                         <label>Title<input name="title" required></label>
                         <label>Teacher<input name="teacherName" required></label>
                         <label>Course<input name="course" value="Subscriber Learning Library" required></label>
-                        <label>Branch<input name="branch" value="Computer Science & Engineering" required></label>
-                        <label>Semester<input name="semester" value="3" required></label>
-                        <label>Subject<input name="subject" value="Data Structure" required></label>
+                        <label>Branch<select name="branch" data-rgpv-branch required></select></label>
+                        <label>Semester<select name="semester" data-rgpv-semester required></select></label>
+                        <label>Subject<input name="subject" data-rgpv-subject list="rgpvLectureSubjects" value="Data Structure" placeholder="Choose a semester to see RGPV subjects" required></label>
                         <label>Chapter<input name="chapter" placeholder="Unit 1"></label>
                         <label>Status<select name="isActive"><option value="true">Active</option><option value="false">Disabled</option></select></label>
                         <label>Source Type<select name="sourceType"><option value="youtube">YouTube</option><option value="drive">Google Drive</option><option value="mp4">MP4 Upload</option></select></label>
@@ -1007,7 +1007,7 @@
     <script src="../assets/js/api.js?v=55-same-origin-pdf-routing"></script>
     <script src="../assets/js/nav.js?v=4-google-vignette-nav"></script>
     <script src="../assets/js/theme-engine.js?v=8"></script>
-    <script src="../assets/js/lms-admin.js?v=92-safe-ad-preview-links"></script>
+    <script src="../assets/js/lms-admin.js?v=93-rgpv-subject-unit-admin"></script>
     <script>
         if ("caches" in window) {
             caches.keys().then((keys) => keys.filter((key) => key.startsWith("engilearn-v") && key !== "engilearn-v66").forEach((key) => caches.delete(key)));

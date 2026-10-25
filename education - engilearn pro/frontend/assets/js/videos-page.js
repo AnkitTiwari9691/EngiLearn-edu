@@ -1836,6 +1836,7 @@ const branchLectureSubjects = {
 };
 
 let lectureRecords = [];
+let rgpvLectureResources = Array.isArray(window.ENGILEARN_RGPV_VIDEOS) ? window.ENGILEARN_RGPV_VIDEOS : [];
 let filteredLectures = [];
 let selectedLectureIndex = 0;
 let lectureMuted = false;
@@ -1880,7 +1881,6 @@ function isLectureVideoFile(url) {
     return /\.(mp4|webm|ogg|mov)(\?|#|$)/i.test(String(url || ""));
 }
 
-function currentStudent() {
 function lectureDownloadUrl(lecture) {
     if (lecture?.contentType !== "own") return "";
     const raw = String(lecture?.open || "").trim();
@@ -1895,6 +1895,7 @@ function lectureDownloadUrl(lecture) {
     }
 }
 
+function currentStudent() {
     return JSON.parse(localStorage.getItem("mini_currentUser") || "null") || {};
 }
 
@@ -1979,8 +1980,8 @@ function getBranchName(branchId) {
     return libraryBranches.find(([id]) => id === branchId)?.[1] || branchId || "Engineering";
 }
 
-function branchMatches(filter, branchName) {
-    if (filter === "all") return true;
+function branchMatches(filter, branchName, branchId = "") {
+    if (filter === "all" || branchId === "all") return true;
     const selected = normalizeLectureText(getBranchName(filter));
     const item = normalizeLectureText(branchName);
     return !item || item.includes(selected) || selected.includes(item) || item.includes(filter);
@@ -2019,8 +2020,8 @@ function lectureSubjectCode(branchId, semester, index = 0, explicitCode = "") {
     return `${prefix}-${semNumber * 100 + index + 1}`;
 }
 
-function lectureSubjectKey(code, subject) {
-    return `${normalizeLectureText(code)}::${normalizeLectureText(subject)}`;
+function lectureSubjectKey(branchId, semester, code, subject) {
+    return `${branchId}::${semester}::${normalizeLectureText(code)}::${normalizeLectureText(subject)}`;
 }
 
 function parseLectureSubjectLine(value) {
@@ -2063,7 +2064,7 @@ function buildLectureSubject(branchId, semester, subject, index = 0, explicitCod
         semester: String(semester || "all"),
         subject: subjectName,
         subjectCode,
-        subjectKey: lectureSubjectKey(subjectCode, subjectName),
+        subjectKey: lectureSubjectKey(branchId, semester, subjectCode, subjectName),
         label: `${subjectCode} - ${subjectName}`
     };
 }
@@ -2081,6 +2082,13 @@ function lectureSubjectsForSelection(branchFilter = "all", semesterFilter = "all
                 if (!map.has(item.subjectKey)) map.set(item.subjectKey, item);
             });
         });
+    });
+    rgpvLectureResources.forEach((lecture) => {
+        if (branchFilter !== "all" && lecture.branchId !== "all" && lecture.branchId !== branchFilter) return;
+        if (!semesters.includes(String(lecture.semester))) return;
+        const branchId = lecture.branchId === "all" ? branchFilter === "all" ? "all" : branchFilter : lecture.branchId;
+        const item = buildLectureSubject(branchId, lecture.semester, lecture.subject, 0, lecture.subjectCode);
+        if (!map.has(item.subjectKey)) map.set(item.subjectKey, item);
     });
     return [...map.values()].sort((a, b) => {
         const branchSort = getBranchName(a.branchId).localeCompare(getBranchName(b.branchId));
@@ -2107,17 +2115,36 @@ const lectureUnits = [
     ["unit-2", "Unit 2"],
     ["unit-3", "Unit 3"],
     ["unit-4", "Unit 4"],
-    ["unit-5", "Unit 5"]
+    ["unit-5", "Unit 5"],
+    ["unassigned", "Unit not specified"]
 ];
 
 function normalizeLectureUnit(value) {
-    const text = String(value || "").toLowerCase();
-    const match = text.match(/(?:unit|u|chapter|module)?\s*[-:]?\s*([1-5])\b/);
-    return match ? `unit-${match[1]}` : "all";
+    const raw = String(value || "").trim();
+    if (/^topic-/i.test(raw)) return raw.toLowerCase();
+    const text = raw.toLowerCase();
+    const match = text.match(/\b(?:unit|u|chapter|module)(?:\s*(?:no\.?|number))?\s*[-:#.]?\s*([1-5]|i{1,3}|iv|v)\b/)
+        || text.match(/^\s*([1-5])\s*$/);
+    if (!match) return "unassigned";
+    const unitToken = match[1].toLowerCase();
+    const unitNumber = /^\d$/.test(unitToken) ? unitToken : ({ i: "1", ii: "2", iii: "3", iv: "4", v: "5" })[unitToken];
+    return unitNumber ? `unit-${unitNumber}` : "unassigned";
+}
+
+function inferLectureUnit(record = {}) {
+    const candidates = [record.unit, record.unitName, record.chapter, record.title];
+    return candidates.map(normalizeLectureUnit).find((unit) => unit !== "unassigned") || "unassigned";
 }
 
 function lectureUnitLabel(unit) {
-    return lectureUnits.find(([id]) => id === unit)?.[1] || "All Units";
+    if (String(unit || "").startsWith("topic-")) {
+        return ({
+            "topic-projection-solids": "Topic: Projection of Solids",
+            "topic-development-surfaces": "Topic: Development of Surfaces",
+            "topic-isometric-projection": "Topic: Isometric Projection"
+        })[unit] || "Topic";
+    }
+    return lectureUnits.find(([id]) => id === unit)?.[1] || "Unit not specified";
 }
 async function loadLectures() {
     let backend = [];
@@ -2150,8 +2177,8 @@ async function loadLectures() {
                 subjectCode: subjectMeta.subjectCode,
                 subjectKey: subjectMeta.subjectKey,
                 chapter: lecture.chapter || "Lecture",
-                unit: normalizeLectureUnit(lecture.unit || lecture.unitName || lecture.chapter || lecture.title),
-                unitLabel: lectureUnitLabel(normalizeLectureUnit(lecture.unit || lecture.unitName || lecture.chapter || lecture.title)),
+                unit: inferLectureUnit(lecture),
+                unitLabel: lectureUnitLabel(inferLectureUnit(lecture)),
                 teacher: lecture.teacherName || lecture.teacher || lecture.uploadedByName || "Content Admin",
                 title: lecture.title || `${subjectMeta.subjectCode} ${subjectMeta.subject} Uploaded Lecture`,
                 description: lecture.description || `${subjectMeta.subjectCode} ${subjectMeta.subject} lecture uploaded by admin.`,
@@ -2166,9 +2193,30 @@ async function loadLectures() {
             };
         });
 
+    const official = rgpvLectureResources.map((lecture) => {
+        const subjectMeta = buildLectureSubject(lecture.branchId, lecture.semester, lecture.subject, 0, lecture.subjectCode);
+        const unit = inferLectureUnit(lecture);
+        return {
+            ...lecture,
+            source: "rgpv",
+            subjectKey: subjectMeta.subjectKey,
+            unit,
+            unitLabel: lecture.unit === "unassigned" && unit !== "unassigned"
+                ? lectureUnitLabel(unit)
+                : (lecture.unitLabel || lectureUnitLabel(unit)),
+            teacher: lecture.teacher || "",
+            embed: toLectureEmbedUrl(lecture.videoUrl),
+            open: lecture.videoUrl,
+            views: 0,
+            contentType: "youtube",
+            isSubscriber: false,
+            isActive: true
+        };
+    });
+
     lectureRecords = isSubscriberLibrary()
         ? uploaded.filter((lecture) => lecture.isSubscriber && lecture.isActive)
-        : uploaded.filter((lecture) => lecture.isActive);
+        : [...uploaded.filter((lecture) => lecture.isActive), ...official];
 }
 
 function findBranchId(branchName) {
@@ -2194,10 +2242,7 @@ function fillLibraryFilters() {
     semesterSelect.innerHTML = ["all", "1", "2", "3", "4", "5", "6", "7", "8"]
         .map((semester) => `<option value="${semester}">${semester === "all" ? "All Semesters" : `Sem ${semester}`}</option>`)
         .join("");
-    if (unitSelect) {
-        unitSelect.innerHTML = lectureUnits.map(([id, label]) => `<option value="${id}">${label}</option>`).join("");
-        unitSelect.value = params.get("unit") || "all";
-    }
+    const requestedUnit = params.get("unit") || "all";
 
     branchSelect.value = params.get("branch") || "all";
     semesterSelect.value = params.get("semester") || "all";
@@ -2209,6 +2254,8 @@ function fillLibraryFilters() {
     subjectSelect.value = directSubjectOption?.value || matchingSubjectOption?.value || "all";
     fillTeachers();
     teacherSelect.value = "all";
+    fillLectureUnits();
+    if ([...unitSelect.options].some((option) => option.value === requestedUnit)) unitSelect.value = requestedUnit;
 }
 
 function fillSubjects() {
@@ -2228,6 +2275,36 @@ function fillSubjects() {
 function fillTeachers() {
     const teachers = [...new Set(lectureRecords.map((lecture) => lecture.teacher).filter(Boolean))].sort();
     document.getElementById("libraryTeacher").innerHTML = `<option value="all">All Teachers</option>${teachers.map((teacher) => `<option value="${escapeLectureHtml(teacher)}">${escapeLectureHtml(teacher)}</option>`).join("")}`;
+}
+
+function fillLectureUnits() {
+    const select = document.getElementById("libraryUnit");
+    if (!select) return;
+    const current = select.value || "all";
+    const branch = document.getElementById("libraryBranch").value;
+    const semester = document.getElementById("librarySemester").value;
+    const subject = document.getElementById("librarySubject").value;
+    const teacher = document.getElementById("libraryTeacher").value;
+    const available = lectureRecords.filter((lecture) =>
+        branchMatches(branch, lecture.branch || getBranchName(lecture.branchId), lecture.branchId) &&
+        semesterMatches(semester, lecture.semester) &&
+        (subject === "all" || lecture.subjectKey === subject || lectureSubjectNameFromKey(lecture.subjectKey) === lectureSubjectNameFromKey(subject)) &&
+        (teacher === "all" || lecture.teacher === teacher) &&
+        (sourceView === "all" || lecture.contentType === sourceView)
+    );
+    const options = new Map();
+    available.forEach((lecture) => {
+        const id = lecture.unit || "unassigned";
+        const unitNumber = id.match(/^unit-(\d)$/)?.[1];
+        const label = unitNumber && subject === "all" ? `Unit ${unitNumber}` : (lecture.unitLabel || lectureUnitLabel(id));
+        if (!options.has(id) || !unitNumber || subject !== "all") options.set(id, label);
+    });
+    const ordered = [...options.entries()].sort(([idA, labelA], [idB, labelB]) => {
+        const order = (id) => id === "unassigned" ? 99 : Number(id.match(/^unit-(\d)$/)?.[1] || 50);
+        return order(idA) - order(idB) || labelA.localeCompare(labelB);
+    });
+    select.innerHTML = `<option value="all">All Units / Topics</option>${ordered.map(([id, label]) => `<option value="${escapeLectureHtml(id)}">${escapeLectureHtml(label)}</option>`).join("")}`;
+    select.value = [...select.options].some((option) => option.value === current) ? current : "all";
 }
 
 function getPlayerUrl(lecture) {
@@ -2273,9 +2350,9 @@ function renderLecturePlayer(lecture) {
     player.innerHTML = `
         <div class="lecture-player-frame">${frame}</div>
         <div class="lecture-player-info">
-            <span class="video-badge inline">${isSubscriberLibrary() ? "Subscriber Video" : (lecture.source === "backend" ? "Admin Uploaded" : "Suggested Lecture")}</span>
+            <span class="video-badge inline">${isSubscriberLibrary() ? "Subscriber Video" : (lecture.source === "backend" ? "Admin Uploaded" : (lecture.source === "rgpv" ? "RGPV Official Video" : "Video Lecture"))}</span>
             <h2>${escapeLectureHtml(lecture.title)}</h2>
-            <p>${escapeLectureHtml(lecture.branch)} | Sem ${escapeLectureHtml(lecture.semester)} | ${escapeLectureHtml(lecture.subjectCode || "")} ${escapeLectureHtml(lecture.subject)} | ${escapeLectureHtml(lecture.teacher)}</p>
+            <p>${escapeLectureHtml(lecture.branch)} | Sem ${escapeLectureHtml(lecture.semester)} | ${escapeLectureHtml(lecture.subjectCode || "")} ${escapeLectureHtml(lecture.subject)} | ${lecture.source === "rgpv" ? "RGPV Official Source" : escapeLectureHtml(lecture.teacher)}</p>
             <div class="video-actions">
                 <button class="video-btn ghost" id="lectureMute" type="button"><i class="fas ${lectureMuted ? "fa-volume-xmark" : "fa-volume-high"}"></i> ${lectureMuted ? "Unmute" : "Mute"}</button>
                 <button class="video-btn ${watched ? "secondary" : ""}" id="lectureWatched" type="button"><i class="fas fa-check"></i> ${watched ? "Watched" : "Mark Watched"}</button>
@@ -2354,6 +2431,10 @@ function saveWatchHistory(lecture, progress = 10) {
     }
 }
 
+function lectureSubjectNameFromKey(value) {
+    return normalizeLectureText(String(value || "").split("::").at(-1));
+}
+
 function renderLectureGrid() {
     const branch = document.getElementById("libraryBranch").value;
     const semester = document.getElementById("librarySemester").value;
@@ -2365,19 +2446,21 @@ function renderLectureGrid() {
 
     filteredLectures = lectureRecords.filter((lecture) => {
         const haystack = normalizeLectureText(`${lecture.title} ${lecture.subjectCode} ${lecture.subject} ${lecture.chapter} ${lecture.teacher} ${lecture.branch} ${lecture.description}`);
-        return branchMatches(branch, lecture.branch || getBranchName(lecture.branchId)) &&
+        return branchMatches(branch, lecture.branch || getBranchName(lecture.branchId), lecture.branchId) &&
             semesterMatches(semester, lecture.semester) &&
-            (subject === "all" || lecture.subjectKey === subject || normalizeLectureText(`${lecture.subjectCode} ${lecture.subject}`) === normalizeLectureText(subject)) &&
+            (subject === "all" || lecture.subjectKey === subject || lectureSubjectNameFromKey(lecture.subjectKey) === lectureSubjectNameFromKey(subject) || normalizeLectureText(`${lecture.subjectCode} ${lecture.subject}`) === normalizeLectureText(subject)) &&
             (sourceView === "all" || lecture.contentType === sourceView) &&
             (unit === "all" || lecture.unit === unit || normalizeLectureUnit(lecture.chapter) === unit) &&
             (teacher === "all" || lecture.teacher === teacher) &&
             (!search || haystack.includes(search));
     });
 
+    const totalItems = filteredLectures.length;
+
     selectedLectureIndex = Math.min(selectedLectureIndex, Math.max(filteredLectures.length - 1, 0));
     lectureVisibleCount = Math.max(
         LECTURE_PAGE_SIZE,
-        Math.min(filteredLectures.length, Math.max(lectureVisibleCount, selectedLectureIndex + 1))
+        Math.min(totalItems, Math.max(lectureVisibleCount, selectedLectureIndex + 1))
     );
     const visibleLectures = filteredLectures.slice(0, lectureVisibleCount);
     const grid = document.getElementById("lectureGrid");
@@ -2386,10 +2469,10 @@ function renderLectureGrid() {
         <article class="lecture-card ${index === selectedLectureIndex ? "active" : ""}" data-lecture-index="${index}">
             <div class="lecture-card-icon"><i class="fas fa-play"></i></div>
             <div>
-                <span class="video-badge">${isSubscriberLibrary() ? "Subscriber" : (lecture.source === "backend" ? "Content Admin Upload" : "Suggested")}</span>
+                <span class="video-badge">${isSubscriberLibrary() ? "Subscriber" : (lecture.source === "backend" ? "Content Admin Upload" : (lecture.source === "rgpv" ? "RGPV Official Video" : "Video Lecture"))}</span>
                 <h3>${escapeLectureHtml(lecture.title)}</h3>
                 <p>${escapeLectureHtml(lecture.branch)} | Sem ${escapeLectureHtml(lecture.semester)} | ${escapeLectureHtml(lecture.subjectCode || "")} ${escapeLectureHtml(lecture.subject)}</p>
-                <p class="lecture-meta-line"><strong>${escapeLectureHtml(lectureUnitLabel(lecture.unit))}</strong> | Teacher: ${escapeLectureHtml(lecture.teacher)} | ${Number(lecture.views || 0)} views | ${watched.includes(String(lecture.id)) ? "Watched" : "Not watched"}</p>
+                <p class="lecture-meta-line"><strong>${escapeLectureHtml(lecture.unitLabel || lectureUnitLabel(lecture.unit))}</strong> | ${lecture.source === "rgpv" ? "Source: RGPV" : `Teacher: ${escapeLectureHtml(lecture.teacher)}`} | ${Number(lecture.views || 0)} views | ${watched.includes(String(lecture.id)) ? "Watched" : "Not watched"}</p>
                 <button class="video-btn lecture-watch-btn" type="button"><i class="fas fa-play"></i> Watch inside website</button>
                 ${lectureDownloadUrl(lecture) ? `<a class="video-btn secondary" href="${safeLectureUrl(lectureDownloadUrl(lecture))}" download><i class="fas fa-download"></i> Download video file</a>` : ""}
             </div>
@@ -2397,17 +2480,17 @@ function renderLectureGrid() {
     `).join("");
 
     document.getElementById("lectureResultText").textContent = filteredLectures.length
-        ? `Showing ${visibleLectures.length} of ${filteredLectures.length} ${isSubscriberLibrary() ? "subscriber videos" : "lecture options"}`
-        : `0 ${isSubscriberLibrary() ? "subscriber videos" : "lecture options"} found`;
+        ? `${filteredLectures.length} playable lectures · ${filteredLectures.filter((lecture) => lecture.source === "rgpv").length} official RGPV videos`
+        : `No playable lectures match these filters`;
     document.getElementById("lectureStats").innerHTML = `
         <span><strong>${libraryBranches.length - 1}</strong> Branches</span>
-        <span><strong>${filteredLectures.length}</strong> Results</span>
+        <span><strong>${totalItems}</strong> Results</span>
         <span><strong>${new Set(lectureRecords.map((lecture) => lecture.subjectKey || lecture.subject)).size}</strong> Subjects</span>
     `;
 
     const loadMore = document.getElementById("lectureLoadMore");
     if (loadMore) {
-        const remaining = Math.max(filteredLectures.length - lectureVisibleCount, 0);
+        const remaining = Math.max(totalItems - lectureVisibleCount, 0);
         loadMore.hidden = remaining <= 0;
         loadMore.textContent = `Load More (${Math.min(LECTURE_PAGE_STEP, remaining)})`;
     }
@@ -2422,6 +2505,10 @@ function bindLecturePage() {
     ["libraryBranch", "librarySemester", "librarySubject", "libraryUnit", "libraryTeacher", "librarySearch"].forEach((id) => {
         document.getElementById(id).addEventListener(id === "librarySearch" ? "input" : "change", () => {
             if (id === "libraryBranch" || id === "librarySemester") fillSubjects();
+            if (id !== "libraryUnit" && id !== "librarySearch") {
+                document.getElementById("libraryUnit").value = "all";
+                fillLectureUnits();
+            }
             selectedLectureIndex = 0;
             resetLectureBatch();
             renderLectureGrid();
@@ -2470,6 +2557,7 @@ function bindLecturePage() {
             document.getElementById("librarySemester").value = "all";
             fillSubjects();
             document.getElementById("librarySubject").value = "all";
+            fillLectureUnits();
             document.getElementById("libraryUnit").value = "all";
             document.getElementById("libraryTeacher").value = "all";
             document.getElementById("librarySearch").value = "";
@@ -2492,6 +2580,8 @@ function bindLecturePage() {
         button.addEventListener("click", (event) => {
             event.stopPropagation();
             sourceView = button.dataset.sourceView;
+            document.getElementById("libraryUnit").value = "all";
+            fillLectureUnits();
             selectedLectureIndex = 0;
             resetLectureBatch();
             document.querySelectorAll("[data-source-view]").forEach((item) => item.classList.toggle("active", item === button));
@@ -2506,6 +2596,8 @@ function bindLecturePage() {
         fillSubjects();
         document.getElementById("librarySubject").value = "all";
         document.getElementById("libraryTeacher").value = "all";
+        fillLectureUnits();
+        document.getElementById("libraryUnit").value = "all";
         document.getElementById("librarySearch").value = "";
         selectedLectureIndex = 0;
         resetLectureBatch();

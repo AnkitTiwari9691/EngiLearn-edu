@@ -24,6 +24,7 @@ const adminLms = {
     init() {
         this.bindTabs();
         this.bindForms();
+        this.setupRgpvLectureFields();
         this.prefillPyqUploadFromQuery();
         window.addEventListener("popstate", () => this.openRequestedSection());
         document.getElementById("adminLogout").addEventListener("click", () => {
@@ -263,6 +264,68 @@ const adminLms = {
             this.openTab("repeated-questions-access");
             this.renderRepeatedQuestionPayments();
             this.showActionStatus("Repeated Questions payment history refreshed.");
+        });
+    },
+
+    setupRgpvLectureFields() {
+        const branchNames = {
+            cse: "Computer Science & Engineering", it: "Information Technology", ece: "Electronics & Communication",
+            mech: "Mechanical Engineering", civil: "Civil Engineering", eee: "Electrical & Electronics",
+            ai: "AI & Machine Learning", ds: "Data Science", cyber: "Cyber Security", chemical: "Chemical Engineering",
+            auto: "Automobile Engineering", production: "Production Engineering", aero: "Aeronautical Engineering",
+            bme: "Biomedical Engineering", iot: "IoT & Embedded Systems", mechatronics: "Mechatronics",
+            power: "Power Electronics", instrumentation: "Instrumentation", env: "Environmental Engineering",
+            arch: "Architecture", metallurgy: "Metallurgical Engineering", mining: "Mining Engineering",
+            textile: "Textile Technology", petroleum: "Petroleum Engineering", food: "Food Technology",
+            robotics: "Robotics Engineering", nano: "Nanotechnology", marine: "Marine Engineering"
+        };
+        let subjectCatalog = null;
+        fetch("../assets/data/rgpv-subjects.json?v=1-rgpv-branch-subjects")
+            .then((response) => response.ok ? response.json() : Promise.reject(new Error("RGPV subject list unavailable")))
+            .then((catalog) => {
+                subjectCatalog = catalog;
+                document.querySelectorAll("#lectureForm, #subscriberLectureForm").forEach((form) => {
+                    form.querySelector("[data-rgpv-semester]")?.dispatchEvent(new Event("change"));
+                });
+            })
+            .catch((error) => console.warn("RGPV subject list unavailable.", error.message));
+        document.querySelectorAll("#lectureForm, #subscriberLectureForm").forEach((form) => {
+            const branch = form.querySelector("[data-rgpv-branch]");
+            const semester = form.querySelector("[data-rgpv-semester]");
+            const subject = form.querySelector("[data-rgpv-subject]");
+            if (!branch || !semester || !subject) return;
+
+            const subjectListId = `rgpvLectureSubjects-${form.id}`;
+            let subjectList = document.getElementById(subjectListId);
+            if (!subjectList) {
+                subjectList = document.createElement("datalist");
+                subjectList.id = subjectListId;
+                document.body.append(subjectList);
+            }
+            subject.setAttribute("list", subjectListId);
+
+            branch.innerHTML = Object.entries(branchNames).map(([id, name]) => `<option value="${this.escapeAttribute(name)}" data-branch-id="${id}">${this.escapeHtml(name)}</option>`).join("");
+            branch.value = "Computer Science & Engineering";
+            semester.innerHTML = Array.from({ length: 8 }, (_, index) => `<option value="${index + 1}">Semester ${index + 1}</option>`).join("");
+            semester.value = "3";
+
+            const updateSubjects = () => {
+                const branchId = branch.selectedOptions[0]?.dataset.branchId;
+                const options = subjectCatalog?.branches?.[branchId]?.[semester.value]
+                    || subjectCatalog?.common?.[semester.value]
+                    || [];
+                subjectList.innerHTML = options.map((name) => `<option value="${this.escapeAttribute(name)}"></option>`).join("");
+                subject.placeholder = options.length
+                    ? `${options.length} RGPV Semester ${semester.value} subjects — select or type`
+                    : "Enter the RGPV subject name and code";
+            };
+            const changeSelection = () => {
+                subject.value = "";
+                updateSubjects();
+            };
+            semester.addEventListener("change", changeSelection);
+            branch.addEventListener("change", changeSelection);
+            updateSubjects();
         });
     },
 
