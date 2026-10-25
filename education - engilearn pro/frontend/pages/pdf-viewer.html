@@ -170,6 +170,35 @@
     box-shadow: 0 8px 32px rgba(15, 23, 42, 0.2);
         }
 
+        body.pdf-viewer-embedded,
+        body.pdf-viewer-embedded .pdf-viewer-page {
+            height: 100%;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        body.pdf-viewer-embedded .header,
+        body.pdf-viewer-embedded .pdf-viewer-head {
+            display: none;
+        }
+
+        body.pdf-viewer-embedded .pdf-viewer-page {
+            display: flex;
+            width: 100%;
+            margin: 0;
+        }
+
+        body.pdf-viewer-embedded .pdf-viewer-shell {
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+            min-height: 0;
+        }
+
+        body.pdf-viewer-embedded .pdf-frame-wrap {
+            min-height: 0;
+        }
+
         .pdf-viewer-state {
             display: grid;
             place-items: center;
@@ -309,7 +338,7 @@
 
     <script src="../assets/js/api.js?v=53"></script>
     <script src="../assets/js/theme-engine.js?v=8"></script>
-    <script type="module" src="../assets/js/pdf-viewer-page.js?v=1-pdf-links-disabled"></script>
+    <script type="module" src="../assets/js/pdf-viewer-page.js?v=2-embedded-pdfjs"></script>
   <script src="../assets/js/seo-enhancements.js?v=2" defer></script>
 </body>
 </html>

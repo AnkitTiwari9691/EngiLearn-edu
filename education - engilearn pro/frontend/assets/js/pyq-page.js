@@ -1790,10 +1790,13 @@ function resolvePyqDownloadUrl(record) {
 
 function openPyqViewer(id) {
     const record = records.find((item) => item.id === id);
-    if (!record || !resolvePyqViewerUrl(record)) {
+    const pdfUrl = record ? resolvePyqViewerUrl(record) : "";
+    if (!record || !pdfUrl || !window.EngiLearnPDF?.toViewerUrl) {
         showDetails(id);
         return;
     }
+    const viewerUrl = new URL(window.EngiLearnPDF.toViewerUrl(pdfUrl, record.title), window.location.href);
+    viewerUrl.searchParams.set("embed", "1");
     if (document.getElementById("pyqDetailDialog")?.open) {
         document.getElementById("pyqDetailDialog").close();
     }
@@ -1808,7 +1811,7 @@ function openPyqViewer(id) {
             <button class="tool-close" id="closePyqViewer" type="button" aria-label="Close">&times;</button>
         </div>
         <div class="pyq-viewer-frame-wrap">
-            <iframe class="pyq-viewer-frame" src="${escapeHtml(resolvePyqViewerUrl(record))}" title="${escapeHtml(record.title)}"></iframe>
+            <iframe class="pyq-viewer-frame" src="${escapeHtml(viewerUrl.href)}" title="${escapeHtml(record.title)}" sandbox="allow-scripts allow-same-origin" referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div>
     </div>`;
     dialog.showModal();

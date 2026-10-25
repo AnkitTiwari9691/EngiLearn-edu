@@ -5,6 +5,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = new URL("../vendor/pdfjs/pdf.worker.min
 const params = new URLSearchParams(window.location.search);
 const file = params.get("file") || "";
 const title = params.get("title") || "PYQ Paper";
+const embeddedViewer = params.get("embed") === "1";
 const titleNode = document.getElementById("pdfViewerTitle");
 const frameWrap = document.getElementById("pdfFrameWrap");
 const toolbar = document.getElementById("pdfReaderToolbar");
@@ -13,6 +14,8 @@ const prevButton = document.getElementById("pdfPrevPage");
 const nextButton = document.getElementById("pdfNextPage");
 const fitButton = document.getElementById("pdfFitPage");
 const backButton = document.getElementById("pdfBackBtn");
+
+if (embeddedViewer) document.body.classList.add("pdf-viewer-embedded");
 
 titleNode.textContent = title;
 document.title = `${title} | EngiLearn`;
