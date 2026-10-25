@@ -1881,6 +1881,20 @@ function isLectureVideoFile(url) {
 }
 
 function currentStudent() {
+function lectureDownloadUrl(lecture) {
+    if (lecture?.contentType !== "own") return "";
+    const raw = String(lecture?.open || "").trim();
+    if (!raw || !isLectureVideoFile(raw)) return "";
+    try {
+        const url = new URL(raw, window.location.origin);
+        return url.origin === window.location.origin && /^\/uploads\//i.test(url.pathname)
+            ? url.href
+            : "";
+    } catch (error) {
+        return "";
+    }
+}
+
     return JSON.parse(localStorage.getItem("mini_currentUser") || "null") || {};
 }
 
@@ -2251,8 +2265,9 @@ function renderLecturePlayer(lecture) {
     const notes = lecture.notes
         ? `<a class="video-btn secondary" href="${safeLectureUrl(lecture.notes)}" target="_blank" rel="noopener"><i class="fas fa-file-arrow-down"></i> Notes</a>`
         : "";
-    const download = lecture.contentType === "own" && (lecture.notes || lecture.open)
-        ? `<a class="video-btn secondary" href="${safeLectureUrl(lecture.notes || lecture.open)}" download><i class="fas fa-download"></i> Download Own Content</a>`
+    const downloadableVideo = lectureDownloadUrl(lecture);
+    const download = downloadableVideo
+        ? `<a class="video-btn secondary" href="${safeLectureUrl(downloadableVideo)}" download><i class="fas fa-download"></i> Download video file</a>`
         : "";
 
     player.innerHTML = `
@@ -2376,7 +2391,7 @@ function renderLectureGrid() {
                 <p>${escapeLectureHtml(lecture.branch)} | Sem ${escapeLectureHtml(lecture.semester)} | ${escapeLectureHtml(lecture.subjectCode || "")} ${escapeLectureHtml(lecture.subject)}</p>
                 <p class="lecture-meta-line"><strong>${escapeLectureHtml(lectureUnitLabel(lecture.unit))}</strong> | Teacher: ${escapeLectureHtml(lecture.teacher)} | ${Number(lecture.views || 0)} views | ${watched.includes(String(lecture.id)) ? "Watched" : "Not watched"}</p>
                 <button class="video-btn lecture-watch-btn" type="button"><i class="fas fa-play"></i> Watch inside website</button>
-                ${lecture.contentType === "own" && (lecture.notes || lecture.open) ? `<a class="video-btn secondary" href="${safeLectureUrl(lecture.notes || lecture.open)}" download><i class="fas fa-download"></i> Download</a>` : ""}
+                ${lectureDownloadUrl(lecture) ? `<a class="video-btn secondary" href="${safeLectureUrl(lectureDownloadUrl(lecture))}" download><i class="fas fa-download"></i> Download video file</a>` : ""}
             </div>
         </article>
     `).join("");

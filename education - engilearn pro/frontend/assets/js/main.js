@@ -499,16 +499,16 @@ function isLocalPyqAssetUrl(value) {
 }
 
 function resolvePyqViewerUrl(id, fallbackUrl) {
-    if (id) return `${window.location.origin}/api/pyq/${encodeURIComponent(id)}/download`;
     const directUrl = resolvePyqAssetUrl(fallbackUrl);
     if (isLocalPyqAssetUrl(fallbackUrl) || isLocalPyqAssetUrl(directUrl)) return directUrl;
+    if (id) return `${window.location.origin}/api/pyq/${encodeURIComponent(id)}/download`;
     return "";
 }
 
 function resolvePyqDownloadUrl(id, fallbackUrl) {
-    if (id) return `${window.location.origin}/api/pyq/${encodeURIComponent(id)}/download?download=1`;
     const directUrl = resolvePyqAssetUrl(fallbackUrl);
     if (isLocalPyqAssetUrl(fallbackUrl) || isLocalPyqAssetUrl(directUrl)) return directUrl;
+    if (id) return `${window.location.origin}/api/pyq/${encodeURIComponent(id)}/download?download=1`;
     return "";
 }
 
