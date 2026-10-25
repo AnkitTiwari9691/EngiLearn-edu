@@ -2116,6 +2116,11 @@ const lectureUnits = [
     ["unit-3", "Unit 3"],
     ["unit-4", "Unit 4"],
     ["unit-5", "Unit 5"],
+    ["unit-6", "Unit 6"],
+    ["unit-7", "Unit 7"],
+    ["unit-8", "Unit 8"],
+    ["unit-9", "Unit 9"],
+    ["unit-10", "Unit 10"],
     ["unassigned", "Unit not specified"]
 ];
 
@@ -2123,17 +2128,37 @@ function normalizeLectureUnit(value) {
     const raw = String(value || "").trim();
     if (/^topic-/i.test(raw)) return raw.toLowerCase();
     const text = raw.toLowerCase();
-    const match = text.match(/\b(?:unit|u|chapter|module)(?:\s*(?:no\.?|number))?\s*[-:#.]?\s*([1-5]|i{1,3}|iv|v)\b/)
-        || text.match(/^\s*([1-5])\s*$/);
+    const match = text.match(/\b(?:unit|u|chapter|module)(?:\s*(?:no\.?|number))?\s*[-:#.]?\s*(10|[1-9]|i{1,3}|iv|v|vi{0,3}|ix|x)\b/)
+        || text.match(/^\s*(10|[1-9])\s*$/);
     if (!match) return "unassigned";
     const unitToken = match[1].toLowerCase();
-    const unitNumber = /^\d$/.test(unitToken) ? unitToken : ({ i: "1", ii: "2", iii: "3", iv: "4", v: "5" })[unitToken];
+    const unitNumber = /^\d+$/.test(unitToken) ? unitToken : ({ i: "1", ii: "2", iii: "3", iv: "4", v: "5", vi: "6", vii: "7", viii: "8", ix: "9", x: "10" })[unitToken];
     return unitNumber ? `unit-${unitNumber}` : "unassigned";
 }
 
 function inferLectureUnit(record = {}) {
     const candidates = [record.unit, record.unitName, record.chapter, record.title];
     return candidates.map(normalizeLectureUnit).find((unit) => unit !== "unassigned") || "unassigned";
+}
+
+function lectureTopicLabel(record = {}) {
+    const unit = inferLectureUnit(record);
+    if (unit === "unassigned") return "";
+    const candidates = [record.chapter, record.unitLabel, record.title].map((value) => String(value || "").trim()).filter(Boolean);
+    for (const candidate of candidates) {
+        const topic = candidate
+            .replace(/^unit\s*(?:no\.?\s*)?\d+\s*[:.·–—-]\s*/i, "")
+            .replace(/^unit\s*(?:no\.?\s*)?\d+$/i, "")
+            .trim();
+        const normalizedTopic = normalizeLectureText(topic);
+        if (topic && !/^(lecture|video|class)(\s+\d+)?$/.test(normalizedTopic) && normalizedTopic !== normalizeLectureText(lectureUnitLabel(unit))) return topic;
+    }
+    return "";
+}
+
+function lectureTopicKey(record = {}) {
+    const topic = lectureTopicLabel(record);
+    return topic ? `topic:${inferLectureUnit(record)}:${normalizeLectureText(topic).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}` : "";
 }
 
 function lectureUnitLabel(unit) {
@@ -2178,7 +2203,8 @@ async function loadLectures() {
                 subjectKey: subjectMeta.subjectKey,
                 chapter: lecture.chapter || "Lecture",
                 unit: inferLectureUnit(lecture),
-                unitLabel: lectureUnitLabel(inferLectureUnit(lecture)),
+                unitLabel: lecture.unitLabel || lecture.chapter || lectureUnitLabel(inferLectureUnit(lecture)),
+                topicKey: lectureTopicKey(lecture),
                 teacher: lecture.teacherName || lecture.teacher || lecture.uploadedByName || "Content Admin",
                 title: lecture.title || `${subjectMeta.subjectCode} ${subjectMeta.subject} Uploaded Lecture`,
                 description: lecture.description || `${subjectMeta.subjectCode} ${subjectMeta.subject} lecture uploaded by admin.`,
@@ -2201,6 +2227,7 @@ async function loadLectures() {
             source: "curated",
             subjectKey: subjectMeta.subjectKey,
             unit,
+            topicKey: lectureTopicKey(lecture),
             unitLabel: lecture.unit === "unassigned" && unit !== "unassigned"
                 ? lectureUnitLabel(unit)
                 : (lecture.unitLabel || lectureUnitLabel(unit)),
@@ -2295,12 +2322,19 @@ function fillLectureUnits() {
     const options = new Map();
     available.forEach((lecture) => {
         const id = lecture.unit || "unassigned";
-        const unitNumber = id.match(/^unit-(\d)$/)?.[1];
+        const unitNumber = id.match(/^unit-(\d{1,2})$/)?.[1];
         const label = unitNumber && subject === "all" ? `Unit ${unitNumber}` : (lecture.unitLabel || lectureUnitLabel(id));
         if (!options.has(id) || !unitNumber || subject !== "all") options.set(id, label);
+        if (lecture.topicKey) options.set(lecture.topicKey, `${unitNumber ? `Unit ${unitNumber} · ` : ""}${lectureTopicLabel(lecture)}`);
     });
+    if (subject !== "all") {
+        for (let unitNumber = 1; unitNumber <= 10; unitNumber += 1) {
+            const id = `unit-${unitNumber}`;
+            if (!options.has(id)) options.set(id, `Unit ${unitNumber}`);
+        }
+    }
     const ordered = [...options.entries()].sort(([idA, labelA], [idB, labelB]) => {
-        const order = (id) => id === "unassigned" ? 99 : Number(id.match(/^unit-(\d)$/)?.[1] || 50);
+        const order = (id) => id === "unassigned" ? 99 : Number(id.match(/^unit-(\d{1,2})$/)?.[1] || 50);
         return order(idA) - order(idB) || labelA.localeCompare(labelB);
     });
     select.innerHTML = `<option value="all">All Units / Topics</option>${ordered.map(([id, label]) => `<option value="${escapeLectureHtml(id)}">${escapeLectureHtml(label)}</option>`).join("")}`;
@@ -2450,7 +2484,7 @@ function renderLectureGrid() {
             semesterMatches(semester, lecture.semester) &&
             (subject === "all" || lecture.subjectKey === subject || lectureSubjectNameFromKey(lecture.subjectKey) === lectureSubjectNameFromKey(subject) || normalizeLectureText(`${lecture.subjectCode} ${lecture.subject}`) === normalizeLectureText(subject)) &&
             (sourceView === "all" || lecture.contentType === sourceView) &&
-            (unit === "all" || lecture.unit === unit || normalizeLectureUnit(lecture.chapter) === unit) &&
+            (unit === "all" || (unit.startsWith("topic:") ? lecture.topicKey === unit : lecture.unit === unit || normalizeLectureUnit(lecture.chapter) === unit)) &&
             (teacher === "all" || lecture.teacher === teacher) &&
             (!search || haystack.includes(search));
     });
@@ -2465,7 +2499,8 @@ function renderLectureGrid() {
     const visibleLectures = filteredLectures.slice(0, lectureVisibleCount);
     const grid = document.getElementById("lectureGrid");
     grid.classList.toggle("list-view", lectureView === "list");
-    grid.innerHTML = visibleLectures.map((lecture, index) => `
+    const selectedUnitLabel = document.getElementById("libraryUnit")?.selectedOptions?.[0]?.textContent || lectureUnitLabel(unit);
+    grid.innerHTML = visibleLectures.length ? visibleLectures.map((lecture, index) => `
         <article class="lecture-card ${index === selectedLectureIndex ? "active" : ""}" data-lecture-index="${index}">
             <div class="lecture-card-icon"><i class="fas fa-play"></i></div>
             <div>
@@ -2477,7 +2512,17 @@ function renderLectureGrid() {
                 ${lectureDownloadUrl(lecture) ? `<a class="video-btn secondary" href="${safeLectureUrl(lectureDownloadUrl(lecture))}" download><i class="fas fa-download"></i> Download video file</a>` : ""}
             </div>
         </article>
-    `).join("");
+    `).join("") : `
+        <article class="lecture-card lecture-empty-card">
+            <div class="lecture-card-icon"><i class="fas fa-book-open"></i></div>
+            <div>
+                <span class="video-badge">Course library</span>
+                <h3>No lecture for this selection yet</h3>
+                <p>${escapeLectureHtml(getBranchName(branch))} · ${semester === "all" ? "All semesters" : `Semester ${escapeLectureHtml(semester)}`} · ${subject === "all" ? "All subjects" : escapeLectureHtml(lectureSubjectNameFromKey(subject))}${unit === "all" ? "" : ` · ${escapeLectureHtml(selectedUnitLabel)}`}</p>
+                <p class="lecture-meta-line">Choose another unit or topic, or check back when a lecture has been added for this course.</p>
+            </div>
+        </article>
+    `;
 
     document.getElementById("lectureResultText").textContent = filteredLectures.length
         ? `${filteredLectures.length} playable lectures · ${filteredLectures.filter((lecture) => lecture.source === "curated").length} curated YouTube lessons`
