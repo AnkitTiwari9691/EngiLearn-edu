@@ -307,6 +307,8 @@ async function loadPublicContent() {
     if (lecturesResult.status === "fulfilled") {
         backendLectures = lecturesResult.value.lectures || [];
         localStorage.setItem("backend_lectures", JSON.stringify(backendLectures));
+        const lectureCount = document.getElementById("uploadedLectureCount");
+        if (lectureCount) lectureCount.textContent = backendLectures.length.toLocaleString();
     } else {
         backendLectures = [];
         localStorage.setItem("backend_lectures", "[]");
