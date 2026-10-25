@@ -1,0 +1,110 @@
+.stats .stat-card {
+    min-height: 190px;
+    overflow: hidden;
+    position: relative;
+    isolation: isolate;
+}
+
+.stats .stat-card::after {
+    background-image: radial-gradient(rgba(225, 29, 46, 0.1) 1px, transparent 1px);
+    background-position: right bottom;
+    background-size: 12px 12px;
+    content: "";
+    height: 70px;
+    opacity: 0.55;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 100px;
+    z-index: 0;
+}
+
+.stats .stat-card > .stat-kicker,
+.stats .stat-card > .stat-number,
+.stats .stat-card > h3,
+.stats .stat-card > .stat-detail {
+    position: relative;
+    z-index: 1;
+}
+
+.stats .stat-kicker {
+    color: #e11d2e;
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    margin: 0 3.25rem 0.7rem 0;
+}
+
+.stats .stat-icon {
+    align-items: center;
+    background: rgba(225, 29, 46, 0.08);
+    border: 1px solid rgba(225, 29, 46, 0.15);
+    border-radius: 12px;
+    color: #d7192d;
+    display: inline-flex;
+    height: 38px;
+    justify-content: center;
+    position: absolute;
+    right: 1.2rem;
+    top: 1.1rem;
+    width: 38px;
+}
+
+.stats .stat-number {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.045em;
+}
+
+.stats .stat-card h3 {
+    margin: 0.45rem 0 0;
+}
+
+.stats .stat-detail {
+    color: #6b7280;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    margin: 0.55rem 0 0;
+    max-width: 28ch;
+}
+
+.stats .stat-card:first-child .stat-kicker {
+    color: #ff6874;
+}
+
+.stats .stat-card:first-child .stat-icon {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+.stats .stat-card:first-child .stat-detail {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+@media (max-width: 760px) {
+    .stats .stat-card {
+        min-height: 154px;
+        padding: 1rem;
+    }
+
+    .stats .stat-icon {
+        right: 0.8rem;
+        top: 0.8rem;
+    }
+
+    .stats .stat-kicker {
+        font-size: 0.58rem;
+    }
+
+    .stats .stat-detail {
+        font-size: 0.7rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stats .stat-card {
+        transition: none;
+    }
+}
