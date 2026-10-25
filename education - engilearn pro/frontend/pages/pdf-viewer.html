@@ -1,6 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script>
+        if (window.location.protocol === "file:") {
+            const params = new URLSearchParams(window.location.search);
+            const localFile = params.get("file") || "";
+            if (/^file:/i.test(localFile)) {
+                try {
+                    const localPath = new URL(localFile).pathname;
+                    const hostedPath = localPath.match(/\/(?:pyq-files|uploads)\/.*$/i)?.[0];
+                    if (hostedPath) params.set("file", `https://www.engilearn-edu.online${hostedPath}`);
+                } catch (error) {
+                    params.delete("file");
+                }
+            }
+            const target = new URL("https://www.engilearn-edu.online/pages/pdf-viewer.html");
+            target.search = params.toString();
+            target.hash = window.location.hash;
+            window.location.replace(target.href);
+        }
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="View RGPV PYQ papers inside EngiLearn.">
@@ -105,6 +124,8 @@
         .pdf-frame-wrap {
             position: relative;
             min-height: calc(100vh - 250px);
+    overflow: auto;
+    padding: 20px;
             background: #f2f4f7;
         }
 
@@ -112,13 +133,41 @@
             background: #050505;
         }
 
-        .pdf-frame {
-            display: block;
-            width: 100%;
-            height: calc(100vh - 250px);
-            min-height: 680px;
-            border: 0;
-            background: #fff;
+.pdf-reader-toolbar {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(100, 116, 139, 0.2);
+    background: var(--card, #fff);
+}
+
+.pdf-reader-toolbar[hidden] {
+    display: none;
+}
+
+.pdf-reader-toolbar .lms-btn {
+    min-height: 38px;
+    padding: 0 13px;
+}
+
+.pdf-page-count {
+    min-width: 88px;
+    color: var(--text, #111827);
+    font-weight: 700;
+    text-align: center;
+}
+
+.pdf-page-canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    background: #fff;
+    box-shadow: 0 8px 32px rgba(15, 23, 42, 0.2);
         }
 
         .pdf-viewer-state {
@@ -161,9 +210,8 @@
                 white-space: normal;
             }
 
-            .pdf-frame {
-                height: calc(100vh - 300px);
-                min-height: 520px;
+    .pdf-frame-wrap {
+        padding: 10px;
             }
         }
 
@@ -199,12 +247,7 @@
         .pdf-frame-wrap {
             flex: 1 1 auto;
             min-height: 0;
-            overflow: hidden;
-        }
-
-        .pdf-frame {
-            height: 100%;
-            min-height: 0;
+            overflow: auto;
         }
 
         @media (max-width: 720px) {
@@ -213,10 +256,6 @@
                 margin: 88px auto 8px;
             }
 
-            .pdf-frame {
-                height: 100%;
-                min-height: 0;
-            }
         }
     </style>
   <link rel="stylesheet" href="../assets/css/seo-enhancements.css?v=1">
@@ -256,90 +295,21 @@
                     <a class="lms-btn" href="pyq.html" id="pdfLibraryBtn"><i class="fas fa-table-list"></i> PYQ Library</a>
                 </div>
             </div>
-            <div class="pdf-frame-wrap" id="pdfFrameWrap"></div>
+            <div class="pdf-reader-toolbar" id="pdfReaderToolbar" hidden>
+                <button class="lms-btn secondary" id="pdfPrevPage" type="button" aria-label="Previous page"><i class="fas fa-chevron-left"></i> Previous</button>
+                <span class="pdf-page-count" id="pdfPageCount" aria-live="polite">0 of 0</span>
+                <button class="lms-btn secondary" id="pdfNextPage" type="button" aria-label="Next page">Next <i class="fas fa-chevron-right"></i></button>
+                <button class="lms-btn secondary" id="pdfZoomOut" type="button" aria-label="Zoom out"><i class="fas fa-minus"></i></button>
+                <button class="lms-btn secondary" id="pdfFitPage" type="button">Fit width</button>
+                <button class="lms-btn secondary" id="pdfZoomIn" type="button" aria-label="Zoom in"><i class="fas fa-plus"></i></button>
+            </div>
+            <div class="pdf-frame-wrap" id="pdfFrameWrap" aria-live="polite"></div>
         </section>
     </main>
 
     <script src="../assets/js/api.js?v=53"></script>
     <script src="../assets/js/theme-engine.js?v=8"></script>
-    <script>
-        (function initPdfViewer() {
-            const params = new URLSearchParams(window.location.search);
-            const file = params.get("file") || "";
-            const title = params.get("title") || "PYQ Paper";
-            const titleNode = document.getElementById("pdfViewerTitle");
-            const frameWrap = document.getElementById("pdfFrameWrap");
-            const backButton = document.getElementById("pdfBackBtn");
-
-            titleNode.textContent = title;
-            document.title = `${title} | EngiLearn`;
-            backButton.addEventListener("click", () => {
-                if (history.length > 1) history.back();
-                else window.location.href = "pyq.html";
-            });
-
-            const lookupPyqApiUrl = async (url) => {
-                try {
-                    const response = await fetch("../assets/data/pyq-index.json?v=viewer-fallback", { cache: "force-cache" });
-                    if (!response.ok) return "";
-                    const records = await response.json();
-                    const wantedPath = url.pathname.toLowerCase();
-                    const wantedSource = `${url.origin}${url.pathname}`.toLowerCase();
-                    const match = Array.isArray(records) ? records.find((item) => {
-                        return [item.url, item.fileUrl, item.filePath, item.downloadUrl, item.sourceUrl, item.remoteUrl]
-                            .some((value) => {
-                                const candidate = String(value || "").trim();
-                                if (!candidate) return false;
-                                try {
-                                    const parsed = new URL(candidate, window.location.origin);
-                                    return `${parsed.origin}${parsed.pathname}`.toLowerCase() === wantedSource
-                                        || (parsed.origin === window.location.origin && parsed.pathname.toLowerCase() === wantedPath);
-                                } catch (error) {
-                                    return false;
-                                }
-                            });
-                    }) : null;
-                    return match?.id
-                        ? `${window.location.origin}/api/pyq/${encodeURIComponent(match.id)}/download`
-                        : "";
-                } catch (error) {
-                    return "";
-                }
-            };
-
-            const resolveAllowedFile = async () => {
-                if (!file) return "";
-                try {
-                    const url = new URL(file, window.location.href);
-                    const path = url.pathname;
-                    if (/^\/pyq-files\//i.test(path) || url.origin !== window.location.origin) {
-                        const pyqApiUrl = await lookupPyqApiUrl(url);
-                        if (pyqApiUrl) return pyqApiUrl;
-                    }
-                    const localHost = ["localhost", "127.0.0.1", "::1"].includes(url.hostname);
-                    const sameOrigin = url.origin === window.location.origin;
-                    const allowedHost = sameOrigin || localHost;
-                    const allowedPath = /^\/(?:pyq-files|uploads)\//i.test(path) || /^\/api\/pyq\/[^/]+\/download/i.test(path);
-                    return allowedHost && allowedPath ? url.href : "";
-                } catch (error) {
-                    return "";
-                }
-            };
-
-            frameWrap.innerHTML = `<div class="pdf-viewer-state"><div><i class="fas fa-spinner fa-spin"></i><h2>Opening paper...</h2><p>Please wait while EngiLearn prepares the PYQ viewer.</p></div></div>`;
-            resolveAllowedFile().then((allowedFile) => {
-                if (!allowedFile) {
-                    frameWrap.innerHTML = `<div class="pdf-viewer-state"><div><i class="fas fa-triangle-exclamation"></i><h2>Paper cannot be opened here</h2><p>Admin can upload this paper for direct in-website access.</p></div></div>`;
-                    return;
-                }
-                const frame = document.createElement("iframe");
-                frame.className = "pdf-frame";
-                frame.src = allowedFile;
-                frame.title = title;
-                frameWrap.replaceChildren(frame);
-            });
-        })();
-    </script>
+    <script type="module" src="../assets/js/pdf-viewer-page.js?v=1-pdf-links-disabled"></script>
   <script src="../assets/js/seo-enhancements.js?v=2" defer></script>
 </body>
 </html>

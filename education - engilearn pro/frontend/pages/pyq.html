@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script>
+        if (window.location.protocol === "file:") {
+            const target = new URL("https://www.engilearn-edu.online/pages/pyq.html");
+            target.search = window.location.search;
+            target.hash = window.location.hash;
+            window.location.replace(target.href);
+        }
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Browse RGPV PYQ by branch, semester, subject code, subject, and year inside EngiLearn.">
