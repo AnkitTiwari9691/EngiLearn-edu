@@ -582,21 +582,9 @@ function renderSubjects(branch) {
     `).join("") : emptyState("No subjects match this filter.");
 }
 
-function suggestedVideos(branch) {
-    return Object.values(semesterSubjectMap(branch)).flat().slice(0, 6).map((subject, index) => ({
-        title: `${subject} complete lecture`,
-        subject,
-        semester: String((index % 8) + 1),
-        teacherName: "YouTube Faculty",
-        description: `${branch[2]} ${subject} exam-focused lecture playlist.`,
-        videoUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(`${branch[2]} ${subject} RGPV lecture`)}`
-    }));
-}
-
 function filteredVideos(branch) {
     const filters = currentFilters();
-    const uploaded = branchLectures.filter((item) => itemMatchesBranch(item, branch));
-    return (uploaded.length ? uploaded : suggestedVideos(branch)).filter((item) => {
+    return branchLectures.filter((item) => itemMatchesBranch(item, branch)).filter((item) => {
         const haystack = normalizeBranchText(`${item.title} ${item.subject} ${item.semester} ${item.teacherName} ${item.description}`);
         return (filters.semester === "all" || String(item.semester || "").includes(filters.semester)) &&
             (filters.subject === "all" || normalizeBranchText(item.subject).includes(normalizeBranchText(filters.subject))) &&
@@ -619,7 +607,7 @@ function renderVideos(branch) {
             <p>${escapeBranchHtml(video.description || "Branch lecture available for study.")}</p>
             <a class="pyq-btn secondary" href="${buildBranchVideoUrl(branch, video)}"><i class="fas fa-play-circle"></i> Watch</a>
         </article>
-    `).join("") : emptyState("No videos match this filter.");
+    `).join("") : emptyState("No uploaded lectures match these filters yet.");
 }
 
 function filteredNotes(branch) {

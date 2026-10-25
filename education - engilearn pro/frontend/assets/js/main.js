@@ -80,7 +80,6 @@ const branches = [
     ["marine", "#28 MARINE", "Marine Engineering", "fas fa-ship", "linear-gradient(135deg, #0077be, #00b4d8)", ["Sem 1-2: BT-101, BT-102, BT-201, BT-202", "Sem 3-4: BT-301, MR-302, BT-401, MR-402", "Sem 5-6: MR-501, MR-502, MR-601, MR-602", "Sem 7-8: MR-701, MR-702, MR-801, MR-802"]]
 ];
 
-const pyqBase = "https://www.rgpvonline.com/btech";
 const PYQ_PAGE_SIZE = 8;
 const PUBLIC_CONTENT_TIMEOUT_MS = 3500;
 
@@ -128,8 +127,6 @@ function loadStaticPyqContent() {
 }
 
 let pyqVisibleCount = PYQ_PAGE_SIZE;
-let pyqRepeatUnit = "all";
-let pyqRepeatSort = "priority";
 let pyqExportRecords = [];
 let publicContentLoading = false;
 let publicContentReady = false;
@@ -2827,15 +2824,6 @@ function getBranchSubjects(branchId) {
     return engiCodedSubjectMap({ ...firstYear, ...branchSyllabus });
 }
 
-function getPyqBranchSlug(branchId) {
-    return {
-        mech: "me",
-        civil: "ce",
-        eee: "ee",
-        ece: "ec"
-    }[branchId] || branchId;
-}
-
 function getPyqSemesters(subjectGroups, selectedSemester) {
     if (selectedSemester !== "all") {
         return subjectGroups[selectedSemester] ? [selectedSemester] : [];
@@ -2915,18 +2903,6 @@ function fillPyqSubjects() {
     subjectSelect.value = options.includes(previous) ? previous : "all";
 }
 
-function buildPyqLinks(branchId, branchTitle, semester, subject, year) {
-    const slug = getPyqBranchSlug(branchId);
-    const branchUrl = `${pyqBase}-${slug}-question-papers.html`;
-    const yearText = year === "all" ? "previous year" : year;
-    const query = `RGPV ${branchTitle} semester ${semester} ${subject} ${yearText} question paper pdf download`;
-
-    return {
-        source: branchUrl,
-        download: `https://www.google.com/search?q=${encodeURIComponent(query)}`
-    };
-}
-
 function buildPyqLibraryUrl({ branch = "all", semester = "all", subject = "all", year = "all" } = {}) {
     const params = new URLSearchParams({ branch, semester, subject, year });
     return `pages/pyq.html?${params.toString()}`;
@@ -2948,9 +2924,15 @@ function getBackendPyqPapers() {
             session: item.session || "",
             topic: item.topic || "Uploaded by Content Admin",
             uploadedBy: item.importedBy || item.createdBy || "Content Admin",
-            url: item.fileUrl || item.filePath || item.url || "#",
+            url: item.fileUrl || item.filePath || item.url || "",
             tags: item.tags || []
-        }));
+        }))
+        .filter((paper) => {
+            const url = String(paper.url || "").trim();
+            return /^https?:\/\//i.test(url)
+                || /^\/?(?:uploads|pyq-files)\//i.test(url)
+                || (paper.id && /^\/api\/pyq\//i.test(url));
+        });
 }
 
 function backendPyqMatchesBranch(paper, selectedBranch) {
@@ -3099,12 +3081,11 @@ function pyqRepeatedQuestionBank(subject) {
     ];
 }
 
-function buildHomepageRepeatedQuestions(records, selectedBranch, semester, subject) {
+function buildHomepagePracticePrompts(records, selectedBranch, semester, subject) {
     const groups = new Map();
     records.forEach((record) => {
         const sem = String(record.semester || "").replace(/^Sem\s*/i, "") || "All";
         const recordSubject = String(record.subject || record.title || "General").trim();
-        const branch = String(record.branch || "All Branches").trim();
         if (semester !== "all" && sem !== semester) return;
         if (subject !== "all" && recordSubject !== subject) return;
         if (selectedBranch !== "all") {
@@ -3115,41 +3096,18 @@ function buildHomepageRepeatedQuestions(records, selectedBranch, semester, subje
             if (!branchMatch) return;
         }
         const key = `${sem}|${recordSubject}`;
-        if (!groups.has(key)) groups.set(key, { semester: sem, subject: recordSubject, branches: new Set(), years: new Set(), count: 0 });
-        const group = groups.get(key);
-        group.count += 1;
-        group.branches.add(branch);
-        if (record.year) group.years.add(String(record.year).replace(/[^\d]/g, ""));
+        if (!groups.has(key)) groups.set(key, { subject: recordSubject });
     });
 
-    const items = [...groups.values()].flatMap((group) => pyqRepeatedQuestionBank(group.subject).map((question, index) => {
-        const unit = index + 1;
-        const asked = Math.max(1, Math.round(group.count * (1 - index * 0.07)));
-        const newest = [...group.years].filter(Boolean).sort((a, b) => Number(b) - Number(a))[0] || "All";
-        return {
-            question,
-            unit,
-            asked,
-            subject: group.subject,
-            semester: group.semester,
-            branch: group.branches.size > 1 ? "All Branches" : [...group.branches][0],
-            newest,
-            score: asked * 10 + Number(newest === "All" ? 0 : newest) - index
-        };
-    })).filter((item) => pyqRepeatUnit === "all" || String(item.unit) === pyqRepeatUnit);
-
-    items.sort((a, b) => {
-        if (pyqRepeatSort === "papers") return b.asked - a.asked || b.score - a.score;
-        if (pyqRepeatSort === "recent") return Number(b.newest || 0) - Number(a.newest || 0) || b.score - a.score;
-        return b.score - a.score;
-    });
-    return items.slice(0, 6);
+    return [...groups.values()]
+        .flatMap((group) => pyqRepeatedQuestionBank(group.subject).map((question) => ({ question, subject: group.subject })))
+        .slice(0, 6);
 }
 
 function buildHomepageRepeatedQuestionCard(records, selectedBranch, semester, subject) {
     const params = new URLSearchParams({ branch: selectedBranch, semester, subject });
     const url = `pages/repeated-questions.html?${params.toString()}`;
-    const questions = buildHomepageRepeatedQuestions(records, selectedBranch, semester, subject).slice(0, 3);
+    const questions = buildHomepagePracticePrompts(records, selectedBranch, semester, subject).slice(0, 3);
     const selectedBranchName = selectedBranch === "all" ? "All Branches" : (branches.find(([id]) => id === selectedBranch)?.[2] || selectedBranch.toUpperCase());
     const selectedSemester = semester === "all" ? "All Semesters" : `Semester ${semester}`;
     const selectedSubject = subject === "all" ? "All Subjects" : subject;
@@ -3159,31 +3117,23 @@ function buildHomepageRepeatedQuestionCard(records, selectedBranch, semester, su
                 <span class="pyq-repeat-mini-icon"><i class="fas fa-bullseye"></i></span>
                 <div>
                     <span class="pyq-kicker">Exam Focus</span>
-                    <h3>Most Repeated Questions</h3>
-                    <p>Unit-wise important questions from saved PYQ papers.</p>
+                    <h3>Practice Prompts</h3>
+                    <p>Suggested questions to help you revise this subject. These are not extracted from uploaded papers.</p>
                 </div>
             </div>
             <div class="pyq-repeat-cta-stats">
                 <span><strong>${escapeHtml(selectedBranchName)}</strong>Branch</span>
                 <span><strong>${escapeHtml(selectedSemester)}</strong>Semester</span>
-                <span><strong>${questions.length || records.length}</strong>Priorities</span>
+                <span><strong>${questions.length}</strong>Prompts</span>
             </div>
             <div class="pyq-repeat-cta-list">
-                ${(questions.length ? questions : [{ question: `Open full repeated-question flow for ${selectedSubject}.`, asked: records.length || 0, unit: "All" }]).map((item) => `
-                    <span><i class="fas fa-star"></i><strong>${escapeHtml(item.question)}</strong><small>Unit ${escapeHtml(item.unit)} - ${escapeHtml(item.asked)} papers</small></span>
+                ${(questions.length ? questions : [{ question: `Browse available practice questions for ${selectedSubject}.` }]).map((item) => `
+                    <span><i class="fas fa-lightbulb"></i><strong>${escapeHtml(item.question)}</strong><small>Suggested practice prompt</small></span>
                 `).join("")}
             </div>
-            <a class="pyq-btn pyq-repeat-all-btn" href="${escapeHtml(url)}" aria-label="Open all most repeated questions page"><i class="fas fa-bullseye"></i> Get All Repeated Questions</a>
+            <a class="pyq-btn pyq-repeat-all-btn" href="${escapeHtml(url)}" aria-label="Browse question practice"><i class="fas fa-arrow-right"></i> Browse Question Practice</a>
         </article>
     `;
-}
-
-function getRepeatedQuestionCardIndex(grid, cardCount) {
-    const columns = getComputedStyle(grid).gridTemplateColumns
-        .split(" ")
-        .filter(Boolean).length || 1;
-    const secondRowSecondSlot = columns > 1 ? columns + 1 : 1;
-    return Math.min(cardCount, secondRowSecondSlot);
 }
 
 function renderPyq() {
@@ -3199,60 +3149,6 @@ function renderPyq() {
     const subject = document.getElementById("pyqSubject")?.value || "all";
     const year = document.getElementById("pyqYear")?.value || "all";
     const yearLabel = year === "all" ? "All Years" : year;
-    const filtered = getPyqBranchMatches(selectedBranch);
-    const catalogRecords = [];
-    const catalogCards = filtered.flatMap(([id, rank, title, icon, bg], branchIndex) => {
-        const subjectGroups = getBranchSubjects(id);
-        const semesters = getPyqSemesters(subjectGroups, semester);
-
-        return semesters.flatMap((sem) => {
-            const subjects = (subjectGroups[sem] || []).filter((item) => subject === "all" || item === subject);
-
-            return subjects.map((paperSubject, subjectIndex) => {
-                const paperCount = Math.max(8, 72 - branchIndex * 2 - subjectIndex);
-                const links = buildPyqLinks(id, title, sem, paperSubject, year);
-                catalogRecords.push({
-                    branch: title,
-                    semester: `Sem ${sem}`,
-                    subject: paperSubject,
-                    year: yearLabel,
-                    viewUrl: links.source,
-                    downloadUrl: links.download
-                });
-
-                return `
-            <article class="pyq-card pyq-paper-card fade-in" data-branch="${escapeHtml(id)}">
-                <div class="pyq-paper-top">
-                    <div class="pyq-image" style="background:${escapeHtml(bg)}">
-                        <i class="${escapeHtml(icon)}"></i>
-                    </div>
-                    <div>
-                        <span class="pyq-badge">${escapeHtml(rank)} â€¢ Sem ${escapeHtml(sem)}</span>
-                        <h4>${escapeHtml(paperSubject)}</h4>
-                        <p class="pyq-sems">${escapeHtml(title)} â€¢ ${escapeHtml(yearLabel)}</p>
-                    </div>
-                </div>
-                <div class="pyq-subjects">RGPV ${escapeHtml(title)} Sem ${escapeHtml(sem)} previous year papers and solution references.</div>
-                <div class="pyq-score-row">
-                    <span><strong>${paperCount}+</strong> papers</span>
-                    <span><strong>PDF</strong> ready</span>
-                    <span><strong>RGPV</strong> source</span>
-                </div>
-                <div class="pyq-meta-list">
-                    <span><i class="fas fa-building-columns"></i> ${escapeHtml(title)}</span>
-                    <span><i class="fas fa-layer-group"></i> Semester ${escapeHtml(sem)}</span>
-                    <span><i class="fas fa-calendar"></i> ${escapeHtml(yearLabel)}</span>
-                </div>
-                <div class="pyq-actions">
-                    <a href="${escapeHtml(buildPyqLibraryUrl({ branch: id, semester: sem, subject: paperSubject, year }))}" target="_blank" rel="noopener noreferrer" class="pyq-btn"><i class="fas fa-eye"></i> Open</a>
-                    <a href="${escapeHtml(buildPyqLibraryUrl({ branch: id, semester: sem, subject: paperSubject, year }))}" target="_blank" rel="noopener noreferrer" class="pyq-btn secondary"><i class="fas fa-table-list"></i> Library</a>
-                </div>
-            </article>
-        `;
-            });
-        });
-    });
-
     const backendRecords = [];
     const backendPapers = getBackendPyqPapers();
     const backendCards = backendPapers
@@ -3306,9 +3202,8 @@ function renderPyq() {
         `;
         });
 
-    const usingBackendUploads = backendCards.length > 0;
-    const allCards = usingBackendUploads ? backendCards : catalogCards;
-    pyqExportRecords = usingBackendUploads ? backendRecords : catalogRecords;
+    const allCards = backendCards;
+    pyqExportRecords = backendRecords;
     if (!allCards.length) {
         grid.innerHTML = `<div class="lms-empty">No PYQ papers match these filters.</div>`;
         if (resultCount) resultCount.textContent = "No PYQ records found";
@@ -3324,16 +3219,6 @@ function renderPyq() {
     cardsWithRepeated.push(repeatedCard);
 
     grid.innerHTML = cardsWithRepeated.join("") || repeatedCard;
-    const repeatBranch = grid.querySelector('[data-repeat-control="branch"]');
-    const repeatSemester = grid.querySelector('[data-repeat-control="semester"]');
-    const repeatSubject = grid.querySelector('[data-repeat-control="subject"]');
-    const repeatUnit = grid.querySelector('[data-repeat-control="unit"]');
-    const repeatSort = grid.querySelector('[data-repeat-control="sort"]');
-    if (repeatBranch) repeatBranch.value = selectedBranch;
-    if (repeatSemester) repeatSemester.value = semester;
-    if (repeatSubject) repeatSubject.value = subject;
-    if (repeatUnit) repeatUnit.value = pyqRepeatUnit;
-    if (repeatSort) repeatSort.value = pyqRepeatSort;
 
     if (resultCount) {
         const shown = Math.min(pyqVisibleCount, allCards.length);
@@ -3397,32 +3282,6 @@ function initPyqFilters() {
 
         if (event.target?.id !== "pyqLoadMore") return;
         pyqVisibleCount += PYQ_PAGE_SIZE;
-        renderPyq();
-    });
-    document.addEventListener("change", (event) => {
-        const control = event.target?.closest?.(".pyq-repeat-control");
-        if (!control) return;
-        const type = control.dataset.repeatControl;
-        if (type === "unit") {
-            pyqRepeatUnit = control.value;
-            renderPyq();
-            return;
-        }
-        if (type === "sort") {
-            pyqRepeatSort = control.value;
-            renderPyq();
-            return;
-        }
-        if (type === "branch") {
-            document.getElementById("pyqBranch").value = control.value;
-            fillPyqSubjects();
-        }
-        if (type === "semester") {
-            document.getElementById("pyqSemester").value = control.value;
-            fillPyqSubjects();
-        }
-        if (type === "subject") document.getElementById("pyqSubject").value = control.value;
-        pyqVisibleCount = PYQ_PAGE_SIZE;
         renderPyq();
     });
 }
