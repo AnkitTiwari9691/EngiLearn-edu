@@ -631,6 +631,21 @@ function uploadedBranchPyq(branch) {
     });
 }
 
+function branchPyqAssetUrl(item) {
+    if (item?.id) {
+        return `${window.location.origin}/api/pyq/${encodeURIComponent(item.id)}/download`;
+    }
+    const value = String(item?.fileUrl || item?.filePath || item?.url || "").trim();
+    if (!value || value === "#") return "";
+    try {
+        const url = new URL(value, window.location.origin);
+        const allowedPath = /^\/(?:pyq-files|uploads)\//i.test(url.pathname);
+        return url.origin === window.location.origin && allowedPath ? url.href : "";
+    } catch (error) {
+        return "";
+    }
+}
+
 function renderBranchPyq(branch) {
     const grid = document.getElementById("branchPyqGrid");
     if (!grid) return;
@@ -649,9 +664,8 @@ function renderBranchPyq(branch) {
     if (uploaded.length) {
         grid.innerHTML = uploaded.map((item) => {
             const fallbackUrl = buildBranchPyqUrl(branch, item.semester || filters.semester, item.subject || filters.subject);
-            const fileUrl = safeBranchUrl(item.fileUrl || item.url);
-            const sourceUrl = fileUrl === "#" ? fallbackUrl : item.fileUrl || item.url;
-            const openUrl = window.EngiLearnPDF?.toViewerUrl(sourceUrl, item.title || "PYQ Paper") || sourceUrl;
+            const sourceUrl = branchPyqAssetUrl(item);
+            const openUrl = sourceUrl ? (window.EngiLearnPDF?.toViewerUrl(sourceUrl, item.title || "PYQ Paper") || sourceUrl) : "";
             return `
         <article class="branch-resource-card branch-pyq-card">
             <div class="branch-resource-icon"><i class="fas fa-file-pdf"></i></div>
@@ -659,7 +673,7 @@ function renderBranchPyq(branch) {
             <h3>${escapeBranchHtml(item.title || "Previous Year Question Paper")}</h3>
             <p>${escapeBranchHtml(item.description || "Content Admin uploaded PYQ PDF for this branch.")}</p>
             <div class="branch-resource-actions">
-                <a class="pyq-btn secondary" href="${escapeBranchHtml(openUrl)}"><i class="fas fa-file-pdf"></i> Open PDF</a>
+                ${openUrl ? `<a class="pyq-btn secondary" href="${escapeBranchHtml(openUrl)}"><i class="fas fa-file-pdf"></i> Open PDF</a>` : ""}
                 <a class="pyq-btn ghost" href="${fallbackUrl}"><i class="fas fa-table-list"></i> Library</a>
             </div>
         </article>`;

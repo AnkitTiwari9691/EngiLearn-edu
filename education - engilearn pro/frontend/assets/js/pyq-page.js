@@ -1775,16 +1775,16 @@ function resolvePyqLocalAssetUrl(record) {
 }
 
 function resolvePyqViewerUrl(record) {
+    if (record?.id) return `${window.location.origin}/api/pyq/${encodeURIComponent(record.id)}/download`;
     const localAssetUrl = resolvePyqLocalAssetUrl(record);
     if (localAssetUrl) return localAssetUrl;
-    if (record?.id) return `${window.location.origin}/api/pyq/${encodeURIComponent(record.id)}/download`;
     return "";
 }
 
 function resolvePyqDownloadUrl(record) {
+    if (record?.id) return `${window.location.origin}/api/pyq/${encodeURIComponent(record.id)}/download?download=1`;
     const localAssetUrl = resolvePyqLocalAssetUrl(record);
     if (localAssetUrl) return `${localAssetUrl}${localAssetUrl.includes("?") ? "&" : "?"}download=1`;
-    if (record?.id) return `${window.location.origin}/api/pyq/${encodeURIComponent(record.id)}/download?download=1`;
     return "";
 }
 

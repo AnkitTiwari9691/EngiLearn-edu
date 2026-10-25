@@ -278,25 +278,30 @@
                 else window.location.href = "pyq.html";
             });
 
-            const isHostedPyqDeploy = () => {
-                const host = String(window.location.hostname || "").toLowerCase();
-                return host.endsWith(".vercel.app") || host.includes("devtunnels.ms");
-            };
-
-            const lookupHostedPyqFile = async (url) => {
-                if (!isHostedPyqDeploy() || !/^\/pyq-files\//i.test(url.pathname)) return "";
+            const lookupPyqApiUrl = async (url) => {
                 try {
                     const response = await fetch("../assets/data/pyq-index.json?v=viewer-fallback", { cache: "force-cache" });
                     if (!response.ok) return "";
                     const records = await response.json();
-                    const wanted = url.pathname.replace(/^\//, "").toLowerCase();
+                    const wantedPath = url.pathname.toLowerCase();
+                    const wantedSource = `${url.origin}${url.pathname}`.toLowerCase();
                     const match = Array.isArray(records) ? records.find((item) => {
-                        return [item.url, item.fileUrl, item.filePath]
-                            .map((value) => String(value || "").replace(/^\//, "").toLowerCase())
-                            .includes(wanted);
+                        return [item.url, item.fileUrl, item.filePath, item.downloadUrl, item.sourceUrl, item.remoteUrl]
+                            .some((value) => {
+                                const candidate = String(value || "").trim();
+                                if (!candidate) return false;
+                                try {
+                                    const parsed = new URL(candidate, window.location.origin);
+                                    return `${parsed.origin}${parsed.pathname}`.toLowerCase() === wantedSource
+                                        || (parsed.origin === window.location.origin && parsed.pathname.toLowerCase() === wantedPath);
+                                } catch (error) {
+                                    return false;
+                                }
+                            });
                     }) : null;
-                    const hostedUrl = String(match?.downloadUrl || match?.sourceUrl || match?.remoteUrl || "").trim();
-                    return /^https?:\/\//i.test(hostedUrl) ? hostedUrl : "";
+                    return match?.id
+                        ? `${window.location.origin}/api/pyq/${encodeURIComponent(match.id)}/download`
+                        : "";
                 } catch (error) {
                     return "";
                 }
@@ -307,13 +312,13 @@
                 try {
                     const url = new URL(file, window.location.href);
                     const path = url.pathname;
-                    if (/^https?:\/\/www\.rgpvonline\.com\//i.test(url.href)) return url.href;
-                    const hostedPyqUrl = await lookupHostedPyqFile(url);
-                    if (hostedPyqUrl) return hostedPyqUrl;
+                    if (/^\/pyq-files\//i.test(path) || url.origin !== window.location.origin) {
+                        const pyqApiUrl = await lookupPyqApiUrl(url);
+                        if (pyqApiUrl) return pyqApiUrl;
+                    }
                     const localHost = ["localhost", "127.0.0.1", "::1"].includes(url.hostname);
                     const sameOrigin = url.origin === window.location.origin;
-                    const devTunnel = /\.devtunnels\.ms$/i.test(url.hostname);
-                    const allowedHost = sameOrigin || localHost || devTunnel;
+                    const allowedHost = sameOrigin || localHost;
                     const allowedPath = /^\/(?:pyq-files|uploads)\//i.test(path) || /^\/api\/pyq\/[^/]+\/download/i.test(path);
                     return allowedHost && allowedPath ? url.href : "";
                 } catch (error) {

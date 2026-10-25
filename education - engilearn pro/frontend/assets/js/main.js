@@ -483,12 +483,7 @@ function safeExternalUrl(value) {
     return "#";
 }
 
-function isHostedPyqDeploy() {
-    const host = String(window.location.hostname || "").toLowerCase();
-    return host.endsWith(".vercel.app") || host.includes("devtunnels.ms");
-}
-
-function resolvePyqAssetUrl(value, record = null) {
+function resolvePyqAssetUrl(value) {
     const url = String(value || "").trim();
 
     if (!/^\/?(uploads|pyq-files)\//i.test(url)) return url;
@@ -504,19 +499,17 @@ function isLocalPyqAssetUrl(value) {
 }
 
 function resolvePyqViewerUrl(id, fallbackUrl) {
+    if (id) return `${window.location.origin}/api/pyq/${encodeURIComponent(id)}/download`;
     const directUrl = resolvePyqAssetUrl(fallbackUrl);
     if (isLocalPyqAssetUrl(fallbackUrl) || isLocalPyqAssetUrl(directUrl)) return directUrl;
-    if (id) return `${window.location.origin}/api/pyq/${encodeURIComponent(id)}/download`;
-    const record = staticPyqContent.find((item) => String(item.id) === String(id));
-    return resolvePyqAssetUrl(fallbackUrl, record);
+    return "";
 }
 
 function resolvePyqDownloadUrl(id, fallbackUrl) {
+    if (id) return `${window.location.origin}/api/pyq/${encodeURIComponent(id)}/download?download=1`;
     const directUrl = resolvePyqAssetUrl(fallbackUrl);
     if (isLocalPyqAssetUrl(fallbackUrl) || isLocalPyqAssetUrl(directUrl)) return directUrl;
-    if (id) return `${window.location.origin}/api/pyq/${encodeURIComponent(id)}/download?download=1`;
-    const record = staticPyqContent.find((item) => String(item.id) === String(id));
-    return resolvePyqAssetUrl(fallbackUrl, record);
+    return "";
 }
 
 function debounce(callback, delay = 120) {
@@ -2929,9 +2922,9 @@ function getBackendPyqPapers() {
         }))
         .filter((paper) => {
             const url = String(paper.url || "").trim();
-            return /^https?:\/\//i.test(url)
-                || /^\/?(?:uploads|pyq-files)\//i.test(url)
-                || (paper.id && /^\/api\/pyq\//i.test(url));
+            const hasSameSiteFile = /^\/?(?:uploads|pyq-files)\//i.test(url)
+                || /^\/api\/pyq\//i.test(url);
+            return hasSameSiteFile || (Boolean(paper.id) && /^https?:\/\//i.test(url));
         });
 }
 
