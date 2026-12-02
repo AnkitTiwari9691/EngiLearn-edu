@@ -4,9 +4,38 @@
   "compatibility_date": "2026-12-02",
   "assets": {
     "directory": "./frontend",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/admin",
+      "/dashboard",
+      "/forgot-password",
+      "/login",
+      "/login-otp",
+      "/otp-verification",
+      "/payment-test-report",
+      "/reset-password",
+      "/signup",
+      "/verify-otp",
+      "/pages/about",
+      "/pages/admin",
+      "/pages/assignments",
+      "/pages/branch",
+      "/pages/contact",
+      "/pages/courses",
+      "/pages/dashboard",
+      "/pages/lecture",
+      "/pages/notifications",
+      "/pages/profile",
+      "/pages/pyq",
+      "/pages/repeated-questions",
+      "/pages/subscriber-videos",
+      "/pages/teacher"
+    ]
   },
   "observability": {
-    "enabled": true
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
   }
 }
