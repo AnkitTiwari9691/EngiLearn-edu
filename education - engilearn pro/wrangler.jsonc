@@ -1,0 +1,12 @@
+{
+  "name": "engilearn-edu",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-02",
+  "assets": {
+    "directory": "./frontend",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
