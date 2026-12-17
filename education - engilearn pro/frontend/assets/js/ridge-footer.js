@@ -17,12 +17,14 @@
     let width = 0, height = 0, frame = 0, lastDraw = 0;
     const resize = () => {
         const bounds = canvas.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         width = Math.max(1, Math.ceil(bounds.width / 2));
         height = Math.max(1, Math.ceil(bounds.height / 2));
-        canvas.width = Math.round(bounds.width * dpr);
-        canvas.height = Math.round(bounds.height * dpr);
-        ctx.setTransform(dpr * bounds.width / width, 0, 0, dpr * bounds.height / height, 0, 0);
+        // putImageData writes raw bitmap pixels and ignores the canvas transform.
+        // Match the backing bitmap to the dither grid, then let CSS scale it to
+        // the full scene. A larger DPR bitmap clips the artwork to the left.
+        canvas.width = width;
+        canvas.height = height;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
         draw(performance.now());
     };
     const draw = (time) => {
