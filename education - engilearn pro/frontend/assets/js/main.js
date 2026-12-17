@@ -137,10 +137,12 @@ function loadStaticPyqContent() {
         .then((response) => response.ok ? response.json() : [])
         .then((items) => {
             staticPyqContent = Array.isArray(items) ? items : [];
+            staticPyqContentLoaded = true;
             return staticPyqContent;
         })
         .catch(() => {
             staticPyqContent = [];
+            staticPyqContentLoaded = true;
             return staticPyqContent;
         });
     return staticPyqContentPromise;
@@ -155,6 +157,7 @@ let publicContentRetryTimer = null;
 let backendContent = readLocalJson("admin_content", []);
 let staticPyqContent = [];
 let staticPyqContentPromise = null;
+let staticPyqContentLoaded = false;
 let backendLectures = [];
 let backendAiTools = readLocalJson("engilearn_ai_tools", []) || [];
 let platformSettings = {
@@ -3139,8 +3142,9 @@ function renderPyq() {
     const allCards = backendCards;
     pyqExportRecords = backendRecords;
     if (!allCards.length) {
-        grid.innerHTML = `<div class="lms-empty">No PYQ papers match these filters.</div>`;
-        if (resultCount) resultCount.textContent = "No PYQ records found";
+        const loadingPapers = !staticPyqContentLoaded && !backendPapers.length;
+        grid.innerHTML = `<div class="lms-empty">${loadingPapers ? "Loading question papers…" : "No PYQ papers match these filters."}</div>`;
+        if (resultCount) resultCount.textContent = loadingPapers ? "Loading PYQ records…" : "No PYQ records found";
         if (loadMore) loadMore.hidden = true;
         [openResults, downloadResults].forEach((button) => {
             if (button) button.hidden = true;
@@ -3690,7 +3694,9 @@ document.addEventListener("DOMContentLoaded", () => {
     applySectionVisibility();
     initVideoLectures();
     initPyqFilters();
-    initLazyStaticPyqContent();
+    // Load the public paper index immediately so the homepage cannot settle on
+    // a false empty state while waiting for the section observer.
+    loadStaticPyqContent().then(() => renderPyq());
     renderPyq();
     initContactForm();
     initTheme();
