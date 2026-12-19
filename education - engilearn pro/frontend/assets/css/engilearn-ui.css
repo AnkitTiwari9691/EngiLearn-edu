@@ -1,0 +1,118 @@
+/* EngiLearn shared visual styles */
+body {
+    --el-ink: #161a16;
+    --el-muted: #505b52;
+    --el-surface: #ffffff;
+    --el-canvas: #f5f6f2;
+    --el-line: #dce2d9;
+    --el-accent: #c4f329;
+    --el-accent-ink: #172000;
+    --el-shadow: 0 8px 24px rgba(27, 38, 25, .07);
+    font-family: "Poppins", "Segoe UI", Arial, sans-serif !important;
+}
+body[data-theme="dark"], body.dark-mode {
+    --el-ink: #f2f5ed;
+    --el-muted: #b9c4b7;
+    --el-surface: #20261f;
+    --el-canvas: #151a15;
+    --el-line: #384238;
+    --el-accent: #c4f329;
+    --el-accent-ink: #172000;
+    --el-shadow: 0 8px 24px rgba(0, 0, 0, .22);
+}
+body :is(h1, h2, h3, h4) {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-weight: 800;
+    letter-spacing: -.035em;
+}
+body :is(button, input, select, textarea) {
+    font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+}
+body :is(.stat-card, .ai-card, .branch-card, .video-card, .pyq-card,
+    .lms-card, .lms-panel, .contact-panel, .video-panel, .lecture-filter-panel,
+    .lecture-card, .repeat-card, .lms-sidebar) {
+    background-color: var(--el-surface) !important;
+    border-color: var(--el-line) !important;
+    border-radius: 18px !important;
+    box-shadow: var(--el-shadow) !important;
+    color: var(--el-ink) !important;
+}
+body :is(.stat-kicker, .section-kicker, .pyq-kicker, .repeat-kicker, .lms-kicker, .stat-detail) {
+    color: var(--el-muted) !important;
+}
+body :is(.stat-icon, .ai-card .tool-icon, .branch-icon) {
+    background-color: var(--el-accent) !important;
+    color: var(--el-accent-ink) !important;
+    border-color: #a5c82b !important;
+}
+body :is(.cta-primary, .lms-btn:not(.secondary), .pyq-btn:not(.secondary),
+    .login-btn, .hero-search button) {
+    background: var(--el-accent) !important;
+    border-color: #a5c82b !important;
+    color: var(--el-accent-ink) !important;
+    font-weight: 700 !important;
+}
+body :is(.cta-secondary, .lms-btn.secondary, .pyq-btn.secondary, .theme-toggle) {
+    background-color: var(--el-surface) !important;
+    border-color: var(--el-line) !important;
+    color: var(--el-ink) !important;
+}
+body :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+    background-color: var(--el-surface) !important;
+    border-color: var(--el-line) !important;
+    color: var(--el-ink) !important;
+}
+body :is(a, button, input, select, textarea):focus-visible {
+    outline: 3px solid #799b0b !important;
+    outline-offset: 3px;
+}
+body :is(.header .nav-menu a, .header .logo) {
+    font-weight: 650 !important;
+}
+body .header .nav-menu a:hover,
+body .header .nav-menu a[aria-current="page"] {
+    background: var(--el-accent) !important;
+    color: var(--el-accent-ink) !important;
+}
+body .banner-highlight {
+    background-color: var(--el-accent) !important;
+    color: #101211 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+}
+
+/* Consistent spacing and interaction states across the learning pages. */
+body :is(.stat-card, .ai-card, .branch-card, .video-card, .pyq-card) {
+    border-style: solid !important;
+    border-width: 1px !important;
+}
+body :is(.stat-number, .stat-card h3, .ai-card h3, .branch-card h3,
+    .video-card h3, .pyq-card h3) {
+    color: var(--el-ink) !important;
+}
+body :is(.stat-detail, .ai-card p, .branch-card p, .video-card p, .pyq-card p) {
+    color: var(--el-muted) !important;
+}
+body :is(.stat-kicker, .section-kicker, .pyq-kicker, .repeat-kicker, .lms-kicker) {
+    font-weight: 700;
+    letter-spacing: .08em;
+}
+body :is(.stat-card, .ai-card, .branch-card, .video-card, .pyq-card) {
+    transition: box-shadow .18s ease, border-color .18s ease;
+}
+body :is(.stat-card, .ai-card, .branch-card, .video-card, .pyq-card):hover {
+    border-color: #9bb835 !important;
+}
+body :is(.cta-primary, .lms-btn:not(.secondary), .pyq-btn:not(.secondary), .login-btn, .hero-search button):hover {
+    background: #b5df20 !important;
+    color: #172000 !important;
+}
+body :is(.cta-secondary, .lms-btn.secondary, .pyq-btn.secondary, .theme-toggle):hover {
+    border-color: #91a940 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    body :is(.stat-card, .ai-card, .branch-card, .video-card, .pyq-card) {
+        transition: none;
+    }
+}
