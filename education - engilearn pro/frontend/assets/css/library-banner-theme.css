@@ -211,3 +211,8 @@ body.theme-engine-ready[data-ui-theme]:not([data-theme="dark"]) main.lecture-pag
 body.theme-engine-ready[data-ui-theme]:not([data-theme="dark"]) main.lecture-page > section.lecture-hero .pyq-kicker {
     color: #171b18 !important;
 }
+/* Use the EngiLearn palette when visitors select banner copy. */
+body:not(.lms-body) main.lecture-page > section.lecture-hero ::selection {
+    color: #171b18 !important;
+    background: #c4f329 !important;
+}
