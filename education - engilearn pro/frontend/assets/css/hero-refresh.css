@@ -140,3 +140,24 @@ body[data-theme="dark"] .header .nav-container {
 }
 body[data-theme="dark"] .header .nav-container .logo,
 body[data-theme="dark"] .header .nav-container .nav-menu a { color: #f5f5f5; }
+
+/* Flat navigation with clear spacing and a subtle current link. */
+.header .nav-container {
+    gap: clamp(.6rem, 1.4vw, 1.4rem);
+    padding: .55rem clamp(.8rem, 2vw, 2rem);
+    min-height: 72px;
+}
+.header .nav-container .logo { padding: .3rem 0; gap: .55rem; }
+.header .nav-container .logo i { background: transparent; width: 32px; height: 32px; }
+.header .nav-container .nav-menu { border: 0; padding: 0; gap: .2rem; }
+.header .nav-container .nav-menu a { border: 0; padding: .65rem clamp(.55rem, 1vw, 1rem); }
+.header .nav-container .nav-menu a:hover,
+.header .nav-container .nav-menu a:focus-visible { background: #f0f0f0; }
+.header .nav-container .theme-toggle { border: 1px solid #dedede; box-shadow: none; }
+.header .nav-container .auth-container .mini-btn { background: #18181a; border-color: #18181a; color: #fff; }
+body[data-theme="dark"] .header .nav-container .nav-menu a:hover { background: #333; color: #fff; }
+@media (max-width: 900px) {
+    .header .nav-container { min-height: 58px; padding: .35rem .6rem; }
+    .header .nav-container .nav-menu { background: #fff; border: 1px solid #dedede; padding: .7rem; }
+    body[data-theme="dark"] .header .nav-container .nav-menu { background: #171719; }
+}
