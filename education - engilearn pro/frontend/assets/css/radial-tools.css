@@ -1,0 +1,73 @@
+/* Expand the study tools in two arcs from the bottom corner. */
+body .toolbox-dock {
+    position: fixed !important;
+    right: max(1.25rem, env(safe-area-inset-right)) !important;
+    bottom: max(1.25rem, env(safe-area-inset-bottom)) !important;
+    width: 60px !important;
+    height: 60px !important;
+    display: block !important;
+    transform: none !important;
+    z-index: 1100;
+}
+body .toolbox-dock[hidden] { display: none !important; }
+body .toolbox-dock .dock-center {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 60px !important;
+    height: 60px !important;
+    border-radius: 50% !important;
+    background: #e7e7e7 !important;
+    color: #151515 !important;
+    border: 3px double #151515 !important;
+    outline: 2px solid #e7e7e7;
+    box-shadow: 0 5px 18px #0003 !important;
+    transform: none !important;
+    z-index: 2;
+}
+body .toolbox-dock .dock-center i { display: none !important; }
+body .toolbox-dock .dock-center::before {
+    content: "+" !important;
+    display: block;
+    font: 400 32px/1 Arial, sans-serif;
+}
+body .toolbox-dock.open .dock-center::before { content: "×" !important; }
+body .toolbox-dock .dock-tool {
+    position: absolute !important;
+    left: 8px !important;
+    top: 8px !important;
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 50% !important;
+    background: #242625 !important;
+    color: #fff !important;
+    border: 1px solid #454846 !important;
+    box-shadow: 0 4px 12px #0003 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none;
+    transform: translate(0, 0) scale(.5) !important;
+    transition: transform .24s ease, opacity .2s ease, visibility .2s;
+}
+body .toolbox-dock.open .dock-tool {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto;
+    transform: translate(var(--tool-x), var(--tool-y)) scale(1) !important;
+}
+body .toolbox-dock.open .dock-tool:hover,
+body .toolbox-dock.open .dock-tool:focus-visible {
+    outline: 2px solid #c4f329;
+    outline-offset: 2px;
+}
+.toolbox-dock .dock-tool:nth-child(1) { --tool-x: -105px; --tool-y: 0px; }
+.toolbox-dock .dock-tool:nth-child(2) { --tool-x: -74px; --tool-y: -74px; }
+.toolbox-dock .dock-tool:nth-child(3) { --tool-x: 0px; --tool-y: -105px; }
+.toolbox-dock .dock-tool:nth-child(4) { --tool-x: -190px; --tool-y: 0px; }
+.toolbox-dock .dock-tool:nth-child(5) { --tool-x: -176px; --tool-y: -73px; }
+.toolbox-dock .dock-tool:nth-child(6) { --tool-x: -134px; --tool-y: -134px; }
+.toolbox-dock .dock-tool:nth-child(7) { --tool-x: -73px; --tool-y: -176px; }
+.toolbox-dock .dock-tool:nth-child(8) { --tool-x: 0px; --tool-y: -190px; }
+.toolbox-dock .dock-tool:nth-child(9) { --tool-x: -190px; --tool-y: -130px; }
+@media (prefers-reduced-motion: reduce) {
+    body .toolbox-dock .dock-tool { transition: none; }
+}

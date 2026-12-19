@@ -60,6 +60,21 @@ const studyTools = {
 
     initDock() {
         const dock = document.querySelector(".toolbox-dock");
+        const center = document.getElementById("dockCenter");
+        dock?.querySelectorAll(".dock-tool").forEach((button) => {
+            button.setAttribute("aria-label", button.title);
+        });
+        const syncDock = () => center?.setAttribute("aria-expanded", String(dock?.classList.contains("open") || false));
+        if (dock) new MutationObserver(syncDock).observe(dock, { attributes: true, attributeFilter: ["class"] });
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && dock?.classList.contains("open")) {
+                dock.classList.remove("open");
+                center?.focus();
+            }
+        });
+        document.addEventListener("click", (event) => {
+            if (dock?.classList.contains("open") && !dock.contains(event.target)) dock.classList.remove("open");
+        });
         this.applyToolHubSettings();
         window.addEventListener("engilearn:settings", () => this.applyToolHubSettings());
         document.getElementById("dockCenter")?.addEventListener("click", () => {
