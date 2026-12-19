@@ -315,3 +315,56 @@ body.auth-v2-page .auth-v2-actions a {
     body.auth-v2-page .auth-v2-panel,
     body.auth-v2-page .auth-v2-card { border-radius: 18px !important; }
 }
+
+/* Auth panels use the same light grid in every selected visual theme. */
+body.auth-login-nothing.auth-v2-page.theme-engine-ready[data-theme][data-ui-theme] .auth-v2-panel,
+body.auth-login-nothing.auth-v2-page .auth-v2-panel,
+body.auth-v2-page .auth-v2-panel {
+    background: #f4f5f1 !important;
+    background-image: linear-gradient(#dbe1e4 1px, transparent 1px),
+        linear-gradient(90deg, #dbe1e4 1px, transparent 1px) !important;
+    background-size: 38px 38px !important;
+    background-position: center !important;
+    border: 1px solid #dce2d9 !important;
+    border-radius: 24px !important;
+    box-shadow: 0 8px 24px rgba(27,38,25,.07) !important;
+    color: #161a16 !important;
+}
+body.auth-v2-page.auth-login-nothing .auth-v2-panel::after,
+body.auth-v2-page.auth-login-nothing.theme-engine-ready[data-ui-theme] .auth-v2-panel::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+}
+body.auth-v2-page.auth-login-nothing :is(.auth-v2-brand, .auth-v2-copy h1),
+body.auth-v2-page.auth-login-nothing.theme-engine-ready[data-ui-theme] :is(.auth-v2-brand, .auth-v2-copy h1) {
+    color: #161a16 !important;
+}
+body.auth-v2-page.auth-login-nothing .auth-v2-brand,
+body.auth-v2-page.auth-login-nothing.theme-engine-ready[data-ui-theme] .auth-v2-brand {
+    background: #fff !important;
+    border: 1px solid #dce2d9 !important;
+}
+body.auth-v2-page.auth-login-nothing :is(.auth-kicker, .auth-v2-brand i),
+body.auth-v2-page.auth-login-nothing.theme-engine-ready[data-ui-theme] :is(.auth-kicker, .auth-v2-brand i) {
+    background: #c4f329 !important;
+    border-color: #a5c82b !important;
+    color: #172000 !important;
+}
+body.auth-v2-page.auth-login-nothing :is(.auth-v2-copy p, .auth-v2-metrics strong, .auth-v2-steps i),
+body.auth-v2-page.auth-login-nothing.theme-engine-ready[data-ui-theme] :is(.auth-v2-copy p, .auth-v2-metrics strong, .auth-v2-steps i) {
+    color: #334038 !important;
+}
+body.auth-v2-page.auth-login-nothing :is(.auth-v2-metrics span, .auth-v2-steps span),
+body.auth-v2-page.auth-login-nothing.theme-engine-ready[data-ui-theme] :is(.auth-v2-metrics span, .auth-v2-steps span) {
+    background: #fff !important;
+    border: 1px solid #dce2d9 !important;
+    border-radius: 14px !important;
+    color: #505b52 !important;
+}
+@media (max-width: 600px) {
+    body.auth-v2-page.auth-login-nothing .auth-v2-panel,
+    body.auth-v2-page.auth-login-nothing.theme-engine-ready[data-ui-theme] .auth-v2-panel {
+        border-radius: 18px !important;
+    }
+}
