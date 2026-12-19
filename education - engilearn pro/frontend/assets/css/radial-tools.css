@@ -72,3 +72,21 @@ body .toolbox-dock.open .dock-tool:focus-visible {
 @media (prefers-reduced-motion: reduce) {
     body .toolbox-dock .dock-tool { transition: none; }
 }
+
+/* Keep every shortcut centered in its assigned circular button. */
+body .toolbox-dock .dock-tool {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    right: auto !important;
+    bottom: auto !important;
+    line-height: 1 !important;
+}
+body .toolbox-dock .dock-tool i {
+    position: static !important;
+    margin: 0 !important;
+    font-size: 17px !important;
+    line-height: 1 !important;
+    color: inherit !important;
+}
