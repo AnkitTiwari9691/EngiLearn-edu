@@ -113,3 +113,16 @@
     .header .nav-container .nav-menu a { padding-inline: .45rem; font-size: .84rem; }
     .header .nav-container .logo { padding-inline: .5rem; }
 }
+
+/* Square navigation bar and controls. */
+.header .nav-container,
+.header .nav-container .logo,
+.header .nav-container .logo i,
+.header .nav-container .nav-menu,
+.header .nav-container .nav-menu a,
+.header .nav-container .theme-toggle,
+.header .nav-container .mobile-menu-toggle,
+.header .nav-container .auth-container .mini-btn {
+    border-radius: 0 !important;
+}
+.header .nav-container .nav-menu a[href="#home"]::after { display: none; }
