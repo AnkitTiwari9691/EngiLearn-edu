@@ -1,0 +1,104 @@
+/* Dark mode follows the black grid and lime selection reference. */
+html[data-theme="dark"] body {
+    --el-ink: #f5f6f4;
+    --el-muted: #b9c2bb;
+    --el-surface: #171b19;
+    --el-canvas: #090c10;
+    --el-line: #343b35;
+    background: #090c10 !important;
+    color: #f5f6f4 !important;
+    color-scheme: dark;
+}
+html[data-theme="dark"] body :is(main > .hero, .ai-lab-header, .branch-hero-panel,
+    #videos .section-heading, #contact .section-heading, .pyq-hero,
+    .lecture-hero, .pyq-library-hero, .repeat-flow-hero, .branch-detail-hero,
+    .lms-hero, .auth-v2-panel),
+body[data-theme="dark"] :is(main > .hero, .ai-lab-header, .branch-hero-panel,
+    #videos .section-heading, #contact .section-heading, .pyq-hero,
+    .lecture-hero, .pyq-library-hero, .repeat-flow-hero, .branch-detail-hero,
+    .lms-hero, .auth-v2-panel) {
+    background: #101211 !important;
+    background-image: linear-gradient(#292e2b 1px, transparent 1px),
+        linear-gradient(90deg, #292e2b 1px, transparent 1px) !important;
+    background-size: 30px 30px !important;
+    background-position: center !important;
+    border-color: #303632 !important;
+    color: #f5f6f4 !important;
+    --theme-banner-text: #f5f6f4 !important;
+    --theme-banner-muted: #b9c2bb !important;
+}
+html[data-theme="dark"] body :is(main > .hero, .ai-lab-header, .branch-hero-panel,
+    #videos .section-heading, #contact .section-heading, .pyq-hero,
+    .lecture-hero, .pyq-library-hero, .repeat-flow-hero, .branch-detail-hero,
+    .lms-hero, .auth-v2-panel) :is(h1, h2, p, .auth-v2-brand),
+body[data-theme="dark"] :is(main > .hero, .ai-lab-header, .branch-hero-panel,
+    #videos .section-heading, #contact .section-heading, .pyq-hero,
+    .lecture-hero, .pyq-library-hero, .repeat-flow-hero, .branch-detail-hero,
+    .lms-hero, .auth-v2-panel) :is(h1, h2, p, .auth-v2-brand) {
+    color: #f5f6f4 !important;
+}
+html[data-theme="dark"] body :is(.banner-highlight, .auth-title-highlight, main > .hero h1 span),
+body[data-theme="dark"] :is(.banner-highlight, .auth-title-highlight, main > .hero h1 span) {
+    background: #b7f52b !important;
+    color: #101211 !important;
+    border-color: #52632a !important;
+}
+html[data-theme="dark"] body .auth-page .auth-title-highlight,
+body[data-theme="dark"].auth-page .auth-title-highlight {
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    padding: 0 !important;
+}
+html[data-theme="dark"] body.auth-page .auth-v2-card,
+body[data-theme="dark"].auth-page .auth-v2-card,
+html[data-theme="dark"] body.auth-page .auth-shell .auth-card {
+    background: #171b19 !important;
+    color: #f5f6f4 !important;
+    border-color: #343b35 !important;
+}
+html[data-theme="dark"] body.auth-page :is(.auth-card-head h2, .auth-form label, .auth-card h2),
+body[data-theme="dark"].auth-page :is(.auth-card-head h2, .auth-form label, .auth-card h2) {
+    color: #f5f6f4 !important;
+}
+html[data-theme="dark"] body.auth-page :is(.auth-form input, .auth-form select, .password-wrap button),
+body[data-theme="dark"].auth-page :is(.auth-form input, .auth-form select, .password-wrap button) {
+    background: #202621 !important;
+    color: #f5f6f4 !important;
+    border-color: #424b43 !important;
+}
+html[data-theme="dark"] body.auth-page :is(.auth-card-head p, .auth-v2-actions a, .auth-card p),
+body[data-theme="dark"].auth-page :is(.auth-card-head p, .auth-v2-actions a, .auth-card p) {
+    color: #b9c2bb !important;
+}
+html[data-theme="dark"] body.auth-page .auth-v2-actions,
+body[data-theme="dark"].auth-page .auth-v2-actions {
+    background: #202621 !important;
+    border-color: #343b35 !important;
+}
+html[data-theme="dark"] body.auth-page :is(.auth-v2-metrics span, .auth-v2-steps span, .auth-v2-metrics strong),
+body[data-theme="dark"].auth-page :is(.auth-v2-metrics span, .auth-v2-steps span, .auth-v2-metrics strong) {
+    background-color: #1b201c !important;
+    border-color: #343b35 !important;
+    color: #f5f6f4 !important;
+}
+
+html[data-theme="dark"] body.theme-engine-ready[data-ui-theme] :is(
+    #ai-tools .ai-lab-header, #branches .branch-hero-panel, #videos .section-heading,
+    #pyq .pyq-hero, #contact .section-heading, .auth-v2-panel
+)::after,
+html[data-theme="dark"] body.theme-engine-ready[data-ui-theme] #ai-tools .ai-lab-header::before,
+html[data-theme="dark"] body.auth-page .auth-v2-panel::before,
+html[data-theme="dark"] body.auth-page .auth-v2-panel::after {
+    background: none !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+html[data-theme="dark"] body.auth-page .auth-v2-panel :is(.auth-kicker, .auth-v2-brand i) {
+    background: #b7f52b !important;
+    color: #101211 !important;
+    border-color: #52632a !important;
+}
+html[data-theme="dark"] body.auth-page .auth-v2-panel .auth-title-highlight {
+    background: linear-gradient(to bottom, transparent 12%, #b7f52b 12%, #b7f52b 88%, transparent 88%) !important;
+    border: 0 !important;
+}
