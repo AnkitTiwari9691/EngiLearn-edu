@@ -382,3 +382,277 @@ body:not(.lms-body) main.pyq-library-page > section.pyq-library-hero {
 body:not(.lms-body) main.pyq-library-page > section.pyq-library-hero > .pyq-library-stats {
     display: none !important;
 }
+/* Apply the black, white, and EngiLearn lime palette to the complete PYQ
+   flow: selection cards, uploaded papers, and the in-page PDF reader. */
+body:not(.lms-body) main.pyq-library-page .pyq-step-flow {
+    color: #171b18 !important;
+    background-color: #f4f5f1 !important;
+    background-image:
+        radial-gradient(circle, rgba(105, 115, 108, .12) .8px, transparent 1px),
+        linear-gradient(rgba(148, 158, 151, .15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 158, 151, .15) 1px, transparent 1px) !important;
+    background-size: 18px 18px, 44px 44px, 44px 44px !important;
+    border: 1px solid #d8ddd6 !important;
+    border-radius: 24px !important;
+    box-shadow: 0 14px 36px rgba(18, 22, 19, .06) !important;
+}
+body:not(.lms-body) main.pyq-library-page .pyq-step-flow-head {
+    border-bottom-color: #d8ddd6 !important;
+}
+body:not(.lms-body) main.pyq-library-page .pyq-step-flow-head h2 {
+    color: #171b18 !important;
+}
+body:not(.lms-body) main.pyq-library-page .pyq-step-flow-head p {
+    color: #525b55 !important;
+}
+body:not(.lms-body) main.pyq-library-page .pyq-step-crumbs a {
+    color: #29312c !important;
+    background: rgba(255, 255, 255, .88) !important;
+    border-color: #d7ddd5 !important;
+}
+body:not(.lms-body) main.pyq-library-page .pyq-step-crumbs a[aria-current="step"],
+body:not(.lms-body) main.pyq-library-page .pyq-step-crumbs a.active {
+    color: #171b18 !important;
+    background: #c4f329 !important;
+    border-color: #a9d61b !important;
+}
+body:not(.lms-body) main.pyq-library-page .pyq-step-card {
+    color: #171b18 !important;
+    background: #fff !important;
+    border: 1px solid #d8ddd6 !important;
+    border-top: 3px solid #c4f329 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 8px 22px rgba(18, 22, 19, .06) !important;
+}
+body:not(.lms-body) main.pyq-library-page .pyq-step-card:hover {
+    border-color: #a9d61b !important;
+    border-top-color: #c4f329 !important;
+    box-shadow: 0 14px 30px rgba(18, 22, 19, .11) !important;
+}
+body:not(.lms-body) main.pyq-library-page .pyq-step-card h3 {
+    color: #171b18 !important;
+}
+body:not(.lms-body) main.pyq-library-page .pyq-step-card p {
+    color: #555e58 !important;
+}
+body:not(.lms-body) main.pyq-library-page .pyq-step-index {
+    color: #171b18 !important;
+    background: #c4f329 !important;
+    border: 1px solid #a9d61b !important;
+}
+body:not(.lms-body) main.pyq-library-page .pyq-step-meta span {
+    color: #49534c !important;
+    background: #f4f6f1 !important;
+    border: 1px solid #dfe4dc !important;
+    border-radius: 12px !important;
+}
+body:not(.lms-body) main.pyq-library-page .pyq-step-meta strong {
+    color: #171b18 !important;
+}
+body:not(.lms-body) main.pyq-library-page .pyq-step-papers {
+    background: rgba(255, 255, 255, .9) !important;
+    border-color: #d8ddd6 !important;
+}
+body:not(.lms-body) main.pyq-library-page .pyq-step-papers-head h3 {
+    color: #171b18 !important;
+}
+body:not(.lms-body) main.pyq-library-page .pyq-grid .pyq-paper-card {
+    color: #171b18 !important;
+    background: #fff !important;
+    border: 1px solid #d8ddd6 !important;
+    border-top: 3px solid #c4f329 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 8px 22px rgba(18, 22, 19, .06) !important;
+}
+body:not(.lms-body) main.pyq-library-page .pyq-grid .pyq-paper-card h4 {
+    color: #171b18 !important;
+}
+body:not(.lms-body) main.pyq-library-page .pyq-grid .pyq-paper-card p,
+body:not(.lms-body) main.pyq-library-page .pyq-grid .pyq-paper-card .pyq-sems {
+    color: #525b55 !important;
+}
+body:not(.lms-body) main.pyq-library-page .pyq-grid .pyq-paper-card .pyq-image {
+    color: #171b18 !important;
+    background: #c4f329 !important;
+    border-radius: 14px !important;
+}
+body:not(.lms-body) main.pyq-library-page .pyq-grid .pyq-paper-card .pyq-badge {
+    color: #171b18 !important;
+    background: #effbc4 !important;
+    border-color: #c4f329 !important;
+}
+body:not(.lms-body) main.pyq-library-page .pyq-grid .pyq-paper-card .pyq-meta-list span,
+body:not(.lms-body) main.pyq-library-page .pyq-grid .pyq-paper-card .pyq-score-row span {
+    color: #4f5952 !important;
+    background: #f5f7f3 !important;
+    border-color: #e0e4de !important;
+}
+body:not(.lms-body) main.pyq-library-page .pyq-btn {
+    color: #fff !important;
+    background: #111311 !important;
+    border-color: #111311 !important;
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+}
+body:not(.lms-body) main.pyq-library-page .pyq-btn:hover,
+body:not(.lms-body) main.pyq-library-page .pyq-btn:focus-visible {
+    color: #171b18 !important;
+    background: #c4f329 !important;
+    border-color: #a9d61b !important;
+}
+body:not(.lms-body) dialog.pyq-viewer-dialog .pyq-viewer-shell {
+    color: #171b18 !important;
+    background-color: #f4f5f1 !important;
+    background-image:
+        linear-gradient(rgba(148, 158, 151, .1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 158, 151, .1) 1px, transparent 1px) !important;
+    background-size: 38px 38px !important;
+    border: 1px solid #d8ddd6 !important;
+    border-radius: 24px !important;
+}
+body:not(.lms-body) dialog.pyq-viewer-dialog .pyq-viewer-top {
+    border-bottom-color: #d8ddd6 !important;
+}
+body:not(.lms-body) dialog.pyq-viewer-dialog .pyq-viewer-top h2 {
+    color: #171b18 !important;
+}
+body:not(.lms-body) dialog.pyq-viewer-dialog .pyq-viewer-top p {
+    color: #525b55 !important;
+}
+body:not(.lms-body) dialog.pyq-viewer-dialog .pyq-viewer-top .pyq-kicker {
+    color: #171b18 !important;
+    background: #c4f329 !important;
+    border-color: #a9d61b !important;
+}
+body:not(.lms-body) dialog.pyq-viewer-dialog .pyq-viewer-top .tool-close {
+    color: #fff !important;
+    background: #111311 !important;
+    border-color: #111311 !important;
+}
+body:not(.lms-body) dialog.pyq-viewer-dialog .pyq-viewer-top .tool-close:hover {
+    color: #171b18 !important;
+    background: #c4f329 !important;
+    border-color: #a9d61b !important;
+}
+body:not(.lms-body) dialog.pyq-viewer-dialog .pyq-pdf-toolbar {
+    background: #fff !important;
+    border-color: #d8ddd6 !important;
+    border-radius: 16px !important;
+}
+body:not(.lms-body) dialog.pyq-viewer-dialog .pyq-pdf-page-count {
+    color: #171b18 !important;
+}
+body:not(.lms-body) dialog.pyq-viewer-dialog .pyq-pdf-page-stage {
+    background: #e7ebe5 !important;
+}
+body:not(.lms-body) dialog.pyq-viewer-dialog .pyq-pdf-thumbnails {
+    background: #fff !important;
+    border-color: #d8ddd6 !important;
+}
+body:not(.lms-body) dialog.pyq-viewer-dialog .pyq-pdf-page-thumb {
+    color: #29312c !important;
+}
+body:not(.lms-body) dialog.pyq-viewer-dialog .pyq-pdf-page-thumb:hover,
+body:not(.lms-body) dialog.pyq-viewer-dialog .pyq-pdf-page-thumb:focus-visible {
+    background: #f1f8dc !important;
+}
+body:not(.lms-body) dialog.pyq-viewer-dialog .pyq-pdf-page-thumb[aria-current="page"] {
+    color: #171b18 !important;
+    background: #effbc4 !important;
+    border-color: #b1d91e !important;
+}
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page .pyq-step-flow {
+    color: #f4f6f2 !important;
+    background-color: #101211 !important;
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, .1) .75px, transparent .95px),
+        linear-gradient(rgba(255, 255, 255, .055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .055) 1px, transparent 1px) !important;
+    border-color: #343a35 !important;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, .2) !important;
+}
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page .pyq-step-flow-head {
+    border-bottom-color: #343a35 !important;
+}
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page .pyq-step-flow-head h2,
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page .pyq-step-card h3,
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page .pyq-step-meta strong,
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page .pyq-step-papers-head h3,
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page .pyq-grid .pyq-paper-card h4,
+body[data-theme="dark"]:not(.lms-body) dialog.pyq-viewer-dialog .pyq-viewer-top h2 {
+    color: #f4f6f2 !important;
+}
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page .pyq-step-flow-head p,
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page .pyq-step-card p,
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page .pyq-step-meta span,
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page .pyq-grid .pyq-paper-card p,
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page .pyq-grid .pyq-paper-card .pyq-sems,
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page .pyq-grid .pyq-paper-card .pyq-meta-list span,
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page .pyq-grid .pyq-paper-card .pyq-score-row span,
+body[data-theme="dark"]:not(.lms-body) dialog.pyq-viewer-dialog .pyq-viewer-top p,
+body[data-theme="dark"]:not(.lms-body) dialog.pyq-viewer-dialog .pyq-pdf-page-count,
+body[data-theme="dark"]:not(.lms-body) dialog.pyq-viewer-dialog .pyq-pdf-page-thumb {
+    color: #c3cbc4 !important;
+}
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page .pyq-step-crumbs a,
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page .pyq-step-papers,
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page .pyq-step-meta span,
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page .pyq-grid .pyq-paper-card .pyq-meta-list span,
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page .pyq-grid .pyq-paper-card .pyq-score-row span,
+body[data-theme="dark"]:not(.lms-body) dialog.pyq-viewer-dialog .pyq-pdf-toolbar,
+body[data-theme="dark"]:not(.lms-body) dialog.pyq-viewer-dialog .pyq-pdf-thumbnails {
+    color: #ecf0ec !important;
+    background: #1b1e1c !important;
+    border-color: #383e39 !important;
+}
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page .pyq-step-card,
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page .pyq-step-papers,
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page .pyq-grid .pyq-paper-card,
+body[data-theme="dark"]:not(.lms-body) dialog.pyq-viewer-dialog .pyq-viewer-shell {
+    color: #f4f6f2 !important;
+    background-color: #171a18 !important;
+    border-color: #373d38 !important;
+    box-shadow: inset 0 3px 0 #c4f329, 0 12px 30px rgba(0, 0, 0, .24) !important;
+}
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page .pyq-step-meta span,
+body[data-theme="dark"]:not(.lms-body) dialog.pyq-viewer-dialog .pyq-pdf-page-thumb[aria-current="page"] {
+    color: #effbc4 !important;
+    background: rgba(196, 243, 41, .1) !important;
+    border-color: rgba(196, 243, 41, .45) !important;
+}
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page .pyq-grid .pyq-paper-card .pyq-image {
+    color: #171b18 !important;
+    background: #c4f329 !important;
+}
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page .pyq-grid .pyq-paper-card .pyq-badge {
+    color: #effbc4 !important;
+    background: rgba(196, 243, 41, .12) !important;
+    border-color: rgba(196, 243, 41, .4) !important;
+}
+body[data-theme="dark"]:not(.lms-body) dialog.pyq-viewer-dialog .pyq-viewer-shell {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px) !important;
+    border-color: #383e39 !important;
+}
+body[data-theme="dark"]:not(.lms-body) dialog.pyq-viewer-dialog .pyq-viewer-top {
+    border-bottom-color: #383e39 !important;
+}
+body[data-theme="dark"]:not(.lms-body) dialog.pyq-viewer-dialog .pyq-pdf-page-stage {
+    background: #101211 !important;
+}
+body[data-theme="dark"]:not(.lms-body) dialog.pyq-viewer-dialog .pyq-pdf-page-thumb[aria-current="page"] {
+    color: #effbc4 !important;
+    background: rgba(196, 243, 41, .12) !important;
+    border-color: #a9d61b !important;
+}
+body[data-theme="dark"]:not(.lms-body) dialog.pyq-viewer-dialog .pyq-btn {
+    color: #f4f6f2 !important;
+    background: #111311 !important;
+    border-color: #3b423c !important;
+}
+body[data-theme="dark"]:not(.lms-body) dialog.pyq-viewer-dialog .pyq-btn:hover,
+body[data-theme="dark"]:not(.lms-body) dialog.pyq-viewer-dialog .pyq-btn:focus-visible {
+    color: #171b18 !important;
+    background: #c4f329 !important;
+    border-color: #a9d61b !important;
+}
