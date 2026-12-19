@@ -374,3 +374,11 @@ body[data-theme="dark"]:not(.lms-body) main.lecture-page .lecture-grid:not(.list
         justify-content: flex-start !important;
     }
 }
+/* Keep the page-level PYQ banner focused on its title; the count tiles in
+   this banner are redundant with the library and crowd the hero. */
+body:not(.lms-body) main.pyq-library-page > section.pyq-library-hero {
+    grid-template-columns: minmax(0, 1fr) !important;
+}
+body:not(.lms-body) main.pyq-library-page > section.pyq-library-hero > .pyq-library-stats {
+    display: none !important;
+}
