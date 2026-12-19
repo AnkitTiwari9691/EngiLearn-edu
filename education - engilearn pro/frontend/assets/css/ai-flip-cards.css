@@ -1,0 +1,115 @@
+/* AI study tool cards */
+body #ai-tools #aiToolsGrid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)) !important;
+    gap: 1.25rem !important;
+    align-items: stretch;
+}
+body #ai-tools #aiToolsGrid .ai-flip-card {
+    position: relative !important;
+    display: block !important;
+    min-height: 290px;
+    padding: 0 !important;
+    border: 1px solid #383b3b !important;
+    border-radius: 25px !important;
+    overflow: hidden !important;
+    background: #202322 !important;
+    color: #fff !important;
+    box-shadow: none !important;
+    transform: none !important;
+    isolation: isolate;
+    text-align: left !important;
+}
+body #ai-tools #aiToolsGrid .ai-flip-card:nth-child(4n+2) { background: #141719 !important; }
+body #ai-tools #aiToolsGrid .ai-flip-card:nth-child(4n+3) { background: #ae1528 !important; }
+body #ai-tools #aiToolsGrid .ai-flip-card:nth-child(4n+4) { background: #303434 !important; }
+body #ai-tools #aiToolsGrid .ai-flip-card::before,
+body #ai-tools #aiToolsGrid .ai-flip-card::after { content: none !important; }
+body #ai-tools #aiToolsGrid :is(.ai-flip-front, .ai-flip-back) {
+    position: relative;
+    padding: 1.4rem;
+    min-height: 290px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .75rem;
+}
+body #ai-tools #aiToolsGrid [hidden] { display: none !important; }
+body #ai-tools #aiToolsGrid .ai-icon {
+    width: 56px !important;
+    height: 56px !important;
+    display: grid !important;
+    place-items: center;
+    border: 1px solid #ffffff30 !important;
+    border-radius: 17px !important;
+    background: #ffffff20 !important;
+    color: #fff !important;
+    font-size: 1.65rem !important;
+    margin: 0 !important;
+}
+body #ai-tools #aiToolsGrid .ai-card-watermark {
+    position: absolute;
+    right: -12px;
+    bottom: 30px;
+    font-size: clamp(110px, 15vw, 210px);
+    color: #ffffff12;
+    filter: blur(2px);
+    pointer-events: none;
+    z-index: 0;
+}
+body #ai-tools #aiToolsGrid :is(.ai-flip-copy, .ai-flip-actions, .ai-icon) { position: relative; z-index: 1; }
+body #ai-tools #aiToolsGrid .ai-flip-copy { margin-top: auto; }
+body #ai-tools #aiToolsGrid .ai-tool-status {
+    color: #d8dcda !important;
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+    font-size: .8rem !important;
+}
+body #ai-tools #aiToolsGrid h3 {
+    color: #fff !important;
+    font: 700 clamp(1.45rem, 2vw, 1.9rem)/1.2 Poppins, Arial, sans-serif !important;
+    margin: .2rem 0 !important;
+    overflow-wrap: anywhere;
+}
+body #ai-tools #aiToolsGrid .ai-flip-back { background: #252827; }
+body #ai-tools #aiToolsGrid .ai-flip-back p {
+    color: #e1e5e2 !important;
+    line-height: 1.55;
+    margin: 0 0 .5rem !important;
+}
+body #ai-tools #aiToolsGrid .ai-flip-actions {
+    display: flex;
+    gap: .65rem;
+    flex-wrap: wrap;
+    margin-top: .3rem;
+}
+body #ai-tools #aiToolsGrid .ai-flip-back .ai-flip-actions { margin-top: auto; }
+body #ai-tools #aiToolsGrid :is(.ai-open-link, .ai-flip-toggle) {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    min-height: 40px;
+    padding: .5rem .9rem !important;
+    border-radius: 999px !important;
+    font: 600 .85rem/1.2 Poppins, Arial, sans-serif !important;
+    cursor: pointer;
+    text-decoration: none;
+}
+body #ai-tools #aiToolsGrid .ai-open-link { background: #f4f5f1 !important; color: #171a18 !important; border: 1px solid #f4f5f1 !important; }
+body #ai-tools #aiToolsGrid .ai-flip-toggle { background: #ffffff16 !important; color: #fff !important; border: 1px solid #ffffff50 !important; }
+body #ai-tools #aiToolsGrid :is(.ai-open-link, .ai-flip-toggle):focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+body #ai-tools #aiToolsGrid .ai-flip-card.is-flipped { background: #252827 !important; }
+
+body #ai-tools #aiToolsGrid .ai-flip-card.is-flipped .ai-flip-back {
+    animation: ai-card-reveal .3s ease both;
+}
+@keyframes ai-card-reveal {
+    from { opacity: .45; transform: perspective(700px) rotateY(-12deg); }
+    to { opacity: 1; transform: perspective(700px) rotateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+    body #ai-tools #aiToolsGrid .ai-flip-card.is-flipped .ai-flip-back { animation: none; }
+}

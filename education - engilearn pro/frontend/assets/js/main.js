@@ -623,15 +623,46 @@ function renderAiTools() {
 
     grid.innerHTML = [
         ...tools.map((tool, index) => `
-        <article class="ai-card ${normalizeText(tool.name).replace(/[^a-z0-9]+/g, "-")} fade-in">
-            <div class="ai-icon"><i class="${escapeHtml(tool.icon)}"></i></div>
-            <span class="ai-tool-status">${escapeHtml(tool.category)}${currentUserIsAdmin() && (!tool.isActive || !tool.isVisible) ? " / Admin only" : ""}</span>
-            <h3>${escapeHtml(tool.name)}</h3>
-            <p>${escapeHtml(tool.description)}</p>
-            <a class="login-btn" href="${safeExternalUrl(getAiToolProviderUrl(tool))}" target="_blank" rel="noopener noreferrer"><i class="fas fa-up-right-from-square"></i> Open Tool</a>
+        <article class="ai-card ai-flip-card ${normalizeText(tool.name).replace(/[^a-z0-9]+/g, "-")} fade-in">
+            <div class="ai-flip-front">
+                <div class="ai-icon"><i class="${escapeHtml(tool.icon)}" aria-hidden="true"></i></div>
+                <i class="ai-card-watermark ${escapeHtml(tool.icon)}" aria-hidden="true"></i>
+                <div class="ai-flip-copy">
+                    <span class="ai-tool-status">${escapeHtml(tool.category)}</span>
+                    <h3>${escapeHtml(tool.name)}</h3>
+                </div>
+                <div class="ai-flip-actions">
+                    <a class="ai-open-link" href="${safeExternalUrl(getAiToolProviderUrl(tool))}" target="_blank" rel="noopener noreferrer">Open <i class="fas fa-up-right-from-square" aria-hidden="true"></i></a>
+                    <button class="ai-flip-toggle" type="button" aria-label="Flip ${escapeHtml(tool.name)} for features"><i class="fas fa-rotate" aria-hidden="true"></i> Flip</button>
+                </div>
+            </div>
+            <div class="ai-flip-back" hidden>
+                <span class="ai-tool-status">${escapeHtml(tool.category)}</span>
+                <h3>${escapeHtml(tool.name)} features</h3>
+                <p>${escapeHtml(tool.description)}</p>
+                <div class="ai-flip-actions">
+                    <a class="ai-open-link" href="${safeExternalUrl(getAiToolProviderUrl(tool))}" target="_blank" rel="noopener noreferrer">Open <i class="fas fa-up-right-from-square" aria-hidden="true"></i></a>
+                    <button class="ai-flip-toggle" type="button" aria-label="Flip ${escapeHtml(tool.name)} back"><i class="fas fa-rotate" aria-hidden="true"></i> Back</button>
+                </div>
+            </div>
         </article>
     `)
     ].join("");
+    if (!grid.dataset.flipBound) {
+        grid.dataset.flipBound = "true";
+        grid.addEventListener("click", (event) => {
+            const button = event.target.closest(".ai-flip-toggle");
+            if (!button) return;
+            const card = button.closest(".ai-flip-card");
+            const front = card.querySelector(".ai-flip-front");
+            const back = card.querySelector(".ai-flip-back");
+            const showBack = back.hidden;
+            front.hidden = showBack;
+            back.hidden = !showBack;
+            card.classList.toggle("is-flipped", showBack);
+            (showBack ? back : front).querySelector(".ai-flip-toggle").focus();
+        });
+    }
     window.engilearnVisibleAiTools = tools;
 }
 
