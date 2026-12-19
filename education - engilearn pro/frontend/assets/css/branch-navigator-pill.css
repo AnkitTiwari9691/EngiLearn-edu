@@ -1,0 +1,29 @@
+/* Keep the Branch Navigator label coordinated with EngiLearn’s dark, lime-accented theme. */
+#branches .branch-hero-panel > div:first-child > .section-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.48rem 0.9rem;
+    color: #f7f8f6;
+    background: #171a18;
+    border: 1px solid #3b403c;
+    border-radius: 999px;
+    box-shadow: 0 5px 14px rgb(0 0 0 / 12%);
+}
+
+#branches .branch-hero-panel > div:first-child > .section-kicker::before {
+    width: 0.48rem;
+    height: 0.48rem;
+    flex: 0 0 0.48rem;
+    content: "";
+    border-radius: 50%;
+    background: #c5f52b;
+    box-shadow: 0 0 0 3px rgb(197 245 43 / 13%);
+}
+
+[data-theme="dark"] #branches .branch-hero-panel > div:first-child > .section-kicker,
+.dark-mode #branches .branch-hero-panel > div:first-child > .section-kicker {
+    color: #f7f8f6;
+    background: #171a18;
+    border-color: #3b403c;
+}
