@@ -200,10 +200,10 @@ body #branches.branch-showcase .branch-card.branch-book-card .branch-image {
 }
 body #branches.branch-showcase .branch-card.branch-book-card .branch-image .rank {
     align-self: flex-start !important;
-    background: #c4f329 !important;
-    border: 1px solid #91a940 !important;
+    background: #fff !important;
+    border: 1px solid #d7d9d7 !important;
     border-radius: 999px !important;
-    color: #172000 !important;
+    color: #171b18 !important;
     font-family: "Poppins", "Segoe UI", Arial, sans-serif !important;
     font-size: .75rem !important;
     font-weight: 700 !important;
