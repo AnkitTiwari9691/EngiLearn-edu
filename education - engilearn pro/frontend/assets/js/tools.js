@@ -17,9 +17,9 @@ const studyTools = {
     },
     formulas: {
         maths: [
-            ["Quadratic", "x = (-b +/- sqrt(b^2 - 4ac)) / 2a"],
+            ["Quadratic", "x = (-b +/- sqrt(b^2 - 4ac)) / (2a)"],
             ["Derivative", "d/dx x^n = n x^(n-1)"],
-            ["Integration", "Integral x^n dx = x^(n+1)/(n+1) + C"],
+            ["Integration", "Integral x^n dx = x^(n+1)/(n+1) + C, n != -1"],
             ["Laplace", "L{e^(at)} = 1 / (s - a)"]
         ],
         physics: [
@@ -617,7 +617,12 @@ const studyTools = {
 
     updateConverter() {
         const type = document.getElementById("converterType")?.value || "length";
-        const value = Number(document.getElementById("converterValue")?.value || 0);
+        const rawValue = document.getElementById("converterValue")?.value ?? "";
+        const value = Number(rawValue);
+        if (rawValue.trim() === "" || !Number.isFinite(value)) {
+            document.getElementById("converterResult").textContent = "Enter a valid value";
+            return;
+        }
         const from = document.getElementById("converterFrom")?.value;
         const to = document.getElementById("converterTo")?.value;
         let result = 0;
