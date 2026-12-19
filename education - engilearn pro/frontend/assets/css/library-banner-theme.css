@@ -656,3 +656,63 @@ body[data-theme="dark"]:not(.lms-body) dialog.pyq-viewer-dialog .pyq-btn:focus-v
     background: #c4f329 !important;
     border-color: #a9d61b !important;
 }
+/* Extend the PYQ palette to every result and study card, including saved
+   library entries and repeated-question analysis cards. */
+body:not(.lms-body) main.pyq-library-page :is(.pyq-library-card, .pyq-repeat-card, .pyq-repeat-cta-card) {
+    color: #171b18 !important;
+    background: #fff !important;
+    border: 1px solid #d8ddd6 !important;
+    border-top: 3px solid #c4f329 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 8px 22px rgba(18, 22, 19, .06) !important;
+}
+body:not(.lms-body) main.pyq-library-page :is(.pyq-library-card, .pyq-repeat-card, .pyq-repeat-cta-card):hover {
+    border-color: #a9d61b !important;
+    border-top-color: #c4f329 !important;
+    box-shadow: 0 14px 30px rgba(18, 22, 19, .11) !important;
+}
+body:not(.lms-body) main.pyq-library-page :is(.pyq-library-card, .pyq-repeat-card, .pyq-repeat-cta-card) :is(h3, h4) {
+    color: #171b18 !important;
+}
+body:not(.lms-body) main.pyq-library-page :is(.pyq-library-card, .pyq-repeat-card, .pyq-repeat-cta-card) p {
+    color: #525b55 !important;
+}
+body:not(.lms-body) main.pyq-library-page :is(.pyq-library-meta span, .pyq-repeat-metrics span) {
+    color: #4f5952 !important;
+    background: #f5f7f3 !important;
+    border: 1px solid #e0e4de !important;
+    border-radius: 12px !important;
+}
+body:not(.lms-body) main.pyq-library-page :is(.pyq-code, .pyq-repeat-rank) {
+    color: #171b18 !important;
+    background: #c4f329 !important;
+    border-color: #a9d61b !important;
+}
+body:not(.lms-body) main.pyq-library-page :is(.pyq-year, .pyq-repeat-unit) {
+    color: #252d28 !important;
+    background: #effbc4 !important;
+    border: 1px solid #d6eb92 !important;
+}
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page :is(.pyq-library-card, .pyq-repeat-card, .pyq-repeat-cta-card) {
+    color: #f4f6f2 !important;
+    background: #171a18 !important;
+    border-color: #373d38 !important;
+    border-top-color: #c4f329 !important;
+    box-shadow: inset 0 3px 0 #c4f329, 0 12px 30px rgba(0, 0, 0, .24) !important;
+}
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page :is(.pyq-library-card, .pyq-repeat-card, .pyq-repeat-cta-card) :is(h3, h4) {
+    color: #f4f6f2 !important;
+}
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page :is(.pyq-library-card, .pyq-repeat-card, .pyq-repeat-cta-card) p,
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page :is(.pyq-library-meta span, .pyq-repeat-metrics span) {
+    color: #c3cbc4 !important;
+}
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page :is(.pyq-library-meta span, .pyq-repeat-metrics span) {
+    background: #222623 !important;
+    border-color: #3b423c !important;
+}
+body[data-theme="dark"]:not(.lms-body) main.pyq-library-page :is(.pyq-year, .pyq-repeat-unit) {
+    color: #effbc4 !important;
+    background: rgba(196, 243, 41, .1) !important;
+    border-color: rgba(196, 243, 41, .4) !important;
+}
