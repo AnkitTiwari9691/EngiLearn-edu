@@ -3153,7 +3153,7 @@ function renderPyq() {
                     <div>
                         <span class="pyq-badge">Content Admin Upload</span>
                         <h4>${escapeHtml(paper.title)}</h4>
-                        <p class="pyq-sems">Sem ${escapeHtml(paper.semester)} â€¢ ${escapeHtml(paper.subject)}</p>
+                        <p class="pyq-sems">Sem ${escapeHtml(paper.semester)} · ${escapeHtml(paper.subject)}</p>
                     </div>
                 </div>
                 <div class="pyq-subjects">${escapeHtml(paper.topic)}</div>
