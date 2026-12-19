@@ -182,3 +182,16 @@ body:not(.lms-body) main.lecture-page > section.lecture-hero {
     transform: none !important;
     width: 100% !important;
 }
+/* Narrow the video library banner further on wide screens and keep it centered. */
+body:not(.lms-body) main.lecture-page > section.lecture-hero {
+    max-width: 1200px !important;
+}
+
+/* Keep the supporting sentence readable over the pale grid banner. */
+body:not(.lms-body) main.lecture-page > section.lecture-hero > div:first-child > p {
+    color: #46504a !important;
+    max-width: 62ch !important;
+}
+body[data-theme="dark"]:not(.lms-body) main.lecture-page > section.lecture-hero > div:first-child > p {
+    color: #c2cbc3 !important;
+}
