@@ -1,0 +1,113 @@
+/* Study tool panels */
+body :is(#sgpaModal, #cgpaModal, #stopwatchModal, #pomodoroModal, #notesModal, #attendanceModal, #todoModal) .tool-modal-content {
+    --panel-bg: #f5f6f2;
+    --panel-card: #fff;
+    --panel-ink: #171b18;
+    --panel-muted: #4c574e;
+    --panel-line: #d4dbd3;
+    --panel-inset: #e9ede6;
+    box-sizing: border-box;
+    width: min(100%, 520px) !important;
+    max-height: calc(100dvh - 2rem) !important;
+    overflow-y: auto !important;
+    padding: clamp(1.1rem, 4vw, 2rem) !important;
+    background: var(--panel-bg) !important;
+    color: var(--panel-ink) !important;
+    border: 1px solid var(--panel-line) !important;
+    border-radius: 24px !important;
+}
+body[data-theme="dark"] :is(#cgpaModal, #stopwatchModal, #pomodoroModal, #notesModal, #attendanceModal, #todoModal) .tool-modal-content,
+html[data-theme="dark"] body :is(#cgpaModal, #stopwatchModal, #pomodoroModal, #notesModal, #attendanceModal, #todoModal) .tool-modal-content {
+    --panel-bg: #151816;
+    --panel-card: #232824;
+    --panel-ink: #f4f5f1;
+    --panel-muted: #c1cac2;
+    --panel-line: #39413b;
+    --panel-inset: #1c201d;
+}
+body :is(#cgpaModal, #stopwatchModal, #pomodoroModal, #notesModal, #attendanceModal, #todoModal) .modal-header {
+    text-align: left !important;
+    margin-bottom: 1.25rem !important;
+    padding-right: 2rem;
+}
+body :is(#cgpaModal, #stopwatchModal, #pomodoroModal, #notesModal, #attendanceModal, #todoModal) .modal-icon {
+    display: inline-grid !important;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: #c4f329 !important;
+    color: #171b18 !important;
+    font-size: 1.2rem !important;
+    margin-bottom: .6rem;
+}
+body :is(#cgpaModal, #stopwatchModal, #pomodoroModal, #notesModal, #attendanceModal, #todoModal) .modal-header h2 {
+    color: var(--panel-ink) !important;
+    font: 800 1.65rem/1.25 Poppins, Arial, sans-serif !important;
+}
+body :is(#cgpaModal, #stopwatchModal, #pomodoroModal, #notesModal, #attendanceModal, #todoModal) :is(.modal-header p, .tool-close, label, .pomodoro-mode) {
+    color: var(--panel-muted) !important;
+}
+body :is(#cgpaModal, #stopwatchModal, #pomodoroModal, #notesModal, #attendanceModal, #todoModal) :is(input:not([type="checkbox"]), textarea, select) {
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+    background: var(--panel-card) !important;
+    color: var(--panel-ink) !important;
+    border: 1px solid var(--panel-line) !important;
+    border-radius: 12px !important;
+    padding: .65rem .75rem !important;
+    min-height: 44px;
+    font: 500 .95rem/1.4 Poppins, Arial, sans-serif !important;
+}
+body #notesModal textarea { min-height: 180px; resize: vertical; }
+body :is(#cgpaModal, #stopwatchModal, #pomodoroModal, #notesModal, #attendanceModal, #todoModal) :is(#stopwatchDisplay, .pomodoro-display, .converter-result, .attendance-result) {
+    background: var(--panel-inset) !important;
+    color: var(--panel-ink) !important;
+    border: 1px solid var(--panel-line) !important;
+    border-radius: 16px !important;
+    font-variant-numeric: tabular-nums;
+}
+body :is(#cgpaModal, #stopwatchModal, #pomodoroModal, #notesModal, #attendanceModal, #todoModal) :is(.control-btn, .action-btn, .add-todo-btn) {
+    min-width: 0 !important;
+    min-height: 44px;
+    border-radius: 12px !important;
+    border: 1px solid var(--panel-line) !important;
+    background: var(--panel-card) !important;
+    color: var(--panel-ink) !important;
+    padding: .6rem .8rem !important;
+}
+body :is(#cgpaModal, #stopwatchModal, #pomodoroModal, #notesModal, #attendanceModal, #todoModal) :is(.start-btn, .save-btn, .add-todo-btn) {
+    background: #c4f329 !important;
+    border-color: #9cbf26 !important;
+    color: #171b18 !important;
+}
+body :is(#cgpaModal, #stopwatchModal, #pomodoroModal, #notesModal, #attendanceModal, #todoModal) :is(button, input, textarea):focus-visible {
+    outline: 2px solid #719400;
+    outline-offset: 2px;
+}
+body #cgpaModal .cgpa-row {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, .7fr) minmax(0, .7fr) 42px !important;
+    align-items: center;
+}
+body #cgpaModal .cgpa-row button, body #todoModal .todo-delete-btn {
+    background: var(--panel-inset) !important;
+    color: var(--panel-ink) !important;
+    border: 1px solid var(--panel-line) !important;
+    border-radius: 10px !important;
+}
+body #todoModal .todo-item {
+    background: var(--panel-card) !important;
+    color: var(--panel-ink) !important;
+    border: 1px solid var(--panel-line) !important;
+    border-radius: 12px !important;
+    overflow-wrap: anywhere;
+}
+body #todoModal .todo-input-group { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; gap: .6rem; }
+body #attendanceModal .attendance-result span { color: var(--panel-muted) !important; }
+@media (max-width: 480px) {
+    body #attendanceModal .attendance-tool { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    body #cgpaModal .cgpa-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 42px !important; }
+    body #cgpaModal .cgpa-row input:first-child { grid-column: 1 / -1; }
+    body :is(#cgpaModal, #stopwatchModal, #pomodoroModal, #notesModal, #attendanceModal, #todoModal) .control-buttons { gap: .45rem; }
+}
