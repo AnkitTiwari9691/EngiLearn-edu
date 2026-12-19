@@ -1,0 +1,127 @@
+/* Shared readable banner treatment for library and branch pages. */
+body :is(.branch-detail-hero, .lecture-hero, .pyq-library-hero, .repeat-flow-hero) {
+    --banner-ink: #171b18;
+    --banner-muted: #46504a;
+    --banner-card: #fafbf8;
+    --banner-line: #d2d9d3;
+    --banner-accent: #c4f329;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 30%) !important;
+    align-items: center !important;
+    gap: clamp(1.25rem, 3vw, 3rem) !important;
+    padding: clamp(1.5rem, 3.3vw, 3.5rem) !important;
+    min-height: 0 !important;
+    color: var(--banner-ink) !important;
+    background-color: #f4f5f1 !important;
+    background-image: linear-gradient(#dbe1e4 1px, transparent 1px),
+        linear-gradient(90deg, #dbe1e4 1px, transparent 1px) !important;
+    background-size: 38px 38px !important;
+    border: 1px solid var(--banner-line) !important;
+    border-radius: clamp(18px, 2vw, 28px) !important;
+    text-align: left !important;
+    box-sizing: border-box;
+}
+body :is(.branch-detail-hero, .lecture-hero, .pyq-library-hero, .repeat-flow-hero) > div {
+    min-width: 0;
+}
+body :is(.branch-detail-hero, .lecture-hero, .pyq-library-hero, .repeat-flow-hero) h1 {
+    color: var(--banner-ink) !important;
+    font: 900 clamp(2rem, 3.8vw, 4.4rem)/1.12 Arial, Helvetica, sans-serif !important;
+    letter-spacing: -.055em !important;
+    text-transform: uppercase;
+    margin: .65em 0 .35em !important;
+    text-align: left !important;
+    overflow-wrap: anywhere;
+}
+body :is(.branch-detail-hero, .lecture-hero, .pyq-library-hero, .repeat-flow-hero) .banner-highlight {
+    display: inline-block !important;
+    max-width: 100%;
+    padding: .02em .12em .06em !important;
+    margin: .06em 0 !important;
+    line-height: 1.05 !important;
+    background: var(--banner-accent) !important;
+    color: #101211 !important;
+    border: 1px solid #46521e !important;
+    vertical-align: baseline;
+}
+body :is(.branch-detail-hero, .lecture-hero, .pyq-library-hero, .repeat-flow-hero) :is(p, .branch-back-link) {
+    color: var(--banner-muted) !important;
+    font-size: clamp(.95rem, 1.3vw, 1.2rem) !important;
+    line-height: 1.6 !important;
+}
+body :is(.branch-detail-hero, .lecture-hero, .pyq-library-hero, .repeat-flow-hero) :is(.pyq-kicker, .repeat-kicker) {
+    color: var(--banner-ink) !important;
+    background: var(--banner-card) !important;
+    border: 1px solid var(--banner-line) !important;
+}
+body :is(.branch-detail-stats, .lecture-hero-stats, .pyq-library-stats, .repeat-hero-stats) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: .65rem !important;
+    width: 100%;
+    margin: 0 !important;
+    text-align: left !important;
+}
+body :is(.branch-detail-hero, .lecture-hero, .pyq-library-hero, .repeat-flow-hero) :is(.branch-detail-stats, .lecture-hero-stats, .pyq-library-stats, .repeat-hero-stats) > span {
+    display: flex !important;
+    flex-direction: column;
+    gap: .3rem;
+    padding: clamp(.7rem, 1.2vw, 1.15rem) !important;
+    background: var(--banner-card) !important;
+    border: 1px solid var(--banner-line) !important;
+    border-radius: 14px !important;
+    color: var(--banner-muted) !important;
+    font-size: .85rem !important;
+    line-height: 1.4 !important;
+    overflow-wrap: anywhere;
+}
+body :is(.branch-detail-hero, .lecture-hero, .pyq-library-hero, .repeat-flow-hero) :is(.branch-detail-stats, .lecture-hero-stats, .pyq-library-stats, .repeat-hero-stats) strong {
+    color: var(--banner-ink) !important;
+    font: 800 clamp(1.25rem, 2vw, 2rem)/1.15 Arial, Helvetica, sans-serif !important;
+}
+html[data-theme="dark"] body :is(.branch-detail-hero, .lecture-hero, .pyq-library-hero, .repeat-flow-hero),
+body[data-theme="dark"] :is(.branch-detail-hero, .lecture-hero, .pyq-library-hero, .repeat-flow-hero) {
+    --banner-ink: #f5f6f4;
+    --banner-muted: #c5cec7;
+    --banner-card: #1c211e;
+    --banner-line: #39413b;
+    background-color: #101211 !important;
+    background-image: linear-gradient(#292e2b 1px, transparent 1px),
+        linear-gradient(90deg, #292e2b 1px, transparent 1px) !important;
+}
+@media (max-width: 900px) {
+    body :is(.branch-detail-hero, .lecture-hero, .pyq-library-hero, .repeat-flow-hero) {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+    body :is(.branch-detail-stats, .lecture-hero-stats, .pyq-library-stats, .repeat-hero-stats) {
+        grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr)) !important;
+    }
+}
+@media (max-width: 480px) {
+    body :is(.branch-detail-hero, .lecture-hero, .pyq-library-hero, .repeat-flow-hero) h1 {
+        font-size: clamp(1.75rem, 8vw, 2.4rem) !important;
+    }
+}
+
+/* Keep older theme rules from restoring pale text or decorative overlays. */
+body.theme-engine-ready[data-theme][data-ui-theme] :is(.branch-detail-hero, .lecture-hero, .pyq-library-hero, .repeat-flow-hero) :is(h1, p, .pyq-kicker, .repeat-kicker, .branch-back-link),
+body.theme-engine-ready[data-theme][data-ui-theme] :is(.branch-detail-hero, .lecture-hero, .pyq-library-hero, .repeat-flow-hero) :is(.branch-detail-stats, .lecture-hero-stats, .pyq-library-stats, .repeat-hero-stats) :is(span, strong) {
+    color: var(--banner-ink) !important;
+}
+body.theme-engine-ready[data-theme][data-ui-theme] :is(.branch-detail-hero, .lecture-hero, .pyq-library-hero, .repeat-flow-hero) :is(p, .branch-back-link) {
+    color: var(--banner-muted) !important;
+}
+body.theme-engine-ready[data-theme][data-ui-theme] :is(.branch-detail-hero, .lecture-hero, .pyq-library-hero, .repeat-flow-hero) .banner-highlight {
+    color: #101211 !important;
+}
+body.theme-engine-ready[data-theme][data-ui-theme] :is(.branch-detail-hero, .lecture-hero, .pyq-library-hero, .repeat-flow-hero) :is(.branch-detail-stats, .lecture-hero-stats, .pyq-library-stats, .repeat-hero-stats) > span {
+    color: var(--banner-muted) !important;
+    background: var(--banner-card) !important;
+    border-color: var(--banner-line) !important;
+}
+body.theme-engine-ready[data-theme][data-ui-theme] :is(.branch-detail-hero, .lecture-hero, .pyq-library-hero, .repeat-flow-hero)::before,
+body.theme-engine-ready[data-theme][data-ui-theme] :is(.branch-detail-hero, .lecture-hero, .pyq-library-hero, .repeat-flow-hero)::after {
+    pointer-events: none;
+    background: none !important;
+    opacity: 0 !important;
+}
