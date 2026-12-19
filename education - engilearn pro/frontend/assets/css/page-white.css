@@ -1,0 +1,13 @@
+/* Plain page canvas in the light theme. */
+html:has(body:not([data-theme="dark"]):not(.dark-mode)),
+body:not([data-theme="dark"]):not(.dark-mode) {
+    background: #fff !important;
+    background-image: none !important;
+}
+body:not([data-theme="dark"]):not(.dark-mode)::before {
+    background: none !important;
+    content: none !important;
+}
+body:not([data-theme="dark"]):not(.dark-mode)::after {
+    background: none !important;
+}
