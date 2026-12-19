@@ -151,3 +151,24 @@ body .repeat-flow-hero > .repeat-hero-copy::after {
     content: none !important;
     display: none !important;
 }
+
+/* Keep the lecture banner description readable and comfortably narrow. */
+body.theme-engine-ready[data-ui-theme] .lecture-page > .lecture-hero > div:first-child > p,
+body.theme-engine-ready[data-theme="dark"][data-ui-theme] .lecture-page > .lecture-hero > div:first-child > p {
+    color: #46504a !important;
+    font-size: clamp(.98rem, 1.15vw, 1.15rem) !important;
+    line-height: 1.65 !important;
+    margin: .9rem 0 0 !important;
+    max-width: 700px !important;
+    overflow-wrap: normal;
+    text-wrap: pretty;
+}
+body.theme-engine-ready[data-theme="dark"][data-ui-theme] .lecture-page > .lecture-hero > div:first-child > p {
+    color: #c2cbc3 !important;
+}
+@media (max-width: 860px) {
+    body.theme-engine-ready[data-ui-theme] .lecture-page > .lecture-hero > div:first-child > p,
+    body.theme-engine-ready[data-theme="dark"][data-ui-theme] .lecture-page > .lecture-hero > div:first-child > p {
+        max-width: 62ch !important;
+    }
+}
