@@ -69,3 +69,40 @@ body[data-theme="dark"] #calculatorModal .tool-modal-content {
 @media (prefers-reduced-motion: reduce) {
     body #calculatorModal .calc-btn { transition: none; }
 }
+
+/* Keep the keypad in four even columns, including the final row. */
+body #calculatorModal .tool-modal-content {
+    box-sizing: border-box;
+    max-height: calc(100dvh - 2rem) !important;
+    overflow-y: auto !important;
+}
+body #calculatorModal .calculator-grid {
+    display: grid !important;
+    grid-auto-flow: row !important;
+    align-items: stretch !important;
+}
+body #calculatorModal .calc-btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: .5rem !important;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+}
+body #calculatorModal .calc-equals {
+    background: #c4f329 !important;
+    color: #171b18 !important;
+}
+body #calculatorModal .tool-close {
+    color: var(--calc-ink) !important;
+}
+@media (max-width: 480px), (max-height: 650px) {
+    body #calculatorModal .tool-modal-content {
+        padding: 1rem !important;
+        border-radius: 20px !important;
+    }
+    body #calculatorModal .calc-btn { min-height: 44px !important; }
+    body #calculatorModal .calc-display { min-height: 58px !important; }
+    body #calculatorModal .modal-header { margin-bottom: .75rem !important; }
+}
