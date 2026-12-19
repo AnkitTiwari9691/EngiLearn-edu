@@ -161,3 +161,53 @@ body[data-theme="dark"] .header .nav-container .nav-menu a:hover { background: #
     .header .nav-container .nav-menu { background: #fff; border: 1px solid #dedede; padding: .7rem; }
     body[data-theme="dark"] .header .nav-container .nav-menu { background: #171719; }
 }
+
+/* Separate brand, navigation and account controls. */
+.header .nav-container {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    justify-content: space-between;
+}
+.header .nav-container .logo,
+.header .nav-container .auth-container {
+    background: #f8faf8;
+    border: 1px solid #dce4df;
+    border-radius: 999px !important;
+    padding: .35rem .85rem;
+}
+.header .nav-container .logo i {
+    background: #21392f;
+    color: #fff;
+    border-radius: 50% !important;
+}
+.header .nav-container .nav-menu {
+    background: #1d2d26;
+    border-radius: 999px !important;
+    padding: .35rem .55rem;
+    gap: .2rem;
+}
+.header .nav-container .nav-menu a,
+body[data-theme="dark"] .header .nav-container .nav-menu a {
+    color: #d7e2dc;
+    border-radius: 999px !important;
+}
+.header .nav-container .nav-menu a:hover,
+.header .nav-container .nav-menu a:focus-visible,
+.header .nav-container .nav-menu a[href="#home"] {
+    background: #41554a;
+    color: #fff;
+}
+.header .nav-container .header-actions { margin-left: 0; }
+.header .nav-container .theme-toggle,
+.header .nav-container .auth-container .mini-btn { border-radius: 999px !important; }
+.header .nav-container .auth-container { gap: .3rem; padding: .25rem; }
+body[data-theme="dark"] .header .nav-container { background: transparent; }
+body[data-theme="dark"] .header .nav-container .logo { color: #171717; }
+@media (max-width: 900px) {
+    .header .nav-container { gap: .35rem; padding: .25rem; }
+    .header .nav-container .logo { min-height: 42px; }
+    .header .nav-container .nav-menu { border-radius: 18px !important; }
+    .header .nav-container .mobile-menu-toggle { border-radius: 50% !important; }
+    .header .nav-container .auth-container { padding: .15rem; }
+}
