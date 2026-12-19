@@ -625,7 +625,11 @@ function renderAiTools() {
         ...tools.map((tool, index) => `
         <article class="ai-card ai-flip-card ${normalizeText(tool.name).replace(/[^a-z0-9]+/g, "-")} fade-in">
             <div class="ai-flip-front">
-                <div class="ai-icon"><i class="${escapeHtml(tool.icon)}" aria-hidden="true"></i></div>
+                <div class="ai-icon">
+                    ${tool.icon.includes("fa-openai")
+                        ? '<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M16 2.5 19.5 11 28 8.5 23 16l5 7.5-8.5-2.5L16 29.5 12.5 21 4 23.5 9 16 4 8.5 12.5 11Z"/><path d="m16 10 5 3v6l-5 3-5-3v-6Z"/></svg>'
+                        : '<i class="' + escapeHtml(tool.icon) + '" aria-hidden="true"></i>'}
+                </div>
                 <i class="ai-card-watermark ${escapeHtml(tool.icon)}" aria-hidden="true"></i>
                 <div class="ai-flip-copy">
                     <span class="ai-tool-status">${escapeHtml(tool.category)}</span>

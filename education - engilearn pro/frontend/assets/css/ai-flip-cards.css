@@ -113,3 +113,11 @@ body #ai-tools #aiToolsGrid .ai-flip-card.is-flipped .ai-flip-back {
 @media (prefers-reduced-motion: reduce) {
     body #ai-tools #aiToolsGrid .ai-flip-card.is-flipped .ai-flip-back { animation: none; }
 }
+
+body #ai-tools #aiToolsGrid .ai-icon svg {
+    display: block !important;
+    width: 30px;
+    height: 30px;
+    color: #fff !important;
+}
+body #ai-tools #aiToolsGrid .chatgpt .ai-card-watermark { display: none !important; }
