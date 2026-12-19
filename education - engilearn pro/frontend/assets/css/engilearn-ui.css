@@ -187,3 +187,35 @@ body #branches.branch-showcase .branch-book-card .branch-book-turn:focus-visible
     outline: 3px solid #799b0b !important;
     outline-offset: 3px;
 }
+
+/* Keep rank badges legible and remove inherited dark/red decorations. */
+body #branches.branch-showcase .branch-card.branch-book-card .branch-image {
+    background-color: #f4f5f1 !important;
+    background-image: linear-gradient(#dbe1e4 1px, transparent 1px),
+        linear-gradient(90deg, #dbe1e4 1px, transparent 1px) !important;
+    background-size: 38px 38px !important;
+    background-position: center !important;
+    position: relative;
+    isolation: isolate;
+}
+body #branches.branch-showcase .branch-card.branch-book-card .branch-image .rank {
+    align-self: flex-start !important;
+    background: #c4f329 !important;
+    border: 1px solid #91a940 !important;
+    border-radius: 999px !important;
+    color: #172000 !important;
+    font-family: "Poppins", "Segoe UI", Arial, sans-serif !important;
+    font-size: .75rem !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    padding: .42rem .75rem !important;
+    white-space: nowrap !important;
+    max-width: none !important;
+    box-shadow: 0 2px 5px rgba(27, 38, 25, .08) !important;
+    backdrop-filter: none !important;
+}
+body #branches.branch-showcase .branch-card.branch-book-card .branch-image .rank::before,
+body #branches.branch-showcase .branch-card.branch-book-card .branch-image .rank::after {
+    content: none !important;
+    display: none !important;
+}
