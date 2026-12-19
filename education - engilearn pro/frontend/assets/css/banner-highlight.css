@@ -1,0 +1,23 @@
+/* Selection highlight on section banner titles. */
+body :is(.branch-section-head, #ai-tools .ai-lab-header, #branches .branch-hero-panel,
+    #videos .section-heading, #pyq .pyq-hero, #contact .section-heading,
+    .lecture-page > .lecture-hero, .pyq-library-page > .pyq-library-hero,
+    .repeat-flow-page > .repeat-flow-hero, .branch-detail-page > .branch-detail-hero,
+    .lms-hero) .banner-highlight {
+    display: inline;
+    background: #c4f329 !important;
+    color: #101211 !important;
+    border: 1px solid #20241b;
+    padding: 0 .12em .04em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+/* Small selection handles match the homepage accent. */
+.banner-highlight {
+    position: relative;
+    background-image: linear-gradient(#fff,#fff), linear-gradient(#fff,#fff);
+    background-size: 7px 7px;
+    background-position: left top, right bottom;
+    background-repeat: no-repeat;
+}
