@@ -57,3 +57,48 @@ body[data-library-mode="subscriber"] .lecture-hero .banner-highlight {
     border: 1px solid #46521e !important;
     vertical-align: baseline;
 }
+
+/* Match the banner copy to the grid in both themes. */
+html body[data-library-mode="subscriber"] main.lecture-page > section.lecture-hero {
+    display: block !important;
+    width: 100% !important;
+    text-align: left !important;
+}
+html body[data-library-mode="subscriber"] main.lecture-page > section.lecture-hero > div:first-child {
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: .6rem;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    text-align: left !important;
+    background: transparent !important;
+}
+html body[data-library-mode="subscriber"] main.lecture-page > section.lecture-hero .pyq-kicker {
+    display: inline-flex !important;
+    align-items: center;
+    margin: 0 !important;
+    padding: .4rem .75rem !important;
+    color: var(--sub-ink) !important;
+    background: var(--sub-line) !important;
+    border: 1px solid var(--sub-line) !important;
+    border-radius: 999px !important;
+    opacity: 1 !important;
+}
+html body[data-library-mode="subscriber"] main.lecture-page > section.lecture-hero #subscriberLibraryTitle {
+    color: var(--sub-ink) !important;
+    text-align: left !important;
+    margin: .15rem 0 !important;
+    overflow-wrap: anywhere;
+}
+html body[data-library-mode="subscriber"] main.lecture-page > section.lecture-hero #subscriberLibraryDescription {
+    color: var(--sub-muted) !important;
+    text-align: left !important;
+    margin: 0 !important;
+    opacity: 1 !important;
+    max-width: 70ch;
+}
+html body[data-library-mode="subscriber"] main.lecture-page > section.lecture-hero > .lecture-hero-stats:empty {
+    display: none !important;
+}
