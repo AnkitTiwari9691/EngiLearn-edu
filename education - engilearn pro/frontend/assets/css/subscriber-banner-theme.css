@@ -1,0 +1,59 @@
+/* Subscriber library banner */
+body[data-library-mode="subscriber"] .lecture-hero {
+    --sub-ink: #171b18;
+    --sub-muted: #46504a;
+    --sub-line: #d4dbd3;
+    box-sizing: border-box;
+    display: block !important;
+    min-height: 0 !important;
+    padding: clamp(1.5rem, 3.3vw, 3.5rem) !important;
+    background: #f4f5f1 !important;
+    background-image: linear-gradient(#dbe1e4 1px, transparent 1px),
+        linear-gradient(90deg, #dbe1e4 1px, transparent 1px) !important;
+    background-size: 38px 38px !important;
+    border: 1px solid var(--sub-line) !important;
+    border-radius: clamp(18px, 2vw, 28px) !important;
+    color: var(--sub-ink) !important;
+    text-align: left !important;
+}
+body[data-theme="dark"][data-library-mode="subscriber"] .lecture-hero,
+html[data-theme="dark"] body[data-library-mode="subscriber"] .lecture-hero {
+    --sub-ink: #f5f6f4;
+    --sub-muted: #c1cac2;
+    --sub-line: #39413b;
+    background: #101211 !important;
+    background-image: linear-gradient(#292e2b 1px, transparent 1px),
+        linear-gradient(90deg, #292e2b 1px, transparent 1px) !important;
+}
+body[data-library-mode="subscriber"] .lecture-hero::before,
+body[data-library-mode="subscriber"] .lecture-hero::after {
+    content: none !important;
+}
+body[data-library-mode="subscriber"] .lecture-hero h1 {
+    color: var(--sub-ink) !important;
+    font: 900 clamp(1.85rem, 3.8vw, 4.4rem)/1.12 Arial, Helvetica, sans-serif !important;
+    letter-spacing: -.055em !important;
+    text-transform: uppercase;
+    margin: .65em 0 .35em !important;
+}
+body[data-library-mode="subscriber"] .lecture-hero p {
+    color: var(--sub-muted) !important;
+    font-size: clamp(.95rem, 1.3vw, 1.2rem) !important;
+    line-height: 1.6 !important;
+}
+body[data-library-mode="subscriber"] .lecture-hero .pyq-kicker {
+    background: transparent !important;
+    border: 1px solid var(--sub-line) !important;
+    color: var(--sub-ink) !important;
+}
+body[data-library-mode="subscriber"] .lecture-hero .banner-highlight {
+    display: inline-block !important;
+    max-width: 100%;
+    margin: .06em 0 !important;
+    padding: .02em .12em .06em !important;
+    line-height: 1.05 !important;
+    background: #c4f329 !important;
+    color: #101211 !important;
+    border: 1px solid #46521e !important;
+    vertical-align: baseline;
+}
