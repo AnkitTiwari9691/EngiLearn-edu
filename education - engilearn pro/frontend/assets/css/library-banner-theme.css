@@ -125,3 +125,12 @@ body.theme-engine-ready[data-theme][data-ui-theme] :is(.branch-detail-hero, .lec
     background: none !important;
     opacity: 0 !important;
 }
+
+/* These three page banners do not show summary cards. Keep the data
+   containers available to their existing page scripts. */
+body :is(.branch-detail-hero, .lecture-hero, .repeat-flow-hero) {
+    grid-template-columns: minmax(0, 1fr) !important;
+}
+body :is(.branch-detail-hero, .lecture-hero, .repeat-flow-hero) > :is(.branch-detail-stats, .lecture-hero-stats, .repeat-hero-stats) {
+    display: none !important;
+}
