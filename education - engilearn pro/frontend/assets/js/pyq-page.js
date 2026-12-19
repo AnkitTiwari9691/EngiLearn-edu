@@ -515,31 +515,35 @@ function parseCsvRows(csvText) {
     let row = [];
     let cell = "";
     let quoted = false;
-    String(csvText || "").replace(/^\uFEFF/, "").split("").forEach((char, index, chars) => {
+    const text = String(csvText || "").replace(/^\uFEFF/, "");
+
+    for (let index = 0; index < text.length; index += 1) {
+        const char = text[index];
         if (char === '"') {
-            if (quoted && chars[index + 1] === '"') {
+            if (quoted && text[index + 1] === '"') {
                 cell += '"';
-                chars[index + 1] = "";
+                index += 1;
             } else {
                 quoted = !quoted;
             }
-            return;
+            continue;
         }
         if (char === "," && !quoted) {
             row.push(cell);
             cell = "";
-            return;
+            continue;
         }
         if ((char === "\n" || char === "\r") && !quoted) {
-            if (char === "\r" && chars[index + 1] === "\n") chars[index + 1] = "";
             row.push(cell);
             if (row.some((value) => String(value || "").trim())) rows.push(row);
             row = [];
             cell = "";
-            return;
+            if (char === "\r" && text[index + 1] === "\n") index += 1;
+            continue;
         }
         cell += char;
-    });
+    }
+
     row.push(cell);
     if (row.some((value) => String(value || "").trim())) rows.push(row);
     if (!rows.length) return [];
@@ -2201,15 +2205,18 @@ async function loadLibrary(attempt = 0) {
     const staticPromise = loadPyqStaticContent();
     const renderLocalPyq = () => applyPyqLibraryData(settings, pyqContentWithStatic(content), query);
 
-    if (cachedPyq.length) {
-        Promise.allSettled([canonicalPromise, staticPromise]).then(renderLocalPyq);
-    } else {
+    if (!cachedPyq.length) {
         renderPyqLoadingState("Loading PYQ metadata from local CSV import...");
-        Promise.allSettled([canonicalPromise, staticPromise]).then(() => {
-            if (pyqStaticContent.length) renderLocalPyq();
-        });
     }
 
+    // Show cached/static papers as soon as the large index is ready. The canonical
+    // subject list can finish afterward and refine the picklists without blocking results.
+    staticPromise.then(() => {
+        if (pyqStaticContent.length || cachedPyq.length) renderLocalPyq();
+    });
+    canonicalPromise.then(() => {
+        if (pyqStaticContent.length || cachedPyq.length) renderLocalPyq();
+    });
     if (window.EngiLearnAPI) {
         Promise.all([EngiLearnAPI.getPublicSettings(), EngiLearnAPI.getContent(false), canonicalPromise, staticPromise])
             .then(([settingsData, contentData]) => {
