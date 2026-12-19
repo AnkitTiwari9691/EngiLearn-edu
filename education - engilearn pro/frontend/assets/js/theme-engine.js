@@ -4,25 +4,8 @@
     const ROOT = document.documentElement;
 
     const presets = [
-        ["nothing-os", "Nothing OS", "Dot matrix, monochrome, transparent tech panels", "fa-solid fa-circle-nodes"],
-        ["glassmorphism", "Glassmorphism", "Blurred glass panels with floating depth", "fa-regular fa-gem"],
-        ["liquid-glass", "Liquid Glass", "Fluid translucent glass, refractive borders, soft motion depth", "fa-solid fa-droplet"],
-        ["neumorphism", "Neumorphism", "Soft raised surfaces and gentle shadows", "fa-solid fa-layer-group"],
-        ["cyberpunk", "Cyberpunk", "Neon glow, dark grids, high energy", "fa-solid fa-bolt"],
-        ["neon-grid", "Neon Grid", "Dark app-grid cards with glowing branch icons", "fa-solid fa-grip"],
-        ["luxury-gold", "Luxury Gold", "Premium black and gold editorial finish", "fa-solid fa-crown"],
-        ["simple", "Simple", "Clean colors, clear spacing, and minimal decoration", "fa-solid fa-minus"],
-        ["minimal-light", "Minimal Light", "Quiet whitespace and paper-like clarity", "fa-regular fa-sun"],
-        ["material-design", "Material Design", "Structured surfaces and crisp elevation", "fa-solid fa-shapes"],
-        ["apple-inspired", "Apple Inspired", "Soft gradients, calm spacing, polished cards", "fa-brands fa-apple"],
-        ["gaming", "Gaming", "Bold panels, HUD-like controls, vivid action", "fa-solid fa-gamepad"],
-        ["anime", "Anime", "Playful cards, pastel panels, expressive layout", "fa-solid fa-star"],
-        ["corporate", "Corporate", "Professional, dense, enterprise dashboard", "fa-solid fa-briefcase"],
-        ["futuristic-ai", "Futuristic AI", "AI cockpit, luminous surfaces, data feel", "fa-solid fa-robot"],
-        ["retro", "Retro", "Warm vintage interface and chunky controls", "fa-solid fa-compact-disc"],
-        ["dark-pro", "Dark Pro", "High contrast professional dark workspace", "fa-solid fa-moon"],
-        ["gradient-modern", "Gradient Modern", "Colorful modern gradients and fluid cards", "fa-solid fa-wand-magic-sparkles"]
-    ].map(([id, name, description, icon]) => ({ id, name, description, icon }));
+        { id: "nothing-os", name: "EngiLearn Core", description: "The EngiLearn black, white, and lime theme", icon: "fa-solid fa-graduation-cap" }
+    ];
 
     function safeTheme(id) {
         return presets.some((theme) => theme.id === id) ? id : "nothing-os";

@@ -791,11 +791,10 @@ const adminLms = {
     renderThemeManager() {
         const select = document.getElementById("themeEngineSelect");
         const defaultSelect = document.getElementById("themeDefaultSelect");
-        const grid = document.getElementById("themePreviewGrid");
         const status = document.getElementById("themeEngineStatus");
         const userPreference = document.getElementById("themeUserPreferenceInput");
         const previewInput = document.getElementById("themePreviewInput");
-        if (!select || !defaultSelect || !grid || !window.EngiLearnThemeEngine) return;
+        if (!select || !defaultSelect || !window.EngiLearnThemeEngine) return;
 
         const themeEngine = this.data.settings?.themeEngine || {};
         const activeTheme = themeEngine.activeTheme || "nothing-os";
@@ -818,20 +817,6 @@ const adminLms = {
             .filter(Boolean)
             .forEach((element) => { element.disabled = !isMain; });
 
-        grid.innerHTML = window.EngiLearnThemeEngine.presets.map((theme) => `
-            <button class="theme-preview-card ${theme.id === activeTheme ? "active" : ""}" data-theme-preview="${this.escapeAttribute(theme.id)}" type="button">
-                <i class="${this.escapeAttribute(theme.icon)}"></i>
-                <strong>${this.escapeHtml(theme.name)}</strong>
-                <span>${this.escapeHtml(theme.description)}</span>
-            </button>
-        `).join("");
-        grid.querySelectorAll("[data-theme-preview]").forEach((button) => {
-            button.addEventListener("click", () => {
-                select.value = button.dataset.themePreview;
-                this.previewSelectedTheme();
-            });
-        });
-
         window.EngiLearnThemeEngine.apply(activeTheme);
     },
 
@@ -850,9 +835,6 @@ const adminLms = {
             document.body.dataset.uiTheme = themeId;
             document.body.classList.add("theme-engine-ready");
         }
-        document.querySelectorAll(".theme-preview-card").forEach((card) => {
-            card.classList.toggle("active", card.dataset.themePreview === themeId);
-        });
         if (status) status.textContent = `Preview: ${theme?.name || themeId}`;
         if (showStatus) this.showActionStatus(`Previewing ${theme?.name || themeId}. Click Apply Website Theme to save it.`);
     },
