@@ -1,21 +1,38 @@
 /* Recommended lectures in the subscriber card */
 body #videos .video-subscription-card .video-recommendations {
+    --rec-card: #f4f5f1;
+    --rec-ink: #171b18;
+    --rec-muted: #46504a;
+    --rec-line: #d4dbd3;
+    --rec-action: #171b18;
+    --rec-action-ink: #fff;
     margin: 1.5rem 0 !important;
     padding: 1.2rem 0 !important;
-    border-top: 1px solid #d4dbd3 !important;
-    border-bottom: 1px solid #d4dbd3 !important;
+    border-block: 1px solid var(--rec-line) !important;
+}
+body[data-theme="dark"] #videos .video-subscription-card .video-recommendations,
+html[data-theme="dark"] body #videos .video-subscription-card .video-recommendations {
+    --rec-card: #1c201d;
+    --rec-ink: #f5f6f4;
+    --rec-muted: #b9c2bb;
+    --rec-line: #39413b;
+    --rec-action: #c4f329;
+    --rec-action-ink: #171b18;
 }
 body #videos .video-subscription-card .video-recommendations h4 {
     font: 800 1.15rem/1.3 Poppins, Arial, sans-serif !important;
-    color: #171b18 !important;
+    color: var(--rec-ink) !important;
     margin: 0 0 .9rem !important;
 }
 body #videos .video-subscription-card .video-recommendations h4 i {
-    color: #526d08 !important;
+    color: var(--rec-ink) !important;
+    background: #c4f329;
+    border-radius: 9px;
+    padding: .4rem;
 }
 body #videos .video-recommendation-list {
     display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)) !important;
     gap: 1rem !important;
     align-items: stretch;
 }
@@ -23,21 +40,26 @@ body #videos .video-recommendation-item {
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
-    background: #f4f5f1 !important;
-    border: 1px solid #d4dbd3 !important;
-    border-radius: 16px !important;
-    padding: .7rem !important;
-    gap: .65rem !important;
+    background: var(--rec-card) !important;
+    border: 1px solid var(--rec-line) !important;
+    border-radius: 18px !important;
+    padding: .8rem !important;
+    gap: .7rem !important;
     min-width: 0;
 }
 body #videos .video-recommendation-thumbnail {
     flex: none !important;
     width: 100% !important;
     aspect-ratio: 16 / 9;
-    border-radius: 10px !important;
+    border-radius: 12px !important;
 }
 body #videos .video-recommendation-thumbnail img { width: 100%; height: 100%; object-fit: cover; }
-body #videos .video-recommendation-play { background: #171b18dc !important; color: #fff !important; }
+body #videos .video-recommendation-play {
+    background: #c4f329 !important;
+    color: #171b18 !important;
+    width: 32px;
+    height: 32px;
+}
 body #videos .video-recommendation-copy { flex: 1 1 auto; gap: .3rem; }
 body #videos .video-recommendation-copy :is(strong, small) {
     white-space: normal !important;
@@ -45,29 +67,16 @@ body #videos .video-recommendation-copy :is(strong, small) {
     text-overflow: clip !important;
     overflow-wrap: anywhere;
 }
-body #videos .video-recommendation-copy strong { color: #171b18 !important; font-size: .95rem !important; }
-body #videos .video-recommendation-copy small { color: #4c574e !important; font-size: .8rem !important; }
+body #videos .video-recommendation-copy strong { color: var(--rec-ink) !important; font-size: .95rem !important; }
+body #videos .video-recommendation-copy small { color: var(--rec-muted) !important; font-size: .8rem !important; }
 body #videos .video-recommendation-watch {
     justify-content: center;
     align-self: flex-start;
-    background: #171b18 !important;
-    color: #fff !important;
+    background: var(--rec-action) !important;
+    color: var(--rec-action-ink) !important;
     padding: .6rem .9rem !important;
     min-height: 40px;
     font-size: .85rem !important;
+    border-radius: 999px !important;
 }
-body #videos .video-recommendation-watch:focus-visible { outline: 2px solid #719400; outline-offset: 3px; }
-body[data-theme="dark"] #videos .video-recommendation-item {
-    background: #1c201d !important;
-    border-color: #39413b !important;
-}
-body[data-theme="dark"] #videos .video-recommendation-copy strong,
-body[data-theme="dark"] #videos .video-recommendations h4 { color: #f4f5f1 !important; }
-body[data-theme="dark"] #videos .video-recommendation-copy small { color: #c1cac2 !important; }
-body[data-theme="dark"] #videos .video-recommendation-watch { background: #c4f329 !important; color: #171b18 !important; }
-@media (max-width: 900px) {
-    body #videos .video-recommendation-list { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-}
-@media (max-width: 560px) {
-    body #videos .video-recommendation-list { grid-template-columns: minmax(0, 1fr) !important; }
-}
+body #videos .video-recommendation-watch:focus-visible { outline: 2px solid #89ad21; outline-offset: 3px; }
