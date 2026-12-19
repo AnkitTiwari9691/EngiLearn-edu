@@ -172,3 +172,13 @@ body.theme-engine-ready[data-theme="dark"][data-ui-theme] .lecture-page > .lectu
         max-width: 62ch !important;
     }
 }
+/* Keep the standalone video library banner centered at a readable page width. */
+body:not(.lms-body) main.lecture-page > section.lecture-hero {
+    box-sizing: border-box !important;
+    left: auto !important;
+    margin: 0 auto 1.5rem !important;
+    max-width: 1400px !important;
+    position: relative !important;
+    transform: none !important;
+    width: 100% !important;
+}
