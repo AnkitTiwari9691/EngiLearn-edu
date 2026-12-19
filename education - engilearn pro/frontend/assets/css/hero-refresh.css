@@ -126,3 +126,17 @@
     border-radius: 0 !important;
 }
 .header .nav-container .nav-menu a[href="#home"]::after { display: none; }
+
+.header .nav-container {
+    background: #fff;
+    border-color: #e2e2e2;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+}
+.header .nav-container .logo,
+.header .nav-container .nav-menu { background: transparent; border-color: transparent; }
+body[data-theme="dark"] .header .nav-container {
+    background: #171719;
+    border-color: #333;
+}
+body[data-theme="dark"] .header .nav-container .logo,
+body[data-theme="dark"] .header .nav-container .nav-menu a { color: #f5f5f5; }
