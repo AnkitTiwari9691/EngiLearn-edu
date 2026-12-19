@@ -1167,6 +1167,7 @@ async function mirrorAuthDbCollectionsToMongo(db) {
 }
 
 function mergePersistedUsers(existingUsers = [], incomingUsers = []) {
+    const accessFields = ["toolHubAccess", "repeatedQuestionsAccess", "subscriberVideoAccess"];
     const merged = [];
     const findMatch = (user) => merged.findIndex((candidate) =>
         String(candidate?.id ?? "") === String(user?.id ?? "")
@@ -1182,6 +1183,36 @@ function mergePersistedUsers(existingUsers = [], incomingUsers = []) {
         }
         const previous = merged[index];
         const combined = { ...previous, ...user };
+        // Access grants are durable account state. A warm serverless instance
+        // can submit an older user snapshot after an admin changes a grant, so
+        // merge each grant by its explicit update time instead of last writer.
+        for (const field of accessFields) {
+            const previousUpdatedAt = previous[`${field}UpdatedAt`] || previous[`${field}GrantedAt`] || "";
+            const incomingUpdatedAt = user[`${field}UpdatedAt`] || user[`${field}GrantedAt`] || "";
+            const previousTime = Date.parse(previousUpdatedAt) || 0;
+            const incomingTime = Date.parse(incomingUpdatedAt) || 0;
+            if (previousTime > incomingTime || (previousTime > 0 && incomingTime === 0)) {
+                combined[field] = previous[field];
+                combined[`${field}UpdatedAt`] = previous[`${field}UpdatedAt`] || previousUpdatedAt;
+                combined[`${field}GrantedAt`] = previous[`${field}GrantedAt`] || "";
+            } else if (incomingTime > previousTime) {
+                combined[`${field}UpdatedAt`] = user[`${field}UpdatedAt`] || incomingUpdatedAt;
+            } else if (previous[field] === true && user[field] !== true) {
+                // Keep legacy grants that predate explicit grant timestamps;
+                // new revokes always carry UpdatedAt and take effect above.
+                combined[field] = true;
+            }
+        }
+        const previousScopes = previous.repeatedQuestionsSemesterAccess || {};
+        const incomingScopes = user.repeatedQuestionsSemesterAccess || {};
+        if (Object.keys(previousScopes).length || Object.keys(incomingScopes).length) {
+            combined.repeatedQuestionsSemesterAccess = { ...previousScopes, ...incomingScopes };
+            Object.entries(previousScopes).forEach(([scope, date]) => {
+                const previousTime = Date.parse(date) || 0;
+                const incomingTime = Date.parse(incomingScopes[scope]) || 0;
+                if (previousTime > incomingTime) combined.repeatedQuestionsSemesterAccess[scope] = date;
+            });
+        }
         // Once archived, a stale active copy cannot silently restore access.
         if (previous.accountArchived === true && user.accountArchived !== false) {
             combined.accountArchived = true;
@@ -4065,6 +4096,7 @@ function grantPaymentAccess(user, payment, verifiedAt, paymentId) {
         // is always decided from repeatedQuestionsSemesterAccess, never globally.
         user.repeatedQuestionsAccess = true;
         user.repeatedQuestionsAccessGrantedAt = verifiedAt;
+        user.repeatedQuestionsAccessUpdatedAt = verifiedAt;
         user.repeatedQuestionsPaymentId = paymentId;
         return;
     }
@@ -4079,6 +4111,7 @@ function grantPaymentAccess(user, payment, verifiedAt, paymentId) {
     }
     user.toolHubAccess = true;
     user.toolHubAccessGrantedAt = user.toolHubAccessGrantedAt || verifiedAt;
+    user.toolHubAccessUpdatedAt = verifiedAt;
     user.toolHubPaymentId = user.toolHubPaymentId || paymentId;
 }
 
@@ -5647,8 +5680,10 @@ app.patch("/api/admin/users/:id/access", requireAuth, requireAdmin, async (req, 
     allowed.forEach((field) => {
         if (!Object.prototype.hasOwnProperty.call(req.body || {}, field)) return;
         const enabled = boolValue(req.body[field], false);
+        const updatedAt = new Date().toISOString();
         user[field] = enabled;
-        user[`${field}GrantedAt`] = enabled ? new Date().toISOString() : "";
+        user[`${field}UpdatedAt`] = updatedAt;
+        user[`${field}GrantedAt`] = enabled ? updatedAt : "";
         changed.push(`${field}: ${enabled ? "enabled" : "disabled"}`);
     });
     if (!changed.length) return res.status(400).json({ message: "No access field selected" });
