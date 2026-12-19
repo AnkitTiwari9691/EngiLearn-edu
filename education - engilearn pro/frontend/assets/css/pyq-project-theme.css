@@ -1,0 +1,304 @@
+/* EngiLearn PYQ section: unified grid, typography, cards, filters, and actions. */
+main.pyq-library-page {
+    --pyq-ink: #171b18;
+    --pyq-muted: #56605a;
+    --pyq-line: #d8ded7;
+    --pyq-surface: #ffffff;
+    --pyq-soft: #f2f4ef;
+    --pyq-accent: #c4f329;
+    --pyq-accent-line: #a9d61b;
+    box-sizing: border-box;
+    color: var(--pyq-ink);
+    isolation: isolate;
+    max-width: 1560px;
+    padding: clamp(5.5rem, 7vw, 7rem) clamp(1rem, 2.5vw, 2rem) 4rem;
+}
+main.pyq-library-page > .pyq-library-hero {
+    align-items: center !important;
+    box-sizing: border-box !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    margin: 0 auto clamp(1rem, 2vw, 1.5rem) !important;
+    min-height: clamp(150px, 17vw, 230px) !important;
+    padding: clamp(1.25rem, 3vw, 2.6rem) !important;
+    width: 100% !important;
+}
+main.pyq-library-page > .pyq-library-hero h1 {
+    font-size: clamp(2rem, 4.2vw, 4rem) !important;
+    line-height: 1.04 !important;
+    max-width: 100% !important;
+    text-wrap: balance;
+}
+main.pyq-library-page > .pyq-step-flow {
+    background-color: var(--pyq-soft) !important;
+    background-image:
+        radial-gradient(circle, rgba(70, 80, 73, .11) .8px, transparent 1px),
+        linear-gradient(rgba(148, 158, 151, .14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 158, 151, .14) 1px, transparent 1px) !important;
+    background-size: 20px 20px, 44px 44px, 44px 44px !important;
+    border: 1px solid var(--pyq-line) !important;
+    border-radius: 24px !important;
+    box-shadow: 0 14px 34px rgba(20, 26, 21, .07) !important;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: clamp(1rem, 2.2vw, 1.7rem) !important;
+    width: 100%;
+}
+main.pyq-library-page .pyq-step-flow-head {
+    align-items: end !important;
+    border-bottom: 1px solid var(--pyq-line) !important;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+}
+main.pyq-library-page .pyq-step-flow-head > div:first-child { min-width: min(100%, 340px); }
+main.pyq-library-page .pyq-step-flow-head h2 {
+    color: var(--pyq-ink) !important;
+    font-size: clamp(1.55rem, 2.8vw, 2.35rem) !important;
+    font-weight: 900 !important;
+    letter-spacing: -.04em !important;
+    line-height: 1.1;
+    margin: .55rem 0 .35rem;
+    text-wrap: balance;
+}
+main.pyq-library-page .pyq-step-flow-head p {
+    color: var(--pyq-muted) !important;
+    line-height: 1.55;
+    margin: 0;
+    max-width: 64ch;
+}
+main.pyq-library-page .pyq-step-flow-head .pyq-kicker {
+    background: var(--pyq-accent) !important;
+    border: 1px solid var(--pyq-accent-line) !important;
+    border-radius: 999px !important;
+    color: var(--pyq-ink) !important;
+    font-weight: 850;
+    letter-spacing: .08em;
+}
+main.pyq-library-page .pyq-step-crumbs { gap: .5rem !important; }
+main.pyq-library-page .pyq-step-crumbs a {
+    background: var(--pyq-surface) !important;
+    border: 1px solid var(--pyq-line) !important;
+    border-radius: 999px !important;
+    color: var(--pyq-ink) !important;
+    font-weight: 750;
+    min-height: 42px;
+    transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+main.pyq-library-page .pyq-step-crumbs a:hover { border-color: var(--pyq-accent-line) !important; transform: translateY(-1px); }
+main.pyq-library-page .pyq-step-crumbs a.active,
+main.pyq-library-page .pyq-step-crumbs a[aria-current="step"] {
+    background: var(--pyq-accent) !important;
+    border-color: var(--pyq-accent-line) !important;
+    color: var(--pyq-ink) !important;
+}
+main.pyq-library-page .pyq-step-picklists {
+    background: rgba(255, 255, 255, .72) !important;
+    border: 1px solid var(--pyq-line) !important;
+    border-radius: 18px !important;
+    display: grid;
+    gap: .8rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0 0 1rem !important;
+    padding: .9rem !important;
+}
+main.pyq-library-page .pyq-step-picklists label {
+    color: var(--pyq-ink) !important;
+    font-size: .78rem;
+    font-weight: 800;
+    gap: .4rem;
+    min-width: 0;
+}
+main.pyq-library-page .pyq-step-picklists select {
+    background-color: var(--pyq-surface) !important;
+    border: 1px solid var(--pyq-line) !important;
+    border-radius: 12px !important;
+    color: var(--pyq-ink) !important;
+    font-weight: 650;
+    min-height: 46px;
+    min-width: 0;
+    width: 100%;
+}
+main.pyq-library-page .pyq-step-grid {
+    display: grid;
+    gap: .9rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+}
+main.pyq-library-page .pyq-step-card {
+    background: var(--pyq-surface) !important;
+    border: 1px solid var(--pyq-line) !important;
+    border-top: 3px solid var(--pyq-accent) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 8px 22px rgba(20, 26, 21, .055) !important;
+    color: var(--pyq-ink) !important;
+    gap: .7rem;
+    min-width: 0;
+    padding: 1rem !important;
+    text-decoration: none;
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease !important;
+}
+main.pyq-library-page .pyq-step-card:visited { color: var(--pyq-ink) !important; }
+main.pyq-library-page .pyq-step-card:not(.pyq-step-card-empty):hover,
+main.pyq-library-page .pyq-step-card:not(.pyq-step-card-empty):focus-visible {
+    border-color: var(--pyq-accent-line) !important;
+    border-top-color: var(--pyq-accent) !important;
+    box-shadow: 0 14px 30px rgba(20, 26, 21, .11) !important;
+    outline: none;
+    transform: translateY(-2px) !important;
+}
+main.pyq-library-page .pyq-step-card h3 {
+    color: var(--pyq-ink) !important;
+    font-size: 1.02rem;
+    font-weight: 850;
+    letter-spacing: -.025em;
+    line-height: 1.28;
+}
+main.pyq-library-page .pyq-step-card p { color: var(--pyq-muted) !important; line-height: 1.5; }
+main.pyq-library-page .pyq-step-index {
+    background: var(--pyq-ink) !important;
+    border: 1px solid var(--pyq-ink) !important;
+    border-radius: 999px;
+    color: #fff !important;
+    font-weight: 850;
+}
+main.pyq-library-page .pyq-step-meta { gap: .5rem; }
+main.pyq-library-page .pyq-step-meta span {
+    background: var(--pyq-soft) !important;
+    border: 1px solid var(--pyq-line) !important;
+    border-radius: 12px !important;
+    color: var(--pyq-muted) !important;
+    gap: .15rem;
+    padding: .55rem .65rem;
+}
+main.pyq-library-page .pyq-step-meta strong { color: var(--pyq-ink) !important; font-weight: 850; }
+main.pyq-library-page .pyq-step-card-empty { opacity: .8; }
+main.pyq-library-page .pyq-step-card-selected { grid-column: 1 / -1; }
+main.pyq-library-page .pyq-step-papers {
+    background: var(--pyq-surface) !important;
+    border: 1px solid var(--pyq-line) !important;
+    border-radius: 20px !important;
+    grid-column: 1 / -1;
+    padding: clamp(.9rem, 2vw, 1.35rem) !important;
+}
+main.pyq-library-page .pyq-step-papers-head h3 { color: var(--pyq-ink) !important; font-weight: 900; }
+main.pyq-library-page .pyq-step-papers-head p { color: var(--pyq-muted) !important; }
+main.pyq-library-page .pyq-grid > .pyq-paper-card,
+main.pyq-library-page .pyq-step-paper-grid > .pyq-paper-card,
+main.pyq-library-page .pyq-grid > .pyq-library-card {
+    border-top-color: var(--pyq-accent) !important;
+}
+main.pyq-library-page .pyq-btn,
+main.pyq-library-page .pyq-load-more {
+    background: var(--pyq-ink) !important;
+    border: 1px solid var(--pyq-ink) !important;
+    border-radius: 999px !important;
+    color: #fff !important;
+    font-weight: 850;
+    min-height: 44px;
+    transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+}
+main.pyq-library-page .pyq-btn:hover,
+main.pyq-library-page .pyq-btn:focus-visible,
+main.pyq-library-page .pyq-load-more:hover,
+main.pyq-library-page .pyq-load-more:focus-visible {
+    background: var(--pyq-accent) !important;
+    border-color: var(--pyq-accent-line) !important;
+    color: var(--pyq-ink) !important;
+    transform: translateY(-1px);
+}
+main.pyq-library-page .pyq-btn.secondary {
+    background: var(--pyq-surface) !important;
+    border-color: var(--pyq-line) !important;
+    color: var(--pyq-ink) !important;
+}
+main.pyq-library-page .pyq-btn.secondary:hover,
+main.pyq-library-page .pyq-btn.secondary:focus-visible {
+    background: var(--pyq-accent) !important;
+    border-color: var(--pyq-accent-line) !important;
+    color: var(--pyq-ink) !important;
+}
+main.pyq-library-page :is(a, button, select, input):focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--pyq-accent) 72%, transparent);
+    outline-offset: 2px;
+}
+main.pyq-library-page .lms-empty {
+    background: var(--pyq-surface);
+    border: 1px dashed var(--pyq-line);
+    border-radius: 16px;
+    color: var(--pyq-muted);
+    grid-column: 1 / -1;
+    padding: 1.25rem;
+}
+body[data-theme="dark"] main.pyq-library-page {
+    --pyq-ink: #f4f6f2;
+    --pyq-muted: #c3cbc4;
+    --pyq-line: #373d38;
+    --pyq-surface: #171a18;
+    --pyq-soft: #101211;
+    --pyq-accent: #c4f329;
+    --pyq-accent-line: #a9d61b;
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, .035) .75px, transparent 1px),
+        linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+    background-size: 18px 18px, 44px 44px, 44px 44px;
+}
+body[data-theme="dark"] main.pyq-library-page > .pyq-step-flow {
+    background-color: #101211 !important;
+    border-color: #343a35 !important;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, .22) !important;
+}
+body[data-theme="dark"] main.pyq-library-page .pyq-step-picklists {
+    background: #171a18 !important;
+    border-color: #373d38 !important;
+}
+body[data-theme="dark"] main.pyq-library-page .pyq-step-picklists select {
+    background-color: #101211 !important;
+    border-color: #3b423c !important;
+    color: #f4f6f2 !important;
+}
+body[data-theme="dark"] main.pyq-library-page .pyq-step-card {
+    background: #171a18 !important;
+    border-color: #373d38 !important;
+    border-top-color: var(--pyq-accent) !important;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .22) !important;
+}
+body[data-theme="dark"] main.pyq-library-page .pyq-step-card:hover,
+body[data-theme="dark"] main.pyq-library-page .pyq-step-card:focus-visible {
+    box-shadow: inset 0 3px 0 var(--pyq-accent), 0 16px 32px rgba(0, 0, 0, .3) !important;
+}
+body[data-theme="dark"] main.pyq-library-page .pyq-step-meta span,
+body[data-theme="dark"] main.pyq-library-page .pyq-step-papers {
+    background: #1e221f !important;
+    border-color: #373d38 !important;
+}
+body[data-theme="dark"] main.pyq-library-page .pyq-btn.secondary {
+    background: #1e221f !important;
+    border-color: #414941 !important;
+    color: #f4f6f2 !important;
+}
+body[data-theme="dark"] main.pyq-library-page .pyq-btn.secondary:hover,
+body[data-theme="dark"] main.pyq-library-page .pyq-btn.secondary:focus-visible {
+    background: var(--pyq-accent) !important;
+    border-color: var(--pyq-accent-line) !important;
+    color: #171b18 !important;
+}
+@media (max-width: 860px) {
+    main.pyq-library-page .pyq-step-picklists { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 540px) {
+    main.pyq-library-page { padding-inline: .7rem; }
+    main.pyq-library-page > .pyq-step-flow { border-radius: 18px !important; padding: .85rem !important; }
+    main.pyq-library-page .pyq-step-picklists { grid-template-columns: minmax(0, 1fr); }
+    main.pyq-library-page .pyq-step-grid { grid-template-columns: minmax(0, 1fr); }
+    main.pyq-library-page .pyq-step-crumbs { justify-content: flex-start; width: 100%; }
+    main.pyq-library-page .pyq-step-card-selected { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+    main.pyq-library-page *, main.pyq-library-page *::before, main.pyq-library-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
