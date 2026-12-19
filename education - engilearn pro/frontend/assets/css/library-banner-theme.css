@@ -195,3 +195,19 @@ body:not(.lms-body) main.lecture-page > section.lecture-hero > div:first-child >
 body[data-theme="dark"]:not(.lms-body) main.lecture-page > section.lecture-hero > div:first-child > p {
     color: #c2cbc3 !important;
 }
+/* Final route-specific guard: the shared full-width banner styles must not
+   stretch the standalone video library hero or wash out its copy. */
+body:not(.lms-body) main.lecture-page > section.lecture-hero {
+    box-sizing: border-box !important;
+    width: min(1000px, calc(100vw - 2rem)) !important;
+    max-width: min(1000px, calc(100vw - 2rem)) !important;
+    margin: 0 auto 1.5rem !important;
+    left: auto !important;
+    transform: none !important;
+}
+body.theme-engine-ready[data-ui-theme]:not([data-theme="dark"]) main.lecture-page > section.lecture-hero > div:first-child > p {
+    color: #46504a !important;
+}
+body.theme-engine-ready[data-ui-theme]:not([data-theme="dark"]) main.lecture-page > section.lecture-hero .pyq-kicker {
+    color: #171b18 !important;
+}
