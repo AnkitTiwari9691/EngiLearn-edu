@@ -432,6 +432,8 @@ const studyTools = {
             detail = canMiss > 0
                 ? `You can miss ${canMiss} class${canMiss === 1 ? "" : "es"} and stay above ${target}%.`
                 : `You are exactly around the ${target}% target.`;
+        } else if (total > 0 && target === 100) {
+            detail = "A 100% target cannot be reached after a missed class.";
         } else if (total > 0) {
             const needed = Math.ceil(((target / 100) * total - present) / (1 - target / 100));
             detail = `Attend next ${Math.max(0, needed)} class${needed === 1 ? "" : "es"} to reach ${target}%.`;

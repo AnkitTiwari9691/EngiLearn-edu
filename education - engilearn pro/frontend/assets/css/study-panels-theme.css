@@ -111,3 +111,9 @@ body #attendanceModal .attendance-result span { color: var(--panel-muted) !impor
     body #cgpaModal .cgpa-row input:first-child { grid-column: 1 / -1; }
     body :is(#cgpaModal, #stopwatchModal, #pomodoroModal, #notesModal, #attendanceModal, #todoModal) .control-buttons { gap: .45rem; }
 }
+
+body #attendanceModal .attendance-result.danger {
+    background: var(--panel-inset) !important;
+    border-color: #b94a45 !important;
+}
+body #attendanceModal .attendance-result.danger strong { color: var(--panel-ink) !important; }
