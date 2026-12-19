@@ -116,3 +116,74 @@ body :is(.cta-secondary, .lms-btn.secondary, .pyq-btn.secondary, .theme-toggle):
         transition: none;
     }
 }
+
+/* Branch cards share the light grid and lime selection used in the hero. */
+body #branches.branch-showcase .branch-card.branch-book-card {
+    background: #fff !important;
+    border: 1px solid #dce2d9 !important;
+    border-radius: 20px !important;
+    box-shadow: 0 8px 24px rgba(27, 38, 25, .09) !important;
+    color: #161a16 !important;
+}
+body #branches.branch-showcase .branch-book-card .branch-image {
+    background: #f4f5f1 !important;
+    background-image: linear-gradient(#dbe1e4 1px, transparent 1px),
+        linear-gradient(90deg, #dbe1e4 1px, transparent 1px) !important;
+    background-size: 38px 38px !important;
+    border-bottom: 1px solid #dce2d9 !important;
+}
+body #branches.branch-showcase .branch-book-card .branch-image i {
+    background: #c4f329 !important;
+    border: 1px solid #9cba28 !important;
+    border-radius: 14px !important;
+    color: #172000 !important;
+    padding: .65rem !important;
+}
+body #branches.branch-showcase .branch-book-card .rank {
+    background: #fff !important;
+    border: 1px solid #c7d0c3 !important;
+    color: #161a16 !important;
+}
+body #branches.branch-showcase .branch-book-card .branch-content h3 {
+    color: #161a16 !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-weight: 800 !important;
+    letter-spacing: -.035em !important;
+}
+body #branches.branch-showcase .branch-book-card .branch-book-pages {
+    background: #f5f6f2 !important;
+    border: 1px solid #dce2d9 !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+}
+body #branches.branch-showcase .branch-book-card .branch-book-pages::after {
+    background: none !important;
+}
+body #branches.branch-showcase .branch-book-card .branch-book-page-head span {
+    color: #161a16 !important;
+}
+body #branches.branch-showcase .branch-book-card .branch-book-page-head small,
+body #branches.branch-showcase .branch-book-card .branch-book-page-foot,
+body #branches.branch-showcase .branch-book-card .branch-book-subjects li {
+    color: #505b52 !important;
+}
+body #branches.branch-showcase .branch-book-card .branch-book-subjects li {
+    border-bottom: 1px solid #dce2d9 !important;
+}
+body #branches.branch-showcase .branch-book-card .branch-book-turn {
+    background: #161a16 !important;
+    border-color: #161a16 !important;
+    color: #fff !important;
+}
+body #branches.branch-showcase .branch-book-card .branch-book-turn:hover {
+    background: #c4f329 !important;
+    color: #172000 !important;
+}
+body #branches.branch-showcase .branch-book-card .branch-book-dot.active {
+    background: #92b511 !important;
+}
+body #branches.branch-showcase .branch-book-card:focus-visible,
+body #branches.branch-showcase .branch-book-card .branch-book-turn:focus-visible {
+    outline: 3px solid #799b0b !important;
+    outline-offset: 3px;
+}
