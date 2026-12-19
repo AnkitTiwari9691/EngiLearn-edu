@@ -1156,15 +1156,14 @@ async function mirrorAuthDbCollectionsToMongo(db) {
     db.teachers = users.filter((user) => normalizeRole(user.role) === "Teacher");
     db.admins = users.filter((user) => normalizeRole(user.role) === "Admin");
 
-    for (const collectionName of AUTH_DATA_COLLECTIONS) {
-        await replaceMongoCollection(collectionName, db[collectionName] || []);
-    }
-
-    await mongoose.connection.db.collection("settings").replaceOne(
-        { key: "main" },
-        { key: "main", ...(db.settings || {}) },
-        { upsert: true }
-    );
+    await Promise.all([
+        ...AUTH_DATA_COLLECTIONS.map((collectionName) => replaceMongoCollection(collectionName, db[collectionName] || [])),
+        mongoose.connection.db.collection("settings").replaceOne(
+            { key: "main" },
+            { key: "main", ...(db.settings || {}) },
+            { upsert: true }
+        )
+    ]);
 }
 
 function mergePersistedUsers(existingUsers = [], incomingUsers = []) {
