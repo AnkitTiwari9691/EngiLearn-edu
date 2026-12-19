@@ -78,3 +78,24 @@
     .header .nav-container .logo { padding: .35rem .55rem; }
     .header .nav-container .nav-menu { border-radius: 18px; }
 }
+
+.header .nav-container {
+    box-shadow: 0 8px 25px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.08);
+    align-items: center;
+}
+.header .nav-container .logo,
+.header .nav-container .nav-menu { border: 1px solid #dedede; }
+.header .nav-container .nav-menu a {
+    align-items: center;
+    transition: background .18s ease, color .18s ease;
+}
+.header .nav-container .nav-menu a:hover,
+.header .nav-container .nav-menu a:focus-visible {
+    background: #e7e7e7;
+    color: #111;
+}
+.header .nav-container .theme-toggle,
+.header .nav-container .auth-container .mini-btn {
+    box-shadow: 0 2px 6px rgba(0,0,0,.08);
+}
+.header .nav-container :focus-visible { outline: 2px solid #ef343b; outline-offset: 3px; }
