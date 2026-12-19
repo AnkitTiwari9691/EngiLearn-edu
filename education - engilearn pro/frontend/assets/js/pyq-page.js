@@ -1740,7 +1740,6 @@ function renderRepeatedQuestions() {
     more.hidden = visible.length >= repeatedQuestions.length;
     more.textContent = `Show more (${Math.min(8, repeatedQuestions.length - visible.length)})`;
     pyqPerf.repeatedMs = Math.max(1, Math.round((window.performance?.now?.() || Date.now()) - startedAt));
-    updatePyqSpeedBadge();
 }
 
 function showRelatedPapers(id) {
@@ -2119,31 +2118,7 @@ function render() {
     renderPyqStepFlow();
     pyqPerf.renderMs = Math.max(1, Math.round((window.performance?.now?.() || Date.now()) - startedAt));
     pyqPerf.totalMs = Math.max(1, Math.round((window.performance?.now?.() || Date.now()) - pyqPerfStartedAt));
-    updatePyqSpeedBadge();
     syncUrl();
-}
-
-function renderStats() {
-    const branches = pyqBranches.length;
-    const subjects = new Set(records.flatMap((record) => {
-        const groups = branchSubjectGroupsFor(record, "all");
-        return groups.length
-            ? groups.map((group) => `${group.branchId}-${subjectCodeKey(group.subjectCode)}`)
-            : (record.branchIds || [record.branchId]).map((id) => `${id}-${subjectCodeKey(record.subjectCode)}`);
-    })).size;
-    const uploads = records.filter((record) => record.uploaded).length;
-    const availableYears = new Set(records.map((record) => record.year).filter((year) => /^\d{4}$/.test(year))).size;
-    document.getElementById("pyqLibraryStats").innerHTML = [[branches, "Branches"], [subjects, "Subjects"], [availableYears, "Years"], [uploads, "Uploaded papers"]]
-        .map(([value, label]) => `<span><strong>${value}</strong>${label}</span>`).join("")
-        + `<span class="pyq-speed-stat" id="pyqSpeedBadge"><strong>...</strong>Loading speed</span>`;
-    updatePyqSpeedBadge();
-}
-
-function updatePyqSpeedBadge() {
-    const badge = document.getElementById("pyqSpeedBadge");
-    if (!badge) return;
-    const total = pyqPerf.totalMs || Math.max(1, Math.round((window.performance?.now?.() || Date.now()) - pyqPerfStartedAt));
-    badge.innerHTML = `<strong>${total} ms</strong>Load ${pyqPerf.dataMs || total} ms | render ${pyqPerf.renderMs || 0} ms | repeated ${pyqPerf.repeatedMs || 0} ms`;
 }
 
 function showDetails(id) {
@@ -2191,7 +2166,6 @@ function applyPyqLibraryData(settings, content, query) {
         fillRepeatedSubjectOptions();
         renderRepeatedQuestions();
     }
-    renderStats();
     render();
 }
 
