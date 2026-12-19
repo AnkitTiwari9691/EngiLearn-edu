@@ -99,3 +99,17 @@
     box-shadow: 0 2px 6px rgba(0,0,0,.08);
 }
 .header .nav-container :focus-visible { outline: 2px solid #ef343b; outline-offset: 3px; }
+
+@media (min-width: 901px) {
+    .header .nav-container { gap: 1rem; min-height: 82px; }
+    .header .nav-container .logo { min-height: 56px; font-size: 1.1rem; }
+    .header .nav-container .nav-menu { gap: clamp(.15rem, .5vw, .65rem); }
+    .header .nav-container .nav-menu a { font-size: .95rem; font-weight: 600; }
+    .header .nav-container .theme-toggle { width: 46px; height: 46px; }
+    .header .nav-container .auth-container { flex-shrink: 0; }
+}
+@media (min-width: 901px) and (max-width: 1150px) {
+    .header .nav-container { max-width: calc(100% - 1rem); gap: .45rem; padding-inline: .65rem; }
+    .header .nav-container .nav-menu a { padding-inline: .45rem; font-size: .84rem; }
+    .header .nav-container .logo { padding-inline: .5rem; }
+}
