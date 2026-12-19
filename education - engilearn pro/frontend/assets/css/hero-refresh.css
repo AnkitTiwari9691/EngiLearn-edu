@@ -1,0 +1,47 @@
+/* Homepage hero and navigation */
+.header { background: transparent; }
+.header .nav-container {
+    background: rgba(20,20,22,.9);
+    border: 1px solid #303034;
+    max-width: min(1400px, calc(100% - 2rem));
+    width: 100%;
+    padding: .5rem 1rem;
+    justify-content: space-between;
+}
+.header .nav-container .logo { background: transparent; color: white; }
+.header .nav-container .logo i { color: #ef343b; }
+.header .nav-container .nav-menu { margin: 0; }
+.hero {
+    margin: 0;
+    min-height: 82vh;
+    padding: 9rem 1.5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(ellipse at 25% 55%, #142130 0%, transparent 40%), radial-gradient(ellipse at 75% 52%, #292624 0%, transparent 38%), #0b0b0d;
+    color: #fafafa;
+}
+.hero::before, .hero .hero-content::before { display: none; }
+.hero .hero-content { max-width: 1050px; margin: 1.5rem auto; }
+.hero h1 {
+    color: #fafafa;
+    font-size: clamp(2.6rem, 6.2vw, 6.8rem);
+    line-height: 1.08;
+    letter-spacing: -.055em;
+    margin: 0;
+}
+.hero h1 span { color: #fafafa; font-family: Georgia, serif; font-style: italic; font-weight: 400; }
+.hero .cta-buttons { justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+.hero .cta-btn { border-radius: 999px; }
+.hero .cta-primary { background: #f4f4f4; color: #111; }
+.hero .cta-secondary { background: #242427; color: #fff; border: 1px solid #48484a; }
+.hero .hero-quickbar { max-width: 100%; }
+@media (max-width: 900px) {
+    .header .nav-container { max-width: 100%; padding: .4rem .55rem; }
+    .hero { min-height: 70vh; padding: 6rem 1rem 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero *, .header * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
