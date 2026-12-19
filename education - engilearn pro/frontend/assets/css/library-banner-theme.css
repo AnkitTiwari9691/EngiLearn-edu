@@ -216,3 +216,161 @@ body:not(.lms-body) main.lecture-page > section.lecture-hero ::selection {
     color: #171b18 !important;
     background: #c4f329 !important;
 }
+/* Lecture library cards: clearer hierarchy, less cramped copy, and controls
+   that wrap cleanly instead of squeezing the card text column. */
+body:not(.lms-body) main.lecture-page .lecture-toolbar {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-areas: "title layout" "sources sources";
+    align-items: center !important;
+    gap: 1rem !important;
+}
+body:not(.lms-body) main.lecture-page .lecture-toolbar > div:first-child {
+    grid-area: title;
+    min-width: 0;
+}
+body:not(.lms-body) main.lecture-page .lecture-toolbar .lecture-view-tabs[aria-label="Lecture view"] {
+    grid-area: sources;
+    justify-content: flex-start !important;
+    flex-wrap: wrap !important;
+    gap: .55rem !important;
+}
+body:not(.lms-body) main.lecture-page .lecture-toolbar .lecture-view-tabs[aria-label="Lecture layout"] {
+    grid-area: layout;
+    justify-content: flex-end !important;
+}
+body:not(.lms-body) main.lecture-page .lecture-toolbar .lecture-view-tabs button {
+    min-height: 42px;
+    padding: .65rem 1rem !important;
+    white-space: nowrap;
+}
+body:not(.lms-body) main.lecture-page .lecture-grid:not(.list-view) {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr)) !important;
+    align-items: stretch !important;
+    gap: 1rem !important;
+}
+body:not(.lms-body) main.lecture-page .lecture-grid:not(.list-view) .lecture-card {
+    box-sizing: border-box !important;
+    display: grid !important;
+    grid-template-columns: 52px minmax(0, 1fr) !important;
+    grid-template-rows: 52px auto auto auto 1fr auto !important;
+    align-content: stretch !important;
+    align-items: start !important;
+    gap: .75rem .85rem !important;
+    min-width: 0 !important;
+    min-height: 290px !important;
+    height: 100%;
+    padding: 1rem !important;
+    border-radius: 20px !important;
+    border-color: #d8ddd6 !important;
+    background-color: #fff !important;
+    box-shadow: inset 0 3px 0 #c4f329, 0 8px 22px rgba(18, 22, 19, .06) !important;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+body:not(.lms-body) main.lecture-page .lecture-grid:not(.list-view) .lecture-card:hover,
+body:not(.lms-body) main.lecture-page .lecture-grid:not(.list-view) .lecture-card.active {
+    border-color: #b1d91e !important;
+    box-shadow: inset 0 3px 0 #c4f329, 0 14px 28px rgba(18, 22, 19, .12) !important;
+    transform: translateY(-3px);
+}
+body:not(.lms-body) main.lecture-page .lecture-grid:not(.list-view) .lecture-card > div:nth-child(2) {
+    display: contents !important;
+}
+body:not(.lms-body) main.lecture-page .lecture-grid:not(.list-view) .lecture-card .lecture-card-icon {
+    grid-column: 1;
+    grid-row: 1;
+    width: 52px !important;
+    height: 52px !important;
+    border-radius: 15px !important;
+    color: #171b18 !important;
+    background: #c4f329 !important;
+    font-size: 1.05rem;
+}
+body:not(.lms-body) main.lecture-page .lecture-grid:not(.list-view) .lecture-card .video-badge {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    justify-self: start;
+    max-width: 100%;
+    margin: 0 !important;
+    padding: .55rem .75rem !important;
+    border: 1px solid #e0e3dc !important;
+    border-radius: 999px !important;
+    color: #353c37 !important;
+    background: #f5f7f2 !important;
+    font-size: .74rem !important;
+    line-height: 1.25 !important;
+    text-align: left;
+}
+body:not(.lms-body) main.lecture-page .lecture-grid:not(.list-view) .lecture-card h3 {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-width: 0;
+    min-height: 2.6em;
+    margin: 0 !important;
+    color: #171b18 !important;
+    font-size: 1.06rem !important;
+    line-height: 1.3 !important;
+    overflow-wrap: anywhere;
+}
+body:not(.lms-body) main.lecture-page .lecture-grid:not(.list-view) .lecture-card p {
+    grid-column: 1 / -1;
+    min-width: 0;
+    margin: 0 !important;
+    color: #56605a !important;
+    font-size: .88rem !important;
+    line-height: 1.5 !important;
+    overflow-wrap: anywhere;
+}
+body:not(.lms-body) main.lecture-page .lecture-grid:not(.list-view) .lecture-card .lecture-meta-line strong {
+    color: #252d28 !important;
+}
+body:not(.lms-body) main.lecture-page .lecture-grid:not(.list-view) .lecture-card .lecture-watch-btn,
+body:not(.lms-body) main.lecture-page .lecture-grid:not(.list-view) .lecture-card > div:nth-child(2) > a.video-btn {
+    grid-column: 1 / -1;
+    align-self: end;
+    justify-content: center !important;
+    width: 100%;
+    min-height: 46px;
+    margin: .15rem 0 0 !important;
+    border-radius: 999px !important;
+}
+body[data-theme="dark"]:not(.lms-body) main.lecture-page .lecture-grid:not(.list-view) .lecture-card {
+    border-color: #383d39 !important;
+    background-color: #191c1a !important;
+    box-shadow: inset 0 3px 0 #c4f329, 0 10px 26px rgba(0, 0, 0, .2) !important;
+}
+body[data-theme="dark"]:not(.lms-body) main.lecture-page .lecture-grid:not(.list-view) .lecture-card h3 {
+    color: #f5f7f3 !important;
+}
+body[data-theme="dark"]:not(.lms-body) main.lecture-page .lecture-grid:not(.list-view) .lecture-card p,
+body[data-theme="dark"]:not(.lms-body) main.lecture-page .lecture-grid:not(.list-view) .lecture-card .lecture-meta-line strong {
+    color: #c0c8c1 !important;
+}
+body[data-theme="dark"]:not(.lms-body) main.lecture-page .lecture-grid:not(.list-view) .lecture-card .video-badge {
+    border-color: #3b413c !important;
+    color: #e9eee9 !important;
+    background: #252a26 !important;
+}
+@media (max-width: 760px) {
+    body:not(.lms-body) main.lecture-page .lecture-toolbar {
+        grid-template-columns: minmax(0, 1fr) auto !important;
+        grid-template-areas: "title layout" "sources sources";
+        gap: .8rem !important;
+    }
+    body:not(.lms-body) main.lecture-page .lecture-toolbar .lecture-view-tabs[aria-label="Lecture view"] {
+        justify-content: flex-start !important;
+    }
+    body:not(.lms-body) main.lecture-page .lecture-toolbar .lecture-view-tabs[aria-label="Lecture view"] button {
+        flex: 1 1 auto;
+    }
+}
+@media (max-width: 420px) {
+    body:not(.lms-body) main.lecture-page .lecture-toolbar {
+        grid-template-columns: 1fr !important;
+        grid-template-areas: "title" "layout" "sources";
+    }
+    body:not(.lms-body) main.lecture-page .lecture-toolbar .lecture-view-tabs[aria-label="Lecture layout"] {
+        justify-content: flex-start !important;
+    }
+}
