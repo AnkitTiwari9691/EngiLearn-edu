@@ -1,0 +1,71 @@
+/* Smart Calculator */
+body #calculatorModal .tool-modal-content {
+    --calc-surface: #f5f6f2;
+    --calc-key: #fff;
+    --calc-ink: #171b18;
+    --calc-line: #d4dbd3;
+    --calc-op: #e1e7df;
+    width: min(100%, 420px) !important;
+    padding: clamp(1.15rem, 4vw, 2rem) !important;
+    background: var(--calc-surface) !important;
+    color: var(--calc-ink) !important;
+    border: 1px solid var(--calc-line) !important;
+    border-radius: 26px !important;
+}
+body #calculatorModal .modal-header {
+    text-align: left !important;
+    margin-bottom: 1.2rem !important;
+}
+body #calculatorModal .modal-header h2 {
+    color: var(--calc-ink) !important;
+    font: 800 1.65rem/1.2 Poppins, Arial, sans-serif !important;
+}
+body #calculatorModal .modal-header p { color: var(--calc-ink) !important; opacity: .75; }
+body #calculatorModal .modal-icon {
+    color: #171b18 !important;
+    background: #c4f329 !important;
+    border-radius: 14px;
+    padding: .65rem;
+}
+body #calculatorModal .calculator-grid {
+    gap: .55rem !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+body #calculatorModal .calc-display {
+    min-width: 0;
+    min-height: 76px;
+    border-radius: 16px !important;
+    background: #171b18 !important;
+    color: #fff !important;
+    font-variant-numeric: tabular-nums;
+}
+body #calculatorModal .calc-btn {
+    min-height: 52px !important;
+    border-radius: 14px !important;
+    border: 1px solid var(--calc-line) !important;
+    background: var(--calc-key) !important;
+    color: var(--calc-ink) !important;
+    font: 700 1.2rem/1 Poppins, Arial, sans-serif !important;
+    transition: transform .15s ease;
+}
+body #calculatorModal :is(.calc-operator, .calc-clear, .calc-delete) {
+    background: var(--calc-op) !important;
+}
+body #calculatorModal .calc-equals {
+    background: #c4f329 !important;
+    border-color: #9cbf26 !important;
+    color: #171b18 !important;
+}
+body #calculatorModal .calc-btn:active { transform: scale(.95); }
+body #calculatorModal .calc-btn:focus-visible { outline: 2px solid #719400; outline-offset: 2px; }
+html[data-theme="dark"] body #calculatorModal .tool-modal-content,
+body[data-theme="dark"] #calculatorModal .tool-modal-content {
+    --calc-surface: #151816;
+    --calc-key: #252a26;
+    --calc-ink: #f4f5f1;
+    --calc-line: #39413b;
+    --calc-op: #343b35;
+}
+@media (prefers-reduced-motion: reduce) {
+    body #calculatorModal .calc-btn { transition: none; }
+}
