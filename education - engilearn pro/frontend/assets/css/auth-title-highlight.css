@@ -1,10 +1,14 @@
-/* Lime selection accent for authentication page headings. */
+/* Keep wrapped highlights inside each line of the heading. */
+.auth-page h1:has(.auth-title-highlight) {
+    line-height: 1.18 !important;
+    overflow-wrap: normal;
+}
 .auth-page h1 .auth-title-highlight {
-    background: #c4f329 !important;
-    border: 1px solid #20241b;
+    background: linear-gradient(to bottom, transparent 12%, #c4f329 12%, #c4f329 88%, transparent 88%) !important;
+    border: 0 !important;
     color: #161a16 !important;
     display: inline;
-    padding: 0 .12em .04em;
+    padding: 0 !important;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
 }
