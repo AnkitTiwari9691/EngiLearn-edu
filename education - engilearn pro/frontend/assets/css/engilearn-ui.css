@@ -368,3 +368,10 @@ body.auth-v2-page.auth-login-nothing.theme-engine-ready[data-ui-theme] :is(.auth
         border-radius: 18px !important;
     }
 }
+
+
+/* Replace browser-blue mobile selection and tap overlays with the EngiLearn accent. */
+::selection { background: #c4f329; color: #111510; text-shadow: none; }
+::-moz-selection { background: #c4f329; color: #111510; text-shadow: none; }
+html, body, body * { -webkit-tap-highlight-color: transparent; }
+body :is(input, textarea, select, button, a, [role="button"], summary) { accent-color: #c4f329; }
