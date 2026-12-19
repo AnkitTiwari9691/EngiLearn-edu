@@ -221,3 +221,17 @@ body[data-theme="dark"] #pyq .pyq-actions .pyq-btn.secondary:focus-visible {
     #pyq .pyq-result-actions .pyq-load-more { flex: 1 1 auto; }
     #pyq .pyq-grid { grid-template-columns: minmax(0, 1fr) !important; }
 }
+
+
+/* Final pass: align uploaded PYQ cards with EngiLearn’s charcoal, white, and lime theme. */
+#pyq .pyq-grid > .pyq-paper-card { border: 1px solid #d7ddd5 !important; border-top: 4px solid #171a18 !important; box-shadow: 0 8px 22px rgb(23 26 24 / 7%) !important; }
+#pyq .pyq-grid > .pyq-paper-card:hover { border-color: #b2d931 !important; border-top-color: #c4f329 !important; box-shadow: 0 16px 32px rgb(23 26 24 / 13%) !important; }
+#pyq .pyq-paper-top .pyq-image { background: #171a18 !important; border: 1px solid #343a35 !important; color: #c4f329 !important; box-shadow: inset 0 0 0 3px rgb(255 255 255 / 4%); }
+#pyq .pyq-paper-top .pyq-badge { background: #c4f329 !important; border-color: #a9d61b !important; color: #171a18 !important; }
+#pyq .pyq-score-row span { background: #f6f8f3 !important; border-color: #dce2d8 !important; }
+#pyq .pyq-meta-list span { background: #fbfcfa !important; border-color: #dce2d8 !important; }
+#pyq .pyq-meta-list i { color: #657d16 !important; }
+body[data-theme="dark"] #pyq .pyq-grid > .pyq-paper-card { border-color: #353b36 !important; border-top-color: #c4f329 !important; background: #171a18 !important; }
+body[data-theme="dark"] #pyq .pyq-paper-top .pyq-image { background: #252a26 !important; border-color: #434b44 !important; color: #c4f329 !important; }
+body[data-theme="dark"] #pyq .pyq-paper-top .pyq-badge { background: #c4f329 !important; border-color: #a9d61b !important; color: #171a18 !important; }
+body[data-theme="dark"] #pyq .pyq-score-row span, body[data-theme="dark"] #pyq .pyq-meta-list span { background: #222623 !important; border-color: #3b423c !important; }

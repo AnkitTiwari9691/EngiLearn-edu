@@ -3147,7 +3147,7 @@ function renderPyq() {
             return `
             <article class="pyq-card pyq-paper-card uploaded fade-in">
                 <div class="pyq-paper-top">
-                    <div class="pyq-image" style="background:linear-gradient(135deg, #10b981, #2563eb)">
+                    <div class="pyq-image">
                         <i class="fas fa-file-pdf"></i>
                     </div>
                     <div>
