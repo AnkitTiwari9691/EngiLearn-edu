@@ -214,3 +214,30 @@
         padding-inline: 0.6rem;
     }
 }
+
+/* Light controls inside the dark navigation bar. */
+.nav-container .logo {
+    background: #fafafa;
+    border-radius: 999px;
+    color: #141414;
+    padding: 0.5rem 0.85rem;
+}
+.nav-container .logo i { color: #ef343b; background: #ededed; }
+.nav-container .nav-menu {
+    background: #fafafa;
+    border-radius: 999px;
+    padding: 0.35rem;
+}
+.nav-container .nav-menu a,
+.nav-container .nav-menu a[href="#home"] { color: #171717; background: transparent; }
+.nav-container .nav-menu a:hover,
+.nav-container .nav-menu a:focus-visible { background: #e9e9e9; color: #171717; }
+.nav-container .nav-menu a[href="#home"]::after { background: #d4d4d4; }
+.nav-container .theme-toggle { background: #fafafa; border-color: #fafafa; color: #111; }
+.nav-container .theme-toggle:hover { background: #e4e4e4; color: #111; }
+@media (max-width: 900px) {
+    .nav-container .nav-menu { background: #fafafa; border-color: #dedede; border-radius: 18px; }
+    .nav-container .nav-menu a { border-color: #dedede; color: #171717; }
+    .nav-container .nav-menu a[href="#home"] { background: #e9e9e9; }
+    .nav-container .logo { padding: 0.35rem 0.55rem; }
+}
