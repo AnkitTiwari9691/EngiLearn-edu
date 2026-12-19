@@ -78,7 +78,6 @@ const studyTools = {
         this.applyToolHubSettings();
         window.addEventListener("engilearn:settings", () => this.applyToolHubSettings());
         document.getElementById("dockCenter")?.addEventListener("click", () => {
-            if (!this.canUseToolHub()) return this.openToolHubAccess();
             dock?.classList.toggle("open");
         });
         document.querySelectorAll("[data-tool-open]").forEach((button) => {
