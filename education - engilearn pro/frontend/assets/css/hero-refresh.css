@@ -260,3 +260,33 @@ body[data-theme="dark"] .hero h1 span { color: #12160b; }
 @media (max-width: 900px) {
     .hero { margin: 5rem .75rem 1rem; min-height: 65vh; padding: 2rem 1rem; border-radius: 16px; }
 }
+
+.hero {
+    width: min(1120px, calc(100% - 2rem));
+    margin: 7rem auto 3rem;
+    min-height: 570px;
+    padding: 2.5rem clamp(1rem, 4vw, 4rem);
+    border-radius: 28px;
+    box-shadow: 0 18px 35px rgba(20,30,20,.13);
+}
+.hero-study-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .4rem .85rem;
+    border: 1px solid #cdd3ca;
+    border-radius: 999px;
+    background: #fff;
+    color: #202520;
+    font-size: .85rem;
+    font-weight: 600;
+}
+.hero-study-badge span { width: 9px; height: 9px; border-radius: 50%; background: #a8de16; }
+.hero .hero-content { max-width: 700px; margin: 1.5rem auto; }
+.hero h1 { font-size: clamp(2.2rem, 5vw, 4.8rem); line-height: 1.02; }
+.hero h1 span { display: block; width: fit-content; margin: .1em auto; }
+.hero .hero-quickbar { margin-top: 1rem; }
+@media (max-width: 600px) {
+    .hero { width: calc(100% - 1.25rem); min-height: 0; margin: 5.5rem auto 1rem; padding: 2rem .8rem; border-radius: 18px; }
+    .hero h1 { font-size: clamp(1.9rem, 8vw, 3rem); }
+}
