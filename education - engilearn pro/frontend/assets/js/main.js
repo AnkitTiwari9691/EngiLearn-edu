@@ -3153,18 +3153,8 @@ function renderPyq() {
                     <div>
                         <span class="pyq-badge">Content Admin Upload</span>
                         <h4>${escapeHtml(paper.title)}</h4>
-                        <p class="pyq-sems">Sem ${escapeHtml(paper.semester)} · ${escapeHtml(paper.subject)}</p>
+                        <p class="pyq-sems">Semester ${escapeHtml(paper.semester)} · ${escapeHtml(paper.year || yearLabel)}</p>
                     </div>
-                </div>
-                <div class="pyq-subjects">${escapeHtml(paper.topic)}</div>
-                <div class="pyq-score-row">
-                    <span><strong>Saved</strong> backend</span>
-                    <span><strong>PDF</strong> resource</span>
-                    <span><strong>${paper.tags.length || 0}</strong> tags</span>
-                </div>
-                <div class="pyq-meta-list">
-                    <span><i class="fas fa-building-columns"></i> ${escapeHtml(paper.branch)}</span>
-                    ${paper.tags.slice(0, 2).map((tag) => `<span><i class="fas fa-tag"></i> ${escapeHtml(tag)}</span>`).join("")}
                 </div>
                 <div class="pyq-actions">
                     <a href="${escapeHtml(window.EngiLearnPDF?.toViewerUrl(viewUrl, paper.title) || viewUrl)}" class="pyq-btn"><i class="fas fa-file-pdf"></i> Open PDF</a>

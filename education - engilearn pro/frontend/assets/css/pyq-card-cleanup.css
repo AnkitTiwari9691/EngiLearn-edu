@@ -7,6 +7,7 @@ main.pyq-library-page #pyqLibraryGrid > .pyq-library-card {
     border-radius: 18px !important;
     box-shadow: 0 7px 20px rgb(20 25 21 / 5%) !important;
     gap: .68rem !important;
+    min-height: 0 !important;
     padding: .9rem !important;
 }
 #pyq .pyq-grid > .pyq-paper-card:hover,
@@ -44,6 +45,14 @@ main.pyq-library-page .pyq-paper-top h4 {
 main.pyq-library-page .pyq-paper-top .pyq-sems {
     font-size: .73rem !important;
     line-height: 1.38 !important;
+}
+#pyq .pyq-library-card .pyq-library-meta,
+main.pyq-library-page #pyqLibraryGrid > .pyq-library-card .pyq-library-meta {
+    margin-bottom: .42rem !important;
+}
+#pyq .pyq-library-card .pyq-library-meta span,
+main.pyq-library-page #pyqLibraryGrid > .pyq-library-card .pyq-library-meta span {
+    font-size: .7rem !important;
 }
 #pyq .pyq-paper-card .pyq-subjects,
 main.pyq-library-page .pyq-paper-card .pyq-subjects {

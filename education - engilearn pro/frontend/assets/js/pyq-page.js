@@ -2059,11 +2059,9 @@ function card(record) {
     return `<article class="pyq-library-card">
         <div class="pyq-library-card-top"><span class="pyq-code">${escapeHtml(prefixedSubjectCode(record, selectedBranch))}</span><span class="pyq-year">${escapeHtml(record.year)}</span></div>
         <h3>${subjectHtml}</h3>
-        <p>${escapeHtml(record.title)}</p>
+        <p>Semester ${escapeHtml(record.semester)} · RGPV question paper</p>
         <div class="pyq-library-meta">
             <span><i class="fas fa-building-columns"></i>${escapeHtml(branchLabel)}</span>
-            <span><i class="fas fa-layer-group"></i>Semester ${escapeHtml(record.semester)}</span>
-            <span><i class="fas fa-user-shield"></i>Content Admin upload</span>
         </div>
         ${actions}
     </article>`;
