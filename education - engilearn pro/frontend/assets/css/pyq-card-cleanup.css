@@ -1,0 +1,109 @@
+/* A quieter finish for the paper cards: one dark top accent, compact metadata,
+   and clearer spacing between the paper title and its actions. */
+#pyq .pyq-grid > .pyq-paper-card,
+main.pyq-library-page #pyqLibraryGrid > .pyq-library-card {
+    border: 1px solid #d9ded8 !important;
+    border-top: 3px solid #171a18 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 7px 20px rgb(20 25 21 / 5%) !important;
+    gap: .68rem !important;
+    padding: .9rem !important;
+}
+#pyq .pyq-grid > .pyq-paper-card:hover,
+main.pyq-library-page #pyqLibraryGrid > .pyq-library-card:hover {
+    border-color: #d9ded8 !important;
+    border-top-color: #c4f329 !important;
+    box-shadow: 0 12px 26px rgb(20 25 21 / 9%) !important;
+    transform: translateY(-2px) !important;
+}
+#pyq .pyq-paper-top,
+main.pyq-library-page .pyq-paper-top {
+    gap: .65rem !important;
+    grid-template-columns: 48px minmax(0, 1fr) !important;
+}
+#pyq .pyq-paper-top .pyq-image,
+main.pyq-library-page .pyq-paper-top .pyq-image {
+    border-radius: 13px !important;
+    flex-basis: 48px !important;
+    height: 48px !important;
+    width: 48px !important;
+}
+#pyq .pyq-paper-top .pyq-badge,
+main.pyq-library-page .pyq-paper-top .pyq-badge {
+    font-size: .65rem !important;
+    margin-bottom: .32rem !important;
+    padding: .28rem .55rem !important;
+}
+#pyq .pyq-paper-top h4,
+main.pyq-library-page .pyq-paper-top h4 {
+    font-size: .94rem !important;
+    line-height: 1.3 !important;
+    margin-bottom: .24rem !important;
+}
+#pyq .pyq-paper-top .pyq-sems,
+main.pyq-library-page .pyq-paper-top .pyq-sems {
+    font-size: .73rem !important;
+    line-height: 1.38 !important;
+}
+#pyq .pyq-paper-card .pyq-subjects,
+main.pyq-library-page .pyq-paper-card .pyq-subjects {
+    color: #646d66 !important;
+    font-size: .76rem !important;
+    line-height: 1.42 !important;
+    min-height: 0 !important;
+}
+#pyq .pyq-score-row,
+main.pyq-library-page .pyq-score-row { gap: .38rem !important; }
+#pyq .pyq-score-row span,
+main.pyq-library-page .pyq-score-row span {
+    border-radius: 11px !important;
+    font-size: .67rem !important;
+    padding: .43rem .48rem !important;
+}
+#pyq .pyq-score-row strong,
+main.pyq-library-page .pyq-score-row strong { font-size: .72rem !important; }
+#pyq .pyq-meta-list,
+main.pyq-library-page .pyq-meta-list {
+    display: grid !important;
+    gap: .32rem !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+#pyq .pyq-meta-list span:first-child,
+main.pyq-library-page .pyq-meta-list span:first-child { grid-column: 1 / -1; }
+#pyq .pyq-meta-list span,
+main.pyq-library-page .pyq-meta-list span {
+    font-size: .66rem !important;
+    padding: .34rem .52rem !important;
+}
+#pyq .pyq-actions,
+main.pyq-library-page .pyq-actions { gap: .42rem !important; }
+#pyq .pyq-actions .pyq-btn,
+main.pyq-library-page .pyq-actions .pyq-btn {
+    font-size: .72rem !important;
+    min-height: 41px !important;
+    padding: .48rem .55rem !important;
+}
+body[data-theme="dark"] #pyq .pyq-grid > .pyq-paper-card,
+body[data-theme="dark"] main.pyq-library-page #pyqLibraryGrid > .pyq-library-card {
+    border-color: #343a35 !important;
+    border-top-color: #c4f329 !important;
+    box-shadow: 0 9px 24px rgb(0 0 0 / 18%) !important;
+}
+body[data-theme="dark"] #pyq .pyq-grid > .pyq-paper-card:hover,
+body[data-theme="dark"] main.pyq-library-page #pyqLibraryGrid > .pyq-library-card:hover {
+    border-color: #454b46 !important;
+    border-top-color: #c4f329 !important;
+}
+@media (max-width: 420px) {
+    #pyq .pyq-grid > .pyq-paper-card,
+    main.pyq-library-page #pyqLibraryGrid > .pyq-library-card { padding: .82rem !important; }
+    #pyq .pyq-meta-list,
+    main.pyq-library-page .pyq-meta-list { grid-template-columns: 1fr !important; }
+    #pyq .pyq-meta-list span:first-child,
+    main.pyq-library-page .pyq-meta-list span:first-child { grid-column: auto; }
+}
+main.pyq-library-page #pyqLibraryGrid > .pyq-library-card { gap: .62rem !important; }
+main.pyq-library-page #pyqLibraryGrid > .pyq-library-card h3 { font-size: .96rem !important; line-height: 1.32 !important; margin: .48rem 0 .3rem !important; }
+main.pyq-library-page #pyqLibraryGrid > .pyq-library-card p { font-size: .77rem !important; line-height: 1.42 !important; margin-bottom: .55rem !important; }
+main.pyq-library-page #pyqLibraryGrid > .pyq-library-card .pyq-library-meta { gap: .28rem !important; margin-bottom: .58rem !important; }
+main.pyq-library-page #pyqLibraryGrid > .pyq-library-card .pyq-actions { gap: .38rem !important; }
