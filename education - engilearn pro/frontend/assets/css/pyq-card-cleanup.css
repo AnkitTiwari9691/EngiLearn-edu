@@ -116,3 +116,108 @@ main.pyq-library-page #pyqLibraryGrid > .pyq-library-card h3 { font-size: .96rem
 main.pyq-library-page #pyqLibraryGrid > .pyq-library-card p { font-size: .77rem !important; line-height: 1.42 !important; margin-bottom: .55rem !important; }
 main.pyq-library-page #pyqLibraryGrid > .pyq-library-card .pyq-library-meta { gap: .28rem !important; margin-bottom: .58rem !important; }
 main.pyq-library-page #pyqLibraryGrid > .pyq-library-card .pyq-actions { gap: .38rem !important; }
+
+/* Keep the repeated-question feature card readable and visually balanced. */
+#pyq .pyq-grid > .pyq-repeat-cta-card {
+    background: #fff !important;
+    border: 1px solid #d9ded8 !important;
+    border-top: 3px solid #171a18 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 7px 20px rgb(20 25 21 / 5%) !important;
+    gap: .72rem !important;
+    min-height: 0 !important;
+    padding: 1rem !important;
+}
+#pyq .pyq-repeat-cta-top { align-items: center !important; gap: .72rem !important; }
+#pyq .pyq-repeat-mini-icon {
+    background: #c4f329 !important;
+    border: 1px solid #addc1e !important;
+    color: #171a18 !important;
+    flex-basis: 44px !important;
+    height: 44px !important;
+    width: 44px !important;
+}
+#pyq .pyq-repeat-cta-top > div { min-width: 0; }
+#pyq .pyq-repeat-cta-top .pyq-kicker {
+    color: #687168 !important;
+    font-size: .65rem !important;
+    font-weight: 800 !important;
+    letter-spacing: .08em !important;
+}
+#pyq .pyq-repeat-cta-top h3 {
+    color: #171a18 !important;
+    font-size: clamp(1.05rem, 1.6vw, 1.35rem) !important;
+    line-height: 1.18 !important;
+    margin: .2rem 0 !important;
+}
+#pyq .pyq-repeat-cta-top p {
+    color: #667067 !important;
+    font-size: .75rem !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+}
+#pyq .pyq-repeat-cta-stats { gap: .42rem !important; }
+#pyq .pyq-repeat-cta-stats span {
+    background: #f4f6f2 !important;
+    border: 1px solid #e0e4de !important;
+    border-radius: 11px !important;
+    color: #667067 !important;
+    font-size: .65rem !important;
+    gap: .15rem !important;
+    padding: .5rem .55rem !important;
+}
+#pyq .pyq-repeat-cta-stats strong { color: #171a18 !important; font-size: .75rem !important; }
+#pyq .pyq-repeat-cta-list { gap: .35rem !important; }
+#pyq .pyq-repeat-cta-list > span {
+    background: #fafbf9 !important;
+    border: 1px solid #e0e4de !important;
+    border-radius: 11px !important;
+    column-gap: .4rem !important;
+    padding: .48rem .55rem !important;
+}
+#pyq .pyq-repeat-cta-list i { color: #758d16 !important; }
+#pyq .pyq-repeat-cta-list strong {
+    color: #202521 !important;
+    font-size: .7rem !important;
+    line-height: 1.35 !important;
+}
+#pyq .pyq-repeat-cta-list small {
+    color: #697269 !important;
+    font-size: .63rem !important;
+    line-height: 1.35 !important;
+}
+#pyq .pyq-grid .pyq-repeat-cta-card .pyq-repeat-all-btn {
+    background: #171a18 !important;
+    border: 1px solid #171a18 !important;
+    border-radius: 999px !important;
+    color: #fff !important;
+    font-size: .78rem !important;
+    min-height: 43px !important;
+    transition: background .16s ease, color .16s ease, border-color .16s ease !important;
+}
+#pyq .pyq-grid .pyq-repeat-cta-card .pyq-repeat-all-btn:hover,
+#pyq .pyq-grid .pyq-repeat-cta-card .pyq-repeat-all-btn:focus-visible {
+    background: #c4f329 !important;
+    border-color: #addc1e !important;
+    color: #171a18 !important;
+}
+body[data-theme="dark"] #pyq .pyq-grid > .pyq-repeat-cta-card {
+    background: #171a18 !important;
+    border-color: #343a35 !important;
+    border-top-color: #c4f329 !important;
+}
+body[data-theme="dark"] #pyq .pyq-repeat-cta-top .pyq-kicker,
+body[data-theme="dark"] #pyq .pyq-repeat-cta-top p,
+body[data-theme="dark"] #pyq .pyq-repeat-cta-list small { color: #b9c1ba !important; }
+body[data-theme="dark"] #pyq .pyq-repeat-cta-top h3,
+body[data-theme="dark"] #pyq .pyq-repeat-cta-stats strong,
+body[data-theme="dark"] #pyq .pyq-repeat-cta-list strong { color: #f3f5f2 !important; }
+body[data-theme="dark"] #pyq .pyq-repeat-cta-stats span,
+body[data-theme="dark"] #pyq .pyq-repeat-cta-list > span {
+    background: #222623 !important;
+    border-color: #373e38 !important;
+    color: #c5cdc6 !important;
+}
+body[data-theme="dark"] #pyq .pyq-repeat-cta-list i { color: #c4f329 !important; }
+body[data-theme="dark"] #pyq .pyq-grid .pyq-repeat-cta-card .pyq-repeat-all-btn { background: #f4f6f2 !important; color: #171a18 !important; }
+body[data-theme="dark"] #pyq .pyq-grid .pyq-repeat-cta-card .pyq-repeat-all-btn:hover { background: #c4f329 !important; }
