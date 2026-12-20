@@ -2057,6 +2057,17 @@ function card(record) {
         </div>`
         : `<button class="pyq-btn" type="button" data-pyq-details="${escapeHtml(record.id)}"><i class="fas fa-eye"></i> View Details</button>`;
     return `<article class="pyq-library-card">
+        <div class="pyq-folder-art" aria-hidden="true">
+            <span class="pyq-folder-sheet pyq-folder-sheet-one"></span>
+            <span class="pyq-folder-sheet pyq-folder-sheet-two"></span>
+            <span class="pyq-folder-sheet pyq-folder-sheet-three"></span>
+            <div class="pyq-folder-face">
+                <span class="pyq-folder-type"><i class="fas fa-file-pdf"></i> RGPV PYQ</span>
+                <span class="pyq-folder-year">${escapeHtml(record.year || "Paper")}</span>
+                <div class="pyq-folder-caption"><strong>${escapeHtml(prefixedSubjectCode(record, selectedBranch) || "PYQ")}</strong><span>SEM ${escapeHtml(record.semester)} · QUESTION PAPER</span></div>
+                <span class="pyq-folder-plus"><i class="fas fa-plus"></i></span>
+            </div>
+        </div>
         <div class="pyq-library-card-top"><span class="pyq-code">${escapeHtml(prefixedSubjectCode(record, selectedBranch))}</span><span class="pyq-year">${escapeHtml(record.year)}</span></div>
         <h3>${subjectHtml}</h3>
         <p>${escapeHtml(record.title)}</p>

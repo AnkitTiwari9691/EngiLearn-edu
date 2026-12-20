@@ -3146,6 +3146,17 @@ function renderPyq() {
 
             return `
             <article class="pyq-card pyq-paper-card uploaded fade-in">
+                <div class="pyq-folder-art" aria-hidden="true">
+                    <span class="pyq-folder-sheet pyq-folder-sheet-one"></span>
+                    <span class="pyq-folder-sheet pyq-folder-sheet-two"></span>
+                    <span class="pyq-folder-sheet pyq-folder-sheet-three"></span>
+                    <div class="pyq-folder-face">
+                        <span class="pyq-folder-type"><i class="fas fa-file-pdf"></i> RGPV PYQ</span>
+                        <span class="pyq-folder-year">${escapeHtml(paper.year || "Paper")}</span>
+                        <div class="pyq-folder-caption"><strong>${escapeHtml(paper.subjectCode || "PYQ")}</strong><span>SEM ${escapeHtml(paper.semester)} · QUESTION PAPER</span></div>
+                        <span class="pyq-folder-plus"><i class="fas fa-plus"></i></span>
+                    </div>
+                </div>
                 <div class="pyq-paper-top">
                     <div class="pyq-image">
                         <i class="fas fa-file-pdf"></i>

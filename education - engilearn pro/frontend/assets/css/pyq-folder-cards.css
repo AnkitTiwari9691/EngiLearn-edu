@@ -1,0 +1,129 @@
+/* Folder-inspired RGPV paper artwork. The paper information and controls stay
+   in their existing card layout; this decorative panel gives each record the
+   layered file treatment from the supplied reference. */
+.pyq-paper-card > .pyq-folder-art,
+.pyq-library-card > .pyq-folder-art {
+    background-color: #090a0a;
+    background-image: radial-gradient(circle, rgb(255 255 255 / 17%) 1px, transparent 1.3px);
+    background-position: 8px 8px;
+    background-size: 20px 20px;
+    border-radius: 17px 17px 12px 12px;
+    flex: 0 0 164px;
+    isolation: isolate;
+    margin: -1rem -1rem .12rem;
+    overflow: hidden;
+    position: relative;
+}
+.pyq-folder-sheet {
+    border: 1px solid rgb(255 255 255 / 24%);
+    border-radius: 20px 20px 11px 11px;
+    height: 86px;
+    position: absolute;
+    right: 28px;
+    top: 17px;
+    transform-origin: bottom center;
+    width: min(72%, 210px);
+}
+.pyq-folder-sheet-one {
+    background: linear-gradient(120deg, #dbe1eb 0%, #7c91ac 48%, #222a35 100%);
+    right: 21px;
+    transform: rotate(11deg);
+}
+.pyq-folder-sheet-two {
+    background: linear-gradient(112deg, #431617 0%, #da403b 42%, #f2e8e2 100%);
+    right: 43px;
+    top: 27px;
+    transform: rotate(-5deg);
+}
+.pyq-folder-sheet-three {
+    background: linear-gradient(120deg, #edeef0 0%, #fff 62%, #d5dbe0 100%);
+    right: 54px;
+    top: 35px;
+    transform: rotate(2deg);
+}
+.pyq-folder-face {
+    background: linear-gradient(138deg, #fff 4%, #f8f8f7 54%, #e7e7e7 100%);
+    border: 1px solid #d3d5d5;
+    border-radius: 20px 20px 22px 22px;
+    bottom: 7px;
+    box-shadow: 0 10px 18px rgb(0 0 0 / 32%), inset 0 1px 0 #fff;
+    color: #151617;
+    height: 111px;
+    left: 15px;
+    overflow: hidden;
+    position: absolute;
+    right: 15px;
+    z-index: 2;
+}
+.pyq-folder-face::before {
+    background: linear-gradient(110deg, transparent 20%, rgb(255 255 255 / 64%) 48%, transparent 75%);
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+}
+.pyq-folder-type,
+.pyq-folder-year {
+    align-items: center;
+    display: inline-flex;
+    font-size: .59rem;
+    font-weight: 800;
+    gap: .28rem;
+    letter-spacing: .045em;
+    position: absolute;
+    top: 15px;
+    z-index: 1;
+}
+.pyq-folder-type { color: #242728; left: 16px; }
+.pyq-folder-type i { color: #dc2d32; }
+.pyq-folder-year { color: #73787a; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; right: 15px; }
+.pyq-folder-caption {
+    bottom: 15px;
+    display: grid;
+    gap: .12rem;
+    left: 16px;
+    max-width: calc(100% - 74px);
+    position: absolute;
+    z-index: 1;
+}
+.pyq-folder-caption strong {
+    color: #17191a;
+    font-size: clamp(.73rem, 1.2vw, .9rem);
+    font-weight: 850;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.pyq-folder-caption span { color: #74797a; font-size: .52rem; font-weight: 750; letter-spacing: .08em; }
+.pyq-folder-plus {
+    align-items: center;
+    background: linear-gradient(145deg, #252626, #050505);
+    border: 1px solid #414343;
+    border-radius: 15px;
+    bottom: 14px;
+    box-shadow: 0 5px 10px rgb(0 0 0 / 22%), inset 0 1px 0 rgb(255 255 255 / 12%);
+    color: #fff;
+    display: inline-flex;
+    font-size: .88rem;
+    height: 36px;
+    justify-content: center;
+    position: absolute;
+    right: 14px;
+    width: 36px;
+    z-index: 1;
+}
+.pyq-folder-plus i { color: #ff4247; }
+.pyq-library-card > .pyq-folder-art { margin: -1.05rem -1.05rem .1rem; }
+.pyq-library-card > .pyq-library-card-top { display: none; }
+.pyq-library-card > h3 { margin-top: .1rem; }
+body[data-theme="dark"] .pyq-folder-face {
+    background: linear-gradient(138deg, #f3f3f1 4%, #e7e8e7 58%, #d9dcde 100%);
+}
+@media (max-width: 560px) {
+    .pyq-paper-card > .pyq-folder-art,
+    .pyq-library-card > .pyq-folder-art { flex-basis: 156px; }
+    .pyq-folder-face { left: 11px; right: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pyq-paper-card, .pyq-library-card { transition: none !important; }
+}
