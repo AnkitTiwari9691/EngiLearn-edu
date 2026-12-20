@@ -994,6 +994,13 @@ body.theme-engine-ready[data-ui-theme] #contact .section-heading::before {
     color: var(--theme-banner-text, #ffffff) !important;
 }
 
+/* Keep the AI section label on the site's red brand accent in both themes. */
+body.theme-engine-ready[data-ui-theme] #ai-tools .ai-lab-header .section-kicker {
+    background: var(--theme-accent, #ff3030) !important;
+    border-color: var(--theme-accent, #ff3030) !important;
+    color: #ffffff !important;
+}
+
 body.theme-engine-ready[data-ui-theme] #ai-tools .ai-lab-header h2,
 body.theme-engine-ready[data-ui-theme] #branches .branch-hero-panel h2,
 body.theme-engine-ready[data-ui-theme] #videos .section-heading h2,
