@@ -2061,7 +2061,6 @@ function card(record) {
             <span class="pyq-folder-sheet pyq-folder-sheet-one"></span>
             <span class="pyq-folder-sheet pyq-folder-sheet-two"></span>
             <span class="pyq-folder-sheet pyq-folder-sheet-three"></span>
-            <span class="pyq-folder-tab"></span>
             <div class="pyq-folder-face">
                 <span class="pyq-folder-type"><i class="fas fa-file-pdf"></i> RGPV PYQ</span>
                 <span class="pyq-folder-year">${escapeHtml(record.year || "Paper")}</span>

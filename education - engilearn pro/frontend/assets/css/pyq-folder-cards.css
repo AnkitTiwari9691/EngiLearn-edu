@@ -8,7 +8,7 @@
     background-position: 8px 8px;
     background-size: 20px 20px;
     border-radius: 17px 17px 12px 12px;
-    flex: 0 0 218px;
+    flex: 0 0 164px;
     isolation: isolate;
     margin: -1rem -1rem .12rem;
     overflow: hidden;
@@ -17,7 +17,7 @@
 .pyq-folder-sheet {
     border: 1px solid rgb(255 255 255 / 24%);
     border-radius: 20px 20px 11px 11px;
-    height: 124px;
+    height: 86px;
     position: absolute;
     right: 28px;
     top: 17px;
@@ -41,18 +41,6 @@
     top: 35px;
     transform: rotate(2deg);
 }
-.pyq-folder-tab {
-    background: linear-gradient(145deg, #fff 0%, #f0f1f1 100%);
-    border: 1px solid #d3d5d5;
-    border-bottom: 0;
-    border-radius: 17px 17px 0 0;
-    bottom: 158px;
-    height: 25px;
-    left: 34%;
-    position: absolute;
-    width: 39%;
-    z-index: 1;
-}
 .pyq-folder-face {
     background: linear-gradient(138deg, #fff 4%, #f8f8f7 54%, #e7e7e7 100%);
     border: 1px solid #d3d5d5;
@@ -60,7 +48,7 @@
     bottom: 7px;
     box-shadow: 0 10px 18px rgb(0 0 0 / 32%), inset 0 1px 0 #fff;
     color: #151617;
-    height: 160px;
+    height: 111px;
     left: 15px;
     overflow: hidden;
     position: absolute;
@@ -83,14 +71,14 @@
     gap: .28rem;
     letter-spacing: .045em;
     position: absolute;
-    top: 17px;
+    top: 15px;
     z-index: 1;
 }
 .pyq-folder-type { color: #242728; left: 16px; }
 .pyq-folder-type i { color: #dc2d32; }
 .pyq-folder-year { color: #73787a; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; right: 15px; }
 .pyq-folder-caption {
-    bottom: 18px;
+    bottom: 15px;
     display: grid;
     gap: .12rem;
     left: 16px;
@@ -112,7 +100,7 @@
     background: linear-gradient(145deg, #252626, #050505);
     border: 1px solid #414343;
     border-radius: 15px;
-    bottom: 17px;
+    bottom: 14px;
     box-shadow: 0 5px 10px rgb(0 0 0 / 22%), inset 0 1px 0 rgb(255 255 255 / 12%);
     color: #fff;
     display: inline-flex;
@@ -133,10 +121,8 @@ body[data-theme="dark"] .pyq-folder-face {
 }
 @media (max-width: 560px) {
     .pyq-paper-card > .pyq-folder-art,
-    .pyq-library-card > .pyq-folder-art { flex-basis: 202px; }
+    .pyq-library-card > .pyq-folder-art { flex-basis: 156px; }
     .pyq-folder-face { left: 11px; right: 11px; }
-    .pyq-folder-tab { bottom: 149px; }
-    .pyq-folder-face { height: 150px; }
 }
 @media (prefers-reduced-motion: reduce) {
     .pyq-paper-card, .pyq-library-card { transition: none !important; }
