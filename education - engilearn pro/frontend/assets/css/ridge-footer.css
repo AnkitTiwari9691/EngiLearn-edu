@@ -95,3 +95,85 @@ body[data-theme="dark"] .ridge-footer-frame {
     .ridge-footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
     .ridge-footer-meta { font-size: .76rem !important; }
 }
+
+/* Restore the original layered ridge footer, recolored for EngiLearn. */
+.ridge-footer {
+    --ridge-paper: #f3f3f1;
+    --ridge-paper-deep: #e6e7e3;
+    --ridge-ink: #171819;
+    --ridge-muted: #626668;
+    --ridge-line: #d5d7d3;
+    --ridge-red: #d92730;
+    background: var(--ridge-paper) !important;
+    color: var(--ridge-ink) !important;
+    margin-top: clamp(3rem, 7vw, 6rem) !important;
+    padding: 0 !important;
+}
+.ridge-footer-frame {
+    background: linear-gradient(180deg, #f4f4f1 0%, #f2f2ef 36%, #e7e8e4 58%, #c9ccca 100%) !important;
+    border: 1px solid var(--ridge-line) !important;
+    border-radius: 24px 24px 0 0 !important;
+    min-height: 640px !important;
+}
+.ridge-footer-content {
+    padding: 2.4rem 0 2rem !important;
+}
+.ridge-footer-upper {
+    gap: clamp(2rem, 8vw, 8rem) !important;
+    min-height: 220px !important;
+}
+.ridge-footer-brand { color: var(--ridge-ink) !important; gap: .85rem !important; }
+.ridge-footer-mark {
+    background: var(--ridge-ink) !important;
+    border: 1px solid #333536 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 8px 20px rgb(20 22 22 / 12%) !important;
+    color: #fff !important;
+}
+.ridge-footer-note { color: var(--ridge-muted) !important; line-height: 1.6; }
+.ridge-footer-links h4 { color: var(--ridge-ink) !important; }
+.ridge-footer-links a { color: var(--ridge-muted) !important; }
+.ridge-footer-links a:hover,
+.ridge-footer-links a:focus-visible { color: var(--ridge-red) !important; }
+.ridge-footer-social a { color: var(--ridge-muted) !important; }
+.ridge-footer-social a:hover,
+.ridge-footer-social a:focus-visible { background: var(--ridge-red) !important; border-color: var(--ridge-red) !important; color: #fff !important; }
+.ridge-footer-meta { border-top-color: rgb(85 88 88 / 22%) !important; color: #55595a !important; }
+.ridge-footer-meta a span { color: var(--ridge-red) !important; }
+.ridge-footer-scene {
+    background: linear-gradient(180deg, rgb(243 243 241 / 0%) 0%, rgb(228 229 225 / 35%) 16%, #c9ccca 100%) !important;
+    display: block !important;
+    height: min(48%, 390px) !important;
+}
+.ridge-footer-canvas { filter: hue-rotate(140deg) saturate(.8) contrast(1.05); }
+.ridge-footer-mist {
+    background: linear-gradient(180deg, #f3f3f1 0%, rgb(243 243 241 / 96%) 10%, rgb(243 243 241 / 72%) 27%, rgb(243 243 241 / 8%) 58%, transparent 72%) !important;
+}
+body[data-theme="dark"] .ridge-footer {
+    --ridge-paper: #111212;
+    --ridge-paper-deep: #191a1a;
+    --ridge-ink: #f5f5f3;
+    --ridge-muted: #b5b9b7;
+    --ridge-line: #303332;
+    --ridge-red: #ff4249;
+    background: #0b0c0c !important;
+    color: var(--ridge-ink) !important;
+}
+body[data-theme="dark"] .ridge-footer-frame {
+    background: linear-gradient(180deg, #171918 0%, #151616 36%, #211819 58%, #351719 100%) !important;
+}
+body[data-theme="dark"] .ridge-footer-mark { background: var(--ridge-red) !important; border-color: #ff5960 !important; }
+body[data-theme="dark"] .ridge-footer-links h4 { color: var(--ridge-ink) !important; }
+body[data-theme="dark"] .ridge-footer-meta { border-top-color: #343635 !important; color: #aeb2b0 !important; }
+body[data-theme="dark"] .ridge-footer-scene { background: linear-gradient(180deg, transparent 0%, rgb(50 23 25 / 48%) 24%, #351719 100%) !important; }
+body[data-theme="dark"] .ridge-footer-canvas { filter: hue-rotate(140deg) saturate(.78) brightness(.7) contrast(1.1); }
+body[data-theme="dark"] .ridge-footer-mist {
+    background: linear-gradient(180deg, #171918 0%, rgb(23 25 24 / 96%) 10%, rgb(23 25 24 / 72%) 27%, rgb(23 25 24 / 8%) 58%, transparent 72%) !important;
+}
+@media (max-width: 720px) {
+    .ridge-footer { padding: 0 !important; }
+    .ridge-footer-frame { min-height: 740px !important; }
+    .ridge-footer-content { padding-top: 1.8rem !important; }
+    .ridge-footer-upper { min-height: 0 !important; }
+    .ridge-footer-scene { height: 42% !important; }
+}
