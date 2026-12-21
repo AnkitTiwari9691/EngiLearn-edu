@@ -173,9 +173,16 @@ body.lms-body .lms-main :is(h1, h2, h3, h4, .lms-stat strong, .lms-info-list str
 body.lms-body .lms-main :is(p, .lms-meta, .lms-stat span, .lms-info-list span, .admin-section-group > p, .admin-stack-category header p) {
     color: var(--role-muted) !important;
 }
-body.lms-body .lms-main :is(.lms-badge, .admin-section-group, .admin-stack-category, .website-settings-hub, .website-control-tile) {
+body.lms-body .lms-main :is(.lms-panel, .lms-card, .lms-badge, .admin-section-group, .admin-stack-category, .website-settings-hub, .website-control-tile) {
     color: var(--role-ink) !important;
 }
+body.lms-body :is(.lms-modal-card, .student-summary-popover) {
+    background: var(--role-surface) !important;
+    border-color: var(--role-line) !important;
+    color: var(--role-ink) !important;
+}
+body.lms-body :is(.lms-modal-card, .student-summary-popover) :is(h1, h2, h3, h4, strong, label) { color: var(--role-ink) !important; }
+body.lms-body :is(.lms-modal-card, .student-summary-popover) :is(p, small, .lms-meta) { color: var(--role-muted) !important; }
 body.lms-body .lms-main :is(.lms-form input, .lms-form select, .lms-form textarea, .lms-filters input, .lms-filters select, .admin-date-filter input, .admin-date-filter select) {
     background: var(--role-surface) !important;
     border-color: var(--role-line) !important;
@@ -184,6 +191,14 @@ body.lms-body .lms-main :is(.lms-form input, .lms-form select, .lms-form textare
 }
 body.lms-body[data-theme="dark"] .lms-main :is(.lms-form input, .lms-form select, .lms-form textarea, .lms-filters input, .lms-filters select, .admin-date-filter input, .admin-date-filter select) { color-scheme: dark; }
 body.lms-body .lms-main :is(input, textarea, select)::placeholder { color: var(--role-muted) !important; opacity: 1; }
+body.lms-body :is(.lms-modal-card, .student-summary-popover) :is(input, textarea, select) {
+    background: var(--role-bg) !important;
+    border-color: var(--role-line) !important;
+    color: var(--role-ink) !important;
+    color-scheme: light;
+}
+body.lms-body[data-theme="dark"] :is(.lms-modal-card, .student-summary-popover) :is(input, textarea, select) { color-scheme: dark; }
+body.lms-body :is(.lms-modal-card, .student-summary-popover) :is(input, textarea, select)::placeholder { color: var(--role-muted) !important; opacity: 1; }
 body.lms-body .lms-main :is(.lms-form input, .lms-form select, .lms-form textarea, .lms-filters input, .lms-filters select):focus {
     border-color: var(--role-red) !important;
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--role-red) 16%, transparent) !important;
