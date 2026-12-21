@@ -100,6 +100,21 @@ body:not(.lms-body) main > .hero h1 {
 }
 .study-cursor-top { top: 10%; right: 5%; background: #503bf3; }
 .study-cursor-bottom { bottom: 10%; left: 5%; background: #00a975; }
+/* Animate only the two floating lecture/PYQ labels. */
+.study-cursor-top,
+.study-cursor-bottom {
+    animation: studyCursorFloat 4.8s ease-in-out infinite;
+    will-change: transform;
+}
+.study-cursor-bottom { animation-delay: -2.4s; }
+@keyframes studyCursorFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .study-cursor-top,
+    .study-cursor-bottom { animation: none; will-change: auto; }
+}
 .hero h1 span::before, .hero h1 span::after { width: 9px; height: 9px; }
 body:not(.lms-body) main > .hero .cta-buttons { margin-top: 1.2rem; }
 body:not(.lms-body) main > .hero .hero-quickbar { margin-top: .25rem; }
