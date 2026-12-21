@@ -85,6 +85,21 @@
     }
 }
 
+/* On phones, let the single subscriber-library tile use the full video row.
+   The tablet two-column rule above otherwise leaves half the section empty. */
+@media (max-width: 767px) {
+    body:not(.lms-body) #videos .video-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    body:not(.lms-body) #videos .video-grid > .video-subscription-card {
+        grid-column: 1 / -1;
+        inline-size: 100%;
+        max-inline-size: none;
+        min-inline-size: 0;
+    }
+}
+
 /* Compact every card in the PYQ section at every viewport size. */
 .pyq-grid {
     align-items: start !important;
