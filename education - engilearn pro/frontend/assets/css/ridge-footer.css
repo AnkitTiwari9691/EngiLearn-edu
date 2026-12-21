@@ -139,6 +139,15 @@ body[data-theme="dark"] .ridge-footer-frame {
 .ridge-footer-social a:hover,
 .ridge-footer-social a:focus-visible { background: var(--ridge-red) !important; border-color: var(--ridge-red) !important; color: #fff !important; }
 .ridge-footer-meta { border-top-color: rgb(85 88 88 / 22%) !important; color: #55595a !important; }
+.ridge-footer-meta > a {
+    color: var(--ridge-ink) !important;
+    font-weight: 700 !important;
+    text-decoration: underline !important;
+    text-decoration-color: var(--ridge-red) !important;
+    text-underline-offset: .2em;
+}
+.ridge-footer-meta > a:hover,
+.ridge-footer-meta > a:focus-visible { color: var(--ridge-red) !important; }
 .ridge-footer-meta a span { color: var(--ridge-red) !important; }
 .ridge-footer-scene {
     background: linear-gradient(180deg, rgb(243 243 241 / 0%) 0%, rgb(228 229 225 / 35%) 16%, #c9ccca 100%) !important;
