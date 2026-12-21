@@ -265,7 +265,16 @@ async function ensureProductionDatabase() {
 async function ensureAuthDatabase() {
     const productionRuntime = process.env.NODE_ENV === "production" || process.env.VERCEL === "1";
     if (!productionRuntime) return true;
-    return ensureProductionDatabase();
+    // Authentication only needs the projected account snapshot. Hydrating the
+    // full site snapshot here loads large public-content datasets before the
+    // login handler can even validate its request.
+    if (isMongoReady()) return true;
+    if (!authDbReadyPromise) {
+        authDbReadyPromise = connectDB().finally(() => {
+            if (!isMongoReady()) authDbReadyPromise = null;
+        });
+    }
+    return authDbReadyPromise;
 }
 
 
@@ -980,6 +989,9 @@ async function readMongoAuthUsersDb() {
 async function readMongoAdminUsersDb({ includeSupabaseBackup = true } = {}) {
     if (!isMongoReady()) return null;
     const primaryDb = await readMongoAuthUsersDb();
+    // Durable auth writes update this projected snapshot first. Use it as the
+    // fast path and read legacy role collections only when it has no accounts.
+    if (Array.isArray(primaryDb?.users) && primaryDb.users.length) return primaryDb;
     const mergedUsers = [...(primaryDb?.users || [])];
     const accountCollections = await Promise.all([
         ["users", null],
