@@ -1,0 +1,112 @@
+/* Glass Effect preset: shared across public, learning, authentication, and admin pages. */
+body.theme-engine-ready[data-ui-theme="glass-effect"] {
+    --theme-bg: #edf1f5;
+    --theme-surface: rgba(255, 255, 255, .66);
+    --theme-surface-strong: rgba(255, 255, 255, .84);
+    --theme-text: #17191b;
+    --theme-muted: #59616b;
+    --theme-border: rgba(255, 255, 255, .82);
+    --theme-primary: #17191b;
+    --theme-on-primary: #ffffff;
+    --theme-accent: #c4ee00;
+    --theme-on-accent: #17191b;
+    --theme-radius: 22px;
+    --theme-font: "Poppins", system-ui, sans-serif;
+    background:
+        radial-gradient(ellipse at 8% 4%, rgba(196, 238, 0, .14), transparent 35%),
+        radial-gradient(ellipse at 92% 10%, rgba(55, 91, 123, .12), transparent 38%),
+        linear-gradient(145deg, #f4f6f8, #e8edf2 58%, #f3f3f0) !important;
+    background-attachment: fixed !important;
+    color: var(--theme-text) !important;
+    color-scheme: light;
+}
+
+body.theme-engine-ready[data-theme="dark"][data-ui-theme="glass-effect"] {
+    --theme-bg: #0b0d10;
+    --theme-surface: rgba(26, 29, 34, .72);
+    --theme-surface-strong: rgba(18, 21, 25, .88);
+    --theme-text: #f4f6f7;
+    --theme-muted: #b2bac3;
+    --theme-border: rgba(255, 255, 255, .13);
+    --theme-primary: #f4f6f7;
+    --theme-on-primary: #111315;
+    --theme-accent: #c4ee00;
+    --theme-on-accent: #17191b;
+    background:
+        radial-gradient(ellipse at 8% 4%, rgba(196, 238, 0, .09), transparent 35%),
+        radial-gradient(ellipse at 92% 10%, rgba(77, 110, 146, .17), transparent 38%),
+        linear-gradient(145deg, #15181c, #090b0e 58%, #111315) !important;
+    color: var(--theme-text) !important;
+    color-scheme: dark;
+}
+
+body.theme-engine-ready[data-ui-theme="glass-effect"] :is(
+    .header, .nav-menu, .auth-card, .auth-v2-card, .auth-v2-panel, .lms-auth-card, .mini-modal,
+    .lms-sidebar, .lms-panel, .lms-card, .lms-stat, .admin-stack-category, .admin-command-strip button,
+    .website-settings-hub, .website-control-tile, .website-mode-row, .website-settings-strip span,
+    .visibility-board, .visibility-tile, .visibility-save-bar, .theme-manager-panel,
+    .stat-card, .ai-card, .branch-card, .pyq-card, .video-panel, .video-card,
+    .lecture-filter-panel, .lecture-main-panel, .lecture-player-card, .lecture-card,
+    .contact-card, .course-card, .profile-card, .modal, .modal-content,
+    .semester-card, .subject-card, .question-card, .repeated-question-card,
+    .student-card, .teacher-card, .upload-card,
+    main > .hero, .section-heading, .branch-hero-panel, .ai-lab-header, .pyq-hero,
+    .lecture-hero, .pyq-library-hero, .repeat-flow-hero, .branch-detail-hero
+) {
+    background: var(--theme-surface) !important;
+    border-color: var(--theme-border) !important;
+    border-radius: var(--theme-radius) !important;
+    box-shadow: 0 18px 48px rgba(19, 27, 36, .12), inset 0 1px 0 rgba(255, 255, 255, .58) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(145%);
+    backdrop-filter: blur(20px) saturate(145%);
+}
+
+body.theme-engine-ready[data-theme="dark"][data-ui-theme="glass-effect"] :is(
+    .header, .nav-menu, .auth-card, .auth-v2-card, .auth-v2-panel, .lms-auth-card, .mini-modal,
+    .lms-sidebar, .lms-panel, .lms-card, .lms-stat, .admin-stack-category, .admin-command-strip button,
+    .website-settings-hub, .website-control-tile, .website-mode-row, .website-settings-strip span,
+    .visibility-board, .visibility-tile, .visibility-save-bar, .theme-manager-panel,
+    .stat-card, .ai-card, .branch-card, .pyq-card, .video-panel, .video-card,
+    .lecture-filter-panel, .lecture-main-panel, .lecture-player-card, .lecture-card,
+    .contact-card, .course-card, .profile-card, .modal, .modal-content,
+    .semester-card, .subject-card, .question-card, .repeated-question-card,
+    .student-card, .teacher-card, .upload-card,
+    main > .hero, .section-heading, .branch-hero-panel, .ai-lab-header, .pyq-hero,
+    .lecture-hero, .pyq-library-hero, .repeat-flow-hero, .branch-detail-hero
+) {
+    box-shadow: 0 20px 52px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .12) !important;
+}
+
+body.theme-engine-ready[data-ui-theme="glass-effect"] :is(input, select, textarea, .theme-import-export) {
+    background: var(--theme-surface-strong) !important;
+    border-color: var(--theme-border) !important;
+    border-radius: 13px !important;
+    color: var(--theme-text) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(135%);
+    backdrop-filter: blur(12px) saturate(135%);
+}
+
+body.theme-engine-ready[data-ui-theme="glass-effect"] :is(input, select, textarea, button, a):focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--theme-accent) 78%, transparent) !important;
+    outline-offset: 3px;
+}
+
+body.theme-engine-ready[data-ui-theme="glass-effect"] :is(.lms-btn, .cta-btn, .login-btn, .video-btn, .pyq-btn, .auth-submit) {
+    box-shadow: 0 8px 22px rgba(17, 19, 21, .16), inset 0 1px 0 rgba(255, 255, 255, .22) !important;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    body.theme-engine-ready[data-ui-theme="glass-effect"] :is(
+        .header, .nav-menu, .auth-card, .auth-v2-card, .auth-v2-panel, .lms-auth-card, .mini-modal,
+        .lms-sidebar, .lms-panel, .lms-card, .lms-stat, .website-settings-hub, .website-control-tile,
+        .visibility-board, .visibility-tile, .theme-manager-panel, .stat-card, .ai-card, .branch-card,
+        .pyq-card, .video-panel, .video-card, .lecture-filter-panel, .lecture-main-panel,
+        .lecture-player-card, .lecture-card, .contact-card, .course-card, .profile-card,
+        .modal, .modal-content, .semester-card, .subject-card, .question-card, .repeated-question-card,
+        .student-card, .teacher-card, .upload-card
+    ) {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+

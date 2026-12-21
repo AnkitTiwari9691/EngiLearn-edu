@@ -4,7 +4,8 @@
     const ROOT = document.documentElement;
 
     const presets = [
-        { id: "nothing-os", name: "EngiLearn Core", description: "The EngiLearn black, white, and lime theme", icon: "fa-solid fa-graduation-cap" }
+        { id: "nothing-os", name: "EngiLearn Core", description: "The EngiLearn black, white, and lime theme", icon: "fa-solid fa-graduation-cap" },
+        { id: "glass-effect", name: "Glass Effect", description: "Soft blurred glass surfaces with charcoal and lime accents", icon: "fa-solid fa-droplet" }
     ];
 
     function safeTheme(id) {

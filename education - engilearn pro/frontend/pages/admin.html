@@ -34,6 +34,7 @@
     <link rel="stylesheet" href="../assets/css/dark-sections.css?v=1">
     <link rel="stylesheet" href="../assets/css/picklist-theme.css?v=1">
     <link rel="stylesheet" href="../assets/css/corbel-role-dashboard.css?v=4-theme-contrast-complete">
+<link rel="stylesheet" href="../assets/css/glass-effect-theme.css?v=1-admin-managed-glass">
 </head>
 <body class="lms-body" data-theme="light">
     <header class="header">
@@ -600,7 +601,7 @@
                         <div>
                             <span class="lms-kicker">Main Admin Theme Engine</span>
                             <h2>Dynamic Multi-Theme Engine</h2>
-                            <p>Preview, apply, export, and import complete UI/UX themes for the full website without a page reload.</p>
+                            <p>Preview and apply the website theme for every visitor. Only Main Admin can change it; Glass Effect automatically uses the same site-wide theme for everyone.</p>
                         </div>
                         <span class="lms-badge" id="themeEngineStatus">Loading theme engine</span>
                     </div>
@@ -1017,8 +1018,8 @@
 
     <script src="../assets/js/api.js?v=55-same-origin-pdf-routing"></script>
     <script src="../assets/js/nav.js?v=4-google-vignette-nav"></script>
-    <script src="../assets/js/theme-engine.js?v=core-only-v1"></script>
-    <script src="../assets/js/lms-admin.js?v=93-rgpv-subject-unit-admin"></script>
+    <script src="../assets/js/theme-engine.js?v=glass-effect-preset-v1"></script>
+    <script src="../assets/js/lms-admin.js?v=94-glass-theme-admin-lock"></script>
     <script>
         if ("caches" in window) {
             caches.keys().then((keys) => keys.filter((key) => key.startsWith("engilearn-v") && key !== "engilearn-v66").forEach((key) => caches.delete(key)));

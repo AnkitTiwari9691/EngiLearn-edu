@@ -846,7 +846,11 @@ const adminLms = {
         }
         const activeTheme = document.getElementById("themeEngineSelect")?.value || "nothing-os";
         const defaultTheme = document.getElementById("themeDefaultSelect")?.value || activeTheme;
-        const allowUserPreference = document.getElementById("themeUserPreferenceInput")?.value !== "false";
+        const userPreferenceInput = document.getElementById("themeUserPreferenceInput");
+        const allowUserPreference = activeTheme === "glass-effect"
+            ? false
+            : userPreferenceInput?.value !== "false";
+        if (activeTheme === "glass-effect" && userPreferenceInput) userPreferenceInput.value = "false";
         const allowPreview = document.getElementById("themePreviewInput")?.value !== "false";
         try {
             await EngiLearnAPI.updateSettings({
@@ -892,7 +896,8 @@ const adminLms = {
         }
         try {
             const parsed = JSON.parse(box.value);
-            const themeEngine = parsed.themeEngine || parsed;
+            const themeEngine = { ...(parsed.themeEngine || parsed) };
+            if (themeEngine.activeTheme === "glass-effect") themeEngine.allowUserPreference = false;
             await EngiLearnAPI.updateSettings({ themeEngine });
             window.EngiLearnThemeEngine?.apply(themeEngine.activeTheme || "nothing-os");
             this.showActionStatus("Theme settings imported.");

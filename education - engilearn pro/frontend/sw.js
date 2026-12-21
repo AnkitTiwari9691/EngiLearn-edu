@@ -1,4 +1,4 @@
-const CACHE_NAME = "engilearn-v104";
+const CACHE_NAME = "engilearn-v105";
 const ASSETS = [
   "index.html",
   "performance-test-report.html",
