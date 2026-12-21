@@ -4,6 +4,7 @@ let mongoReady = false;
 const globalMongoCache = global.__engilearnMongoCache || { conn: null, promise: null, indexesReady: false, indexesPromise: null };
 global.__engilearnMongoCache = globalMongoCache;
 const IS_VERCEL_RUNTIME = process.env.VERCEL === "1";
+const AUTO_CREATE_MONGO_INDEXES = !IS_VERCEL_RUNTIME || String(process.env.MONGO_AUTO_INDEX || "").toLowerCase() === "true";
 const MONGO_CONNECT_TIMEOUT_MS = IS_VERCEL_RUNTIME
     ? Math.max(3000, Math.min(8000, Number(process.env.MONGO_CONNECT_TIMEOUT_MS || 5000)))
     : Number(process.env.MONGO_CONNECT_TIMEOUT_MS || 10000);
@@ -104,7 +105,7 @@ async function ensureMongoIndexes() {
 }
 
 function ensureMongoIndexesInBackground() {
-    if (globalMongoCache.indexesReady || globalMongoCache.indexesPromise) return;
+    if (!AUTO_CREATE_MONGO_INDEXES || globalMongoCache.indexesReady || globalMongoCache.indexesPromise) return;
     globalMongoCache.indexesPromise = ensureMongoIndexes()
         .then(() => {
             globalMongoCache.indexesReady = true;

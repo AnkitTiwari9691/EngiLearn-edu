@@ -298,7 +298,7 @@ async function readAuthDb(routeName = "auth", { forceRefresh = false } = {}) {
     }
     if (isMongoReady()) {
         try {
-            const mongoAuthDb = await readMongoAdminUsersDb({ includeSupabaseBackup: false });
+            const mongoAuthDb = await readMongoAdminUsersDb({ includeSupabaseBackup: false, accountOnly: true });
             // MongoDB is the primary durable account store. Do not delay every
             // authentication request with a full Supabase backup download.
             // The backup is read below only when Mongo has no usable accounts.
@@ -922,7 +922,7 @@ async function readMongoSignupRequestByIdentifier({ email, mobile, role } = {}) 
     return records.find((item) => signupRequestMatchesIdentifier(item, { email, mobile, role })) || null;
 }
 
-async function readMongoAuthUsersDb() {
+async function readMongoAuthUsersDb({ accountOnly = false } = {}) {
     if (!isMongoReady()) return null;
 
     // Every durable auth write updates this projected snapshot before mirroring
@@ -938,9 +938,9 @@ async function readMongoAuthUsersDb() {
         "data.settings": 1
     }).lean();
     const snapshotData = snapshot?.data || {};
-    if (Array.isArray(snapshotData.users) && snapshotData.users.length) {
+    if (snapshot?.data) {
         return ensureCollections({
-            users: snapshotData.users,
+            users: Array.isArray(snapshotData.users) ? snapshotData.users : [],
             sessions: snapshotData.sessions || [],
             tokenBlacklist: snapshotData.tokenBlacklist || [],
             signupRequests: snapshotData.signupRequests || [],
@@ -949,14 +949,13 @@ async function readMongoAuthUsersDb() {
             settings: snapshotData.settings || {}
         });
     }
+    if (accountOnly) return null;
 
     const authDb = {};
     const authCollections = await Promise.all(
         AUTH_DATA_COLLECTIONS.map(async (collectionName) => [collectionName, await readMongoRecordsCollection(collectionName)])
     );
-    for (const [collectionName, records] of authCollections) {
-        authDb[collectionName] = records;
-    }
+    for (const [collectionName, records] of authCollections) authDb[collectionName] = records;
 
     const settingsDoc = await mongoose.connection.db.collection("settings").findOne({ key: "main" });
     if (settingsDoc) {
@@ -964,31 +963,26 @@ async function readMongoAuthUsersDb() {
         authDb.settings = settings;
     }
 
-    const baseUsers = Array.isArray(authDb.users) ? authDb.users : [];
-    const mergedUsers = [...baseUsers];
+    const mergedUsers = [...(Array.isArray(authDb.users) ? authDb.users : [])];
     const hasLookupMatch = (candidate) => mergedUsers.some((user) => {
         if (!candidate) return false;
         if (candidate.id && user.id && String(candidate.id) === String(user.id)) return true;
         const candidateEmail = cleanEmail(candidate.email || candidate.emailAddress || candidate.username || "");
         if (candidateEmail && cleanEmail(user.email || user.emailAddress || user.username || "") === candidateEmail) return true;
-        const candidateKeys = userIdentifierKeys(candidate);
-        const userKeys = userIdentifierKeys(user);
-        return [...candidateKeys].some((key) => userKeys.has(key));
+        return [...userIdentifierKeys(candidate)].some((key) => userIdentifierKeys(user).has(key));
     });
     [{ name: "students", role: "Student" }, { name: "teachers", role: "Teacher" }].forEach(({ name, role }) => {
         (Array.isArray(authDb[name]) ? authDb[name] : []).forEach((record) => {
-            if (!record || hasLookupMatch(record)) return;
-            mergedUsers.push(normalizeUser({ ...record, role: record.role || role }));
+            if (record && !hasLookupMatch(record)) mergedUsers.push(normalizeUser({ ...record, role: record.role || role }));
         });
     });
     authDb.users = mergedUsers;
-    if (!authDb.users.length) return null;
-    return ensureCollections(authDb);
+    return authDb.users.length ? ensureCollections(authDb) : null;
 }
 
-async function readMongoAdminUsersDb({ includeSupabaseBackup = true } = {}) {
+async function readMongoAdminUsersDb({ includeSupabaseBackup = true, accountOnly = false } = {}) {
     if (!isMongoReady()) return null;
-    const primaryDb = await readMongoAuthUsersDb();
+    const primaryDb = await readMongoAuthUsersDb({ accountOnly });
     // Durable auth writes update this projected snapshot first. Use it as the
     // fast path and read legacy role collections only when it has no accounts.
     if (Array.isArray(primaryDb?.users) && primaryDb.users.length) return primaryDb;
