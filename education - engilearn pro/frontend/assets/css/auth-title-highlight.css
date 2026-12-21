@@ -4,9 +4,9 @@
     overflow-wrap: normal;
 }
 .auth-page h1 .auth-title-highlight {
-    background: linear-gradient(to bottom, transparent 12%, #d71920 12%, #d71920 88%, transparent 88%) !important;
+    background: linear-gradient(to bottom, transparent 12%, #c4f329 12%, #c4f329 88%, transparent 88%) !important;
     border: 0 !important;
-    color: #fff !important;
+    color: #161a16 !important;
     display: inline;
     padding: 0 !important;
     box-decoration-break: clone;

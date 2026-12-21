@@ -55,9 +55,9 @@ html[data-theme="dark"] body.theme-engine-ready[data-ui-theme] :is(
 }
 html[data-theme="dark"] body .banner-highlight,
 body[data-theme="dark"] .banner-highlight {
-    background: #d71920 !important;
-    color: #fff !important;
-    border: 1px solid #9f1118 !important;
+    background: #b7f52b !important;
+    color: #101211 !important;
+    border: 1px solid #52632a !important;
     box-shadow: none !important;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
