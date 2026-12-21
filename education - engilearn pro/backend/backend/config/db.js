@@ -3,8 +3,13 @@ const mongoose = require("mongoose");
 let mongoReady = false;
 const globalMongoCache = global.__engilearnMongoCache || { conn: null, promise: null, indexesReady: false, indexesPromise: null };
 global.__engilearnMongoCache = globalMongoCache;
-const MONGO_CONNECT_TIMEOUT_MS = Number(process.env.MONGO_CONNECT_TIMEOUT_MS || (process.env.VERCEL === "1" ? 5000 : 10000));
-const MONGO_MAX_RETRIES = Number(process.env.MONGO_MAX_RETRIES || (process.env.VERCEL === "1" ? 1 : 5));
+const IS_VERCEL_RUNTIME = process.env.VERCEL === "1";
+const MONGO_CONNECT_TIMEOUT_MS = IS_VERCEL_RUNTIME
+    ? Math.max(3000, Math.min(8000, Number(process.env.MONGO_CONNECT_TIMEOUT_MS || 5000)))
+    : Number(process.env.MONGO_CONNECT_TIMEOUT_MS || 10000);
+const MONGO_MAX_RETRIES = IS_VERCEL_RUNTIME
+    ? 1
+    : Number(process.env.MONGO_MAX_RETRIES || 5);
 const MONGO_RETRY_DELAY_MS = Number(process.env.MONGO_RETRY_DELAY_MS || (process.env.VERCEL === "1" ? 500 : 3000));
 const REQUIRE_MONGO = String(process.env.REQUIRE_MONGO || "").toLowerCase() === "true"
     || process.env.VERCEL === "1"
@@ -98,6 +103,18 @@ async function ensureMongoIndexes() {
     ]);
 }
 
+function ensureMongoIndexesInBackground() {
+    if (globalMongoCache.indexesReady || globalMongoCache.indexesPromise) return;
+    globalMongoCache.indexesPromise = ensureMongoIndexes()
+        .then(() => {
+            globalMongoCache.indexesReady = true;
+        })
+        .catch((error) => {
+            globalMongoCache.indexesPromise = null;
+            console.warn("MongoDB index setup deferred after startup:", error.message);
+        });
+}
+
 function maskedMongoUri(uri) {
     return String(uri).replace(/:\/\/([^:]+):([^@]+)@/, "://$1:****@");
 }
@@ -139,9 +156,13 @@ async function connectDB() {
             globalMongoCache.conn = mongoose.connection;
             mongoReady = mongoose.connection.readyState === 1;
             if (mongoReady && !globalMongoCache.indexesReady) {
-                globalMongoCache.indexesPromise = globalMongoCache.indexesPromise || ensureMongoIndexes();
-                await globalMongoCache.indexesPromise;
-                globalMongoCache.indexesReady = true;
+                if (IS_VERCEL_RUNTIME) {
+                    ensureMongoIndexesInBackground();
+                } else {
+                    globalMongoCache.indexesPromise = globalMongoCache.indexesPromise || ensureMongoIndexes();
+                    await globalMongoCache.indexesPromise;
+                    globalMongoCache.indexesReady = true;
+                }
             }
             return mongoReady;
         } catch (error) {
@@ -161,6 +182,8 @@ async function connectDB() {
             const connectionAttempt = mongoose.connect(uri, {
                 connectTimeoutMS: MONGO_CONNECT_TIMEOUT_MS,
                 serverSelectionTimeoutMS: MONGO_CONNECT_TIMEOUT_MS,
+                socketTimeoutMS: Number(process.env.MONGO_SOCKET_TIMEOUT_MS || (IS_VERCEL_RUNTIME ? 12000 : 30000)),
+                waitQueueTimeoutMS: Number(process.env.MONGO_WAIT_QUEUE_TIMEOUT_MS || (IS_VERCEL_RUNTIME ? 8000 : 30000)),
                 maxPoolSize: Number(process.env.MONGO_MAX_POOL_SIZE || (process.env.VERCEL === "1" ? 10 : 100)),
                 minPoolSize: Number(process.env.MONGO_MIN_POOL_SIZE || (process.env.VERCEL === "1" ? 0 : 5)),
                 maxIdleTimeMS: Number(process.env.MONGO_MAX_IDLE_TIME_MS || 60000),
@@ -179,9 +202,13 @@ async function connectDB() {
 
             mongoReady = true;
             globalMongoCache.conn = mongoose.connection;
-            globalMongoCache.indexesPromise = globalMongoCache.indexesPromise || ensureMongoIndexes();
-            await globalMongoCache.indexesPromise;
-            globalMongoCache.indexesReady = true;
+            if (IS_VERCEL_RUNTIME) {
+                ensureMongoIndexesInBackground();
+            } else {
+                globalMongoCache.indexesPromise = globalMongoCache.indexesPromise || ensureMongoIndexes();
+                await globalMongoCache.indexesPromise;
+                globalMongoCache.indexesReady = true;
+            }
             console.log(`MongoDB connected: ${mongoose.connection.host}/${mongoose.connection.name}`);
             return true;
         } catch (error) {

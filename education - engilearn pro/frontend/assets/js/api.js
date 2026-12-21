@@ -236,6 +236,7 @@ const EngiLearnAPI = {
         const selectedRole = this.normalizedRolePayload(role);
         return this.request("/auth/login", {
             method: "POST",
+            timeout: 20000,
             body: { identifier: String(email || "").trim(), password, ...(selectedRole ? { role: selectedRole } : {}) }
         });
     },

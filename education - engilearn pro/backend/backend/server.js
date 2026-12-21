@@ -1296,7 +1296,9 @@ async function hydrateDbFromMongo() {
             const mongoDb = ensureCollections(snapshot.data);
             writeDb(mongoDb);
             lastAuthDbRefreshAt = Date.now();
-            await mirrorDbCollectionsToMongo(mongoDb);
+            // The Mongo snapshot is the durable source of truth. Collection
+            // mirrors are maintained on writes; rebuilding every mirror on a
+            // serverless cold start needlessly blocks the first API request.
             console.log("Loaded backend data from MongoDB");
             return;
         }
@@ -1307,7 +1309,9 @@ async function hydrateDbFromMongo() {
             { key: MONGO_SNAPSHOT_KEY, data: localDb },
             { upsert: true, new: true, setDefaultsOnInsert: true }
         );
-        await mirrorDbCollectionsToMongo(localDb);
+        // Seed only the snapshot here. Per-write persistence will populate
+        // collection mirrors without delaying the first request on this cold
+        // serverless instance.
         console.log("Seeded MongoDB with local backend data");
     } catch (error) {
         console.error("MongoDB hydrate failed:", error.message);
@@ -1783,10 +1787,22 @@ function safeAuthBackupRecord(user) {
     return record;
 }
 
+const AUTH_BACKUP_REQUEST_TIMEOUT_MS = Math.max(1000, Math.min(5000, Number(process.env.AUTH_BACKUP_REQUEST_TIMEOUT_MS || 3500)));
+
+async function fetchWithTimeout(url, options = {}, timeoutMs = AUTH_BACKUP_REQUEST_TIMEOUT_MS) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+        return await fetch(url, { ...options, signal: controller.signal });
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
 async function upstashRedisCommand(parts) {
     if (!authBackupEnabled()) return null;
     const endpoint = `${AUTH_BACKUP_REDIS_URL}/${parts.map((part) => encodeURIComponent(String(part))).join("/")}`;
-    const response = await fetch(endpoint, { headers: { Authorization: `Bearer ${AUTH_BACKUP_REDIS_TOKEN}` } });
+    const response = await fetchWithTimeout(endpoint, { headers: { Authorization: `Bearer ${AUTH_BACKUP_REDIS_TOKEN}` } });
     if (!response.ok) throw new Error(`Auth backup ${parts[0]} failed (${response.status})`);
     const payload = await response.json().catch(() => ({}));
     return payload?.result;
@@ -1796,7 +1812,7 @@ async function supabaseKvRequest(path, options = {}) {
     if (!supabaseAuthBackupEnabled()) return null;
     let response;
     try {
-        response = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+        response = await fetchWithTimeout(`${SUPABASE_URL}/rest/v1/${path}`, {
             ...options,
             headers: {
                 apikey: SUPABASE_SECRET_KEY,
@@ -2016,7 +2032,9 @@ async function deleteAuthUserBackup(user) {
 async function findAuthUserBackup(identifier, role = null) {
     if (!authBackupEnabled() && !supabaseAuthBackupEnabled()) return null;
     const selectedRole = isAutomaticRoleValue(role) ? null : normalizeRole(role);
+    const deadline = Date.now() + AUTH_BACKUP_REQUEST_TIMEOUT_MS * 2;
     for (const key of authBackupLookupKeys(identifier)) {
+        if (Date.now() >= deadline) break;
         if (authBackupEnabled()) {
             try {
                 const raw = await upstashRedisCommand(["GET", key]);
