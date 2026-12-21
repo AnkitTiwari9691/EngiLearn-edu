@@ -618,7 +618,9 @@ const studentLms = {
                         </div>
                     </div>
                 </div>
-                <form class="lms-form wide" id="studentProfileForm">
+                <details class="student-profile-edit">
+                    <summary><i class="fas fa-pen-to-square" aria-hidden="true"></i> Edit profile information</summary>
+                    <form class="lms-form wide" id="studentProfileForm">
                     <label>Full Name<input name="name" value="${value("name", "Student")}" required></label>
                     <label>Email<input name="email" type="email" value="${value("email")}" required></label>
                     <label>EngiLearn ID<input name="rollNumber" value="${this.escapeHtml(accountId)}" readonly></label>
@@ -636,8 +638,9 @@ const studentLms = {
                     <label>Instagram<input name="instagram" value="${value("instagram")}" placeholder="https://www.instagram.com/..."></label>
                     <label class="wide">About Student<textarea name="about" placeholder="Write student information, goals, address, or notes">${value("about", "")}</textarea></label>
                     <button class="lms-btn wide" type="submit"><i class="fas fa-save"></i> Save Student Information</button>
-                    <div class="lms-form-status" id="profileSaveStatus" aria-live="polite"></div>
-                </form>
+                        <div class="lms-form-status" id="profileSaveStatus" aria-live="polite"></div>
+                    </form>
+                </details>
             </article>
             <article class="lms-card">
                 <span class="lms-badge">Saved Information</span>
