@@ -4,7 +4,7 @@ body :is(.branch-detail-hero, .lecture-hero, .pyq-library-hero, .repeat-flow-her
     --banner-muted: #46504a;
     --banner-card: #fafbf8;
     --banner-line: #d2d9d3;
-    --banner-accent: #c4f329;
+    --banner-accent: #d71920;
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) minmax(220px, 30%) !important;
     align-items: center !important;
@@ -40,8 +40,8 @@ body :is(.branch-detail-hero, .lecture-hero, .pyq-library-hero, .repeat-flow-her
     margin: .06em 0 !important;
     line-height: 1.05 !important;
     background: var(--banner-accent) !important;
-    color: #101211 !important;
-    border: 1px solid #46521e !important;
+    color: #fff !important;
+    border: 1px solid #9f1118 !important;
     vertical-align: baseline;
 }
 body :is(.branch-detail-hero, .lecture-hero, .pyq-library-hero, .repeat-flow-hero) :is(p, .branch-back-link) {
@@ -112,7 +112,7 @@ body.theme-engine-ready[data-theme][data-ui-theme] :is(.branch-detail-hero, .lec
     color: var(--banner-muted) !important;
 }
 body.theme-engine-ready[data-theme][data-ui-theme] :is(.branch-detail-hero, .lecture-hero, .pyq-library-hero, .repeat-flow-hero) .banner-highlight {
-    color: #101211 !important;
+    color: #fff !important;
 }
 body.theme-engine-ready[data-theme][data-ui-theme] :is(.branch-detail-hero, .lecture-hero, .pyq-library-hero, .repeat-flow-hero) :is(.branch-detail-stats, .lecture-hero-stats, .pyq-library-stats, .repeat-hero-stats) > span {
     color: var(--banner-muted) !important;

@@ -75,8 +75,8 @@ body .header .nav-menu a[aria-current="page"] {
     color: var(--el-accent-ink) !important;
 }
 body .banner-highlight {
-    background-color: var(--el-accent) !important;
-    color: #101211 !important;
+    background-color: #d71920 !important;
+    color: #fff !important;
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto !important; }

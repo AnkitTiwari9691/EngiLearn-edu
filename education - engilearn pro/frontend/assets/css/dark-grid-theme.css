@@ -39,9 +39,9 @@ body[data-theme="dark"] :is(main > .hero, .ai-lab-header, .branch-hero-panel,
 }
 html[data-theme="dark"] body :is(.banner-highlight, .auth-title-highlight, main > .hero h1 span),
 body[data-theme="dark"] :is(.banner-highlight, .auth-title-highlight, main > .hero h1 span) {
-    background: #b7f52b !important;
-    color: #101211 !important;
-    border-color: #52632a !important;
+    background: #d71920 !important;
+    color: #fff !important;
+    border-color: #9f1118 !important;
 }
 html[data-theme="dark"] body .auth-page .auth-title-highlight,
 body[data-theme="dark"].auth-page .auth-title-highlight {
@@ -99,6 +99,6 @@ html[data-theme="dark"] body.auth-page .auth-v2-panel :is(.auth-kicker, .auth-v2
     border-color: #52632a !important;
 }
 html[data-theme="dark"] body.auth-page .auth-v2-panel .auth-title-highlight {
-    background: linear-gradient(to bottom, transparent 12%, #b7f52b 12%, #b7f52b 88%, transparent 88%) !important;
+    background: linear-gradient(to bottom, transparent 12%, #d71920 12%, #d71920 88%, transparent 88%) !important;
     border: 0 !important;
 }
