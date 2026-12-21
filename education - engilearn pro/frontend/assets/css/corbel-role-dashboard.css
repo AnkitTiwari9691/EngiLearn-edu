@@ -35,6 +35,24 @@ body.lms-body .nav-container {
 }
 body.lms-body .logo { letter-spacing: -.025em; }
 body.lms-body .nav-menu a { transition: background-color .18s ease, color .18s ease; }
+body.lms-body .theme-mode-toggle {
+    align-items: center;
+    background: var(--role-surface);
+    border: 1px solid var(--role-line);
+    border-radius: 999px;
+    color: var(--role-ink);
+    cursor: pointer;
+    display: inline-flex;
+    font: inherit;
+    font-size: .82rem;
+    font-weight: 700;
+    gap: .48rem;
+    min-height: 40px;
+    padding: .5rem .75rem;
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+body.lms-body .theme-mode-toggle i { color: var(--role-red); }
+body.lms-body .theme-mode-toggle:hover { background: var(--role-soft-red); border-color: var(--role-red); color: var(--role-red); }
 body.lms-body .nav-menu a:hover,
 body.lms-body .nav-menu a:focus-visible {
     background: var(--role-soft-red) !important;
@@ -148,6 +166,51 @@ body.lms-body .website-control-tile {
 body.lms-body .lms-panel { padding: clamp(1rem, 1.8vw, 1.35rem) !important; }
 body.lms-body .lms-panel > h2 { font-size: 1.08rem; letter-spacing: -.025em; }
 body.lms-body .lms-panel > h2::before { background: var(--role-red) !important; }
+/* Keep common dashboard text and controls legible across light and dark mode. */
+body.lms-body .lms-main :is(h1, h2, h3, h4, .lms-stat strong, .lms-info-list strong, .lms-table td, .admin-page-bar h2) {
+    color: var(--role-ink) !important;
+}
+body.lms-body .lms-main :is(p, .lms-meta, .lms-stat span, .lms-info-list span, .admin-section-group > p, .admin-stack-category header p) {
+    color: var(--role-muted) !important;
+}
+body.lms-body .lms-main :is(.lms-badge, .admin-section-group, .admin-stack-category, .website-settings-hub, .website-control-tile) {
+    color: var(--role-ink) !important;
+}
+body.lms-body .lms-main :is(.lms-form input, .lms-form select, .lms-form textarea, .lms-filters input, .lms-filters select, .admin-date-filter input, .admin-date-filter select) {
+    background: var(--role-surface) !important;
+    border-color: var(--role-line) !important;
+    color: var(--role-ink) !important;
+    color-scheme: light;
+}
+body.lms-body[data-theme="dark"] .lms-main :is(.lms-form input, .lms-form select, .lms-form textarea, .lms-filters input, .lms-filters select, .admin-date-filter input, .admin-date-filter select) { color-scheme: dark; }
+body.lms-body .lms-main :is(input, textarea, select)::placeholder { color: var(--role-muted) !important; opacity: 1; }
+body.lms-body .lms-main :is(.lms-form input, .lms-form select, .lms-form textarea, .lms-filters input, .lms-filters select):focus {
+    border-color: var(--role-red) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--role-red) 16%, transparent) !important;
+}
+body.lms-body .lms-main .admin-command-strip button,
+body.lms-body .lms-main .admin-stack-list button {
+    background: var(--role-surface) !important;
+    border-color: var(--role-line) !important;
+    color: var(--role-ink) !important;
+}
+body.lms-body .lms-main .admin-command-strip button:hover,
+body.lms-body .lms-main .admin-stack-list button:hover {
+    background: var(--role-ink) !important;
+    border-color: var(--role-ink) !important;
+    color: var(--role-surface) !important;
+}
+body.lms-body .lms-main .admin-command-strip button:hover i,
+body.lms-body .lms-main .admin-stack-list button:hover i { color: var(--role-surface) !important; }
+body.lms-body .lms-main .lms-table-wrap { background: var(--role-surface) !important; }
+body.lms-body .lms-main .lms-table th { background: var(--role-bg) !important; color: var(--role-muted) !important; }
+body.lms-body .lms-main .lms-table :is(th, td) { border-color: var(--role-line) !important; }
+body.lms-body .lms-main .lms-form-status { color: var(--role-ink) !important; }
+body.lms-body[data-theme="dark"] .lms-main .lms-badge:not(.success):not(.warning):not(.error) {
+    background: #292a2c !important;
+    border-color: #3a3c3e !important;
+    color: var(--role-ink) !important;
+}
 body.lms-body .lms-card {
     border-radius: 15px !important;
     box-shadow: none !important;

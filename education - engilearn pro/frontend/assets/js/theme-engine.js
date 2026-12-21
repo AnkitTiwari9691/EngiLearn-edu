@@ -42,6 +42,8 @@
         document.querySelectorAll("#themeToggle, #adminThemeToggle, #themeModeBtn").forEach((toggle) => {
             toggle.setAttribute("aria-pressed", String(mode === "dark"));
             toggle.setAttribute("title", mode === "dark" ? "Switch to light mode" : "Switch to dark mode");
+            const label = toggle.querySelector("span");
+            if (label) label.textContent = mode === "dark" ? "Light mode" : "Dark mode";
         });
     }
 
