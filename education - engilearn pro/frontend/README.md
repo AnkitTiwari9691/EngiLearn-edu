@@ -1,17 +1,9 @@
-# EngiLearn Platform
+# EngiLearn frontend
 
-Static engineering education platform split from one large HTML file into a maintainable folder structure.
+This folder contains the website served by EngiLearn: the homepage, account pages, dashboards, study resources, and browser-side assets.
 
-## Structure
+- `index.html` is the homepage.
+- `pages/` contains the dedicated website pages, including the dashboards, PYQ library, video libraries, and Timed CBT.
+- `assets/css/`, `assets/js/`, and `assets/data/` contain styles, browser code, and static data.
 
-- `index.html` - main page shell and section markup
-- `assets/css/` - main, auth, tools, and responsive styles
-- `assets/js/` - page rendering, auth, tools, and animation scripts
-- `components/` - reusable HTML section references
-- `pages/` - starter dashboard, profile, and courses pages
-- `data/` - branch, PYQ, and video data
-- `manifest.json` and `sw.js` - PWA metadata and cache worker
-
-## Run
-
-Open `index.html` in a browser, or serve the folder with any static server.
+For project overview, local setup, deployment, and license information, see the [project README](../README.md). Run the app through the root Node server with `npm start`; opening pages directly from disk can break API-backed features.
