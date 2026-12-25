@@ -44,18 +44,20 @@
     border: 0;
     box-shadow: none;
     flex: 0 1 auto;
-    gap: 0.2rem;
+    flex-wrap: nowrap;
+    gap: 0;
     justify-content: center;
-    margin: 0 0.65rem 0 0.8rem;
+    margin: 0 0.35rem;
     padding: 0.2rem;
 }
 
+.nav-container .nav-menu li { flex: 0 0 auto; }
 .nav-container .nav-menu a {
     color: #aaa;
-    font-size: 0.9rem;
+    font-size: 0.82rem;
     font-weight: 600;
     min-height: 42px;
-    padding: 0.65rem 0.9rem;
+    padding: 0.6rem 0.62rem;
     text-decoration: none;
     white-space: nowrap;
 }
