@@ -44,6 +44,10 @@
       "destination": "/dashboard.html"
     },
     {
+      "source": "/exam-guard",
+      "destination": "/pages/exam-guard.html"
+    },
+    {
       "source": "/forgot-password",
       "destination": "/forgot-password.html"
     },

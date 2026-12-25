@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#c4f329">
+    <meta name="description" content="Build timed MCQ practice tests, track your score, and review topics with EngiLearn Timed CBT.">
+    <title>Timed CBT Practice | EngiLearn</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/main.css?v=hero-shortcuts-brand-v4">
+    <link rel="stylesheet" href="../assets/css/theme-engine.css?v=ai-lab-red-pill-v1">
+    <link rel="stylesheet" href="../assets/css/engilearn-ui.css?v=6-brand-selection">
+    <link rel="stylesheet" href="../assets/css/exam-guard.css?v=1-cbt-practice">
+</head>
+<body class="exam-guard-page" data-theme="light">
+    <header class="eg-topbar">
+        <a class="eg-brand" href="../index.html" aria-label="Back to EngiLearn home"><span class="eg-mark">E</span><span>EngiLearn<small>Timed CBT</small></span></a>
+        <nav aria-label="Exam Guard navigation">
+            <button class="eg-nav active" data-view="practice">Practice</button>
+            <button class="eg-nav" data-view="history">My history</button>
+            <button class="eg-nav" data-view="leaderboard">Leaderboard</button>
+        </nav>
+        <button class="eg-theme" id="egTheme" type="button" aria-label="Toggle light or dark mode"><i class="fas fa-moon"></i></button>
+    </header>
+
+    <main class="eg-shell">
+        <section class="eg-hero" id="egHero">
+            <div>
+                <span class="eg-kicker"><i class="fas fa-shield-halved"></i> Exam Guard CBT</span>
+                <h1>Practice under <span>real exam</span> conditions.</h1>
+                <p>Turn your MCQ material into a focused timed test. Track your answers, review weak topics, and keep practice history on this device.</p>
+            </div>
+            <div class="eg-hero-stats" aria-label="Practice features">
+                <span><i class="fas fa-clock"></i> Timed</span>
+                <span><i class="fas fa-list-check"></i> Question palette</span>
+                <span><i class="fas fa-eye"></i> Focus alerts</span>
+            </div>
+        </section>
+
+        <section class="eg-view active" id="egPracticeView" aria-labelledby="egCreateTitle">
+            <div class="eg-section-head"><div><span class="eg-overline">BUILD A PRACTICE SET</span><h2 id="egCreateTitle">Create your test</h2></div><span class="eg-device-note"><i class="fas fa-lock"></i> Your tests stay on this device</span></div>
+            <div class="eg-builder">
+                <div class="eg-builder-main">
+                    <div class="eg-source-tabs" role="tablist" aria-label="Question source">
+                        <button class="eg-source-tab active" type="button" data-source="paste"><i class="fas fa-align-left"></i> Paste questions</button>
+                        <button class="eg-source-tab" type="button" data-source="pdf"><i class="fas fa-file-pdf"></i> Read a PDF</button>
+                        <button class="eg-source-tab" type="button" data-source="sample"><i class="fas fa-wand-magic-sparkles"></i> Sample test</button>
+                    </div>
+                    <div class="eg-source-panel active" data-panel="paste">
+                        <label class="eg-label" for="egQuestionText">MCQs and answer key</label>
+                        <textarea id="egQuestionText" class="eg-textarea" rows="10" placeholder="1. Which data structure uses FIFO order?&#10;A) Stack&#10;B) Queue&#10;C) Tree&#10;D) Graph&#10;Answer: B&#10;&#10;2. ..."></textarea>
+                        <p class="eg-help">Use numbered questions, A–E options, and an “Answer: B” line. Add “Topic: …” to label a question.</p>
+                    </div>
+                    <div class="eg-source-panel" data-panel="pdf" hidden>
+                        <label class="eg-upload" for="egPdfFile"><i class="fas fa-file-arrow-up"></i><strong>Choose an MCQ PDF</strong><span id="egPdfLabel">PDF up to 10 MB. Text based PDFs work best.</span><input id="egPdfFile" type="file" accept="application/pdf,.pdf"></label>
+                        <p class="eg-help">The PDF is read in your browser and is not uploaded. Scanned image PDFs need OCR and may not import automatically.</p>
+                    </div>
+                    <div class="eg-source-panel" data-panel="sample" hidden>
+                        <div class="eg-sample-grid">
+                            <button class="eg-sample-card" type="button" data-sample="cs"><i class="fas fa-code"></i><strong>Computer Science</strong><span>10 questions · mixed core topics</span></button>
+                            <button class="eg-sample-card" type="button" data-sample="aptitude"><i class="fas fa-brain"></i><strong>General Aptitude</strong><span>10 questions · quantitative and logic</span></button>
+                        </div>
+                        <p class="eg-help" id="egSampleStatus">Choose a sample to load its questions.</p>
+                    </div>
+                    <div class="eg-error" id="egError" role="alert" hidden></div>
+                </div>
+                <aside class="eg-config" aria-label="Test settings">
+                    <h3>Test settings</h3>
+                    <label class="eg-label" for="egTitle">Test name</label><input class="eg-input" id="egTitle" maxlength="90" value="My practice test" placeholder="Test name">
+                    <label class="eg-label" for="egCategory">Subject / category</label><input class="eg-input" id="egCategory" maxlength="60" value="General" placeholder="e.g. Computer Networks">
+                    <div class="eg-config-row"><label><span class="eg-label">Minutes</span><input class="eg-input" id="egDuration" type="number" min="1" max="180" value="15"></label><label><span class="eg-label">Correct</span><input class="eg-input" id="egPositive" type="number" min="0" max="20" step="0.25" value="1"></label></div>
+                    <div class="eg-config-row"><label><span class="eg-label">Wrong answer</span><input class="eg-input" id="egNegative" type="number" min="0" max="20" step="0.25" value="0"></label><label><span class="eg-label">Focus rule</span><select class="eg-input" id="egProctor"><option value="warning">Warn, then submit</option><option value="strict">Submit on first switch</option><option value="record_only">Record only</option></select></label></div>
+                    <div class="eg-config-tip"><i class="fas fa-circle-info"></i><span>Focus alerts notice tab changes or leaving the window. They are not a substitute for supervised proctoring.</span></div>
+                    <button class="eg-primary eg-wide" id="egPrepare" type="button"><i class="fas fa-arrow-right"></i> Prepare test</button>
+                </aside>
+            </div>
+            <section class="eg-library" aria-labelledby="egLibraryTitle">
+                <div class="eg-section-head"><div><span class="eg-overline">READY WHEN YOU ARE</span><h2 id="egLibraryTitle">Your practice sets</h2></div><span class="eg-count" id="egTestCount">0 tests</span></div>
+                <div class="eg-test-list" id="egTestList"></div>
+            </section>
+        </section>
+
+        <section class="eg-view" id="egExamView" aria-live="polite" hidden>
+            <div class="eg-exam-top"><div><span class="eg-overline" id="egExamCategory">PRACTICE TEST</span><h2 id="egExamTitle">Test</h2></div><div class="eg-exam-clock"><i class="fas fa-clock"></i><span id="egTimer">15:00</span><button id="egFullscreen" type="button" aria-label="Toggle fullscreen"><i class="fas fa-expand"></i></button></div></div>
+            <div class="eg-exam-layout">
+                <article class="eg-question-panel"><div class="eg-question-meta"><span id="egQuestionNumber">Question 1</span><span class="eg-topic" id="egQuestionTopic">General</span></div><h3 id="egQuestionTextNow"></h3><div class="eg-options" id="egOptions"></div><div class="eg-question-actions"><button class="eg-secondary" id="egPrevious" type="button"><i class="fas fa-arrow-left"></i> Previous</button><button class="eg-mark" id="egMark" type="button"><i class="far fa-bookmark"></i> Mark for review</button><button class="eg-primary" id="egNext" type="button">Next <i class="fas fa-arrow-right"></i></button></div></article>
+                <aside class="eg-palette-panel"><div class="eg-palette-heading"><h3>Question palette</h3><span id="egAnsweredCount">0 answered</span></div><div class="eg-palette" id="egPalette"></div><div class="eg-legend"><span><i class="eg-dot answered"></i> Answered</span><span><i class="eg-dot marked"></i> Review</span><span><i class="eg-dot"></i> Unanswered</span></div><div class="eg-focus-state" id="egFocusState"><i class="fas fa-shield-halved"></i><span>Focus alerts active</span></div><button class="eg-submit" id="egSubmit" type="button"><i class="fas fa-flag-checkered"></i> Submit test</button></aside>
+            </div>
+        </section>
+
+        <section class="eg-view" id="egResultView" aria-labelledby="egResultTitle" hidden>
+            <div class="eg-result-head"><div><span class="eg-overline">TEST COMPLETE</span><h2 id="egResultTitle">Your result</h2><p id="egResultSubtitle"></p></div><div class="eg-result-actions"><button class="eg-secondary" id="egPrint" type="button"><i class="fas fa-print"></i> Print scorecard</button><button class="eg-primary" id="egBackToPractice" type="button">Back to practice</button></div></div>
+            <div class="eg-score-grid" id="egScoreGrid"></div>
+            <div class="eg-result-columns"><section class="eg-result-card"><h3>Topic performance</h3><div id="egTopicResults"></div></section><section class="eg-result-card"><h3>Question review</h3><div class="eg-review-list" id="egReviewList"></div></section></div>
+        </section>
+
+        <section class="eg-view" id="egHistoryView" hidden><div class="eg-section-head"><div><span class="eg-overline">ON THIS DEVICE</span><h2>Practice history</h2></div><button class="eg-secondary" id="egExportHistory" type="button"><i class="fas fa-download"></i> Export CSV</button></div><div class="eg-history-list" id="egHistoryList"></div></section>
+        <section class="eg-view" id="egLeaderboardView" hidden><div class="eg-section-head"><div><span class="eg-overline">YOUR PERSONAL BESTS</span><h2>Practice leaderboard</h2></div><span class="eg-device-note"><i class="fas fa-mobile-screen"></i> Private to this device</span></div><div class="eg-history-list" id="egLeaderboardList"></div></section>
+    </main>
+    <div class="eg-toast" id="egToast" role="status" aria-live="polite"></div>
+    <script src="../assets/js/exam-guard.js?v=1-cbt-practice" defer></script>
+</body>
+</html>
