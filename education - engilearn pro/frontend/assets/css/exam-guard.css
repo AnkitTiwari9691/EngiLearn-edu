@@ -35,8 +35,8 @@
 .eg-kicker,.eg-overline { color:var(--eg-muted); font-size:.72rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
 .eg-kicker { align-items:center; background:var(--eg-soft); border:1px solid var(--eg-line); border-radius:999px; color:var(--eg-ink); display:inline-flex; gap:.5rem; letter-spacing:.04em; padding:.45rem .75rem; }
 .eg-kicker i { color:#789c13; }
-.eg-hero h1 { font-size:clamp(2rem,5vw,4.1rem); letter-spacing:-.055em; line-height:1.02; margin:.9rem 0; max-width:none; }
-.eg-hero h1 span { background:var(--eg-lime); box-decoration-break:clone; color:#171b18; padding:0 .12em; white-space:nowrap; }
+.eg-hero h1 { font-size:clamp(2rem,5vw,4.1rem); letter-spacing:-.055em; line-height:1.14; margin:.9rem 0; max-width:none; }
+.eg-hero h1 span { background:var(--eg-lime); box-decoration-break:clone; color:#171b18; display:inline-block; line-height:1.06; padding:.03em .12em .08em; white-space:nowrap; }
 .eg-hero p { color:var(--eg-muted); font-size:1rem; line-height:1.65; margin:0; max-width:66ch; }
 .eg-hero-stats { display:grid; gap:.6rem; min-width:190px; position:relative; z-index:1; }
 .eg-hero-stats span,.eg-device-note { align-items:center; color:var(--eg-muted); display:flex; font-size:.78rem; font-weight:700; gap:.5rem; }
